@@ -1,31 +1,31 @@
 # Configuration and migration
 
-Use for runtime settings, development environments, persistent schemas and migrations. Keep a clear reason for every setting. Only introduce user-facing options explicitly requested or approved.
-
 ## Ownership and precedence
 
-Prefer a central coordinator for resolution, storage, migration and cross-setting validation. Let each component own its schema, defaults, constraints and application of changes. Separate preferences, operational configuration, temporary session state, persistent documents and derived data. Prohibit mutable global configuration by default. Document justified architectural exceptions.
+Keep internal details private unless a setting serves a demonstrated need. Obtain approval for new user-facing options. Prefer central resolution, storage and migration. Each component owns its schema, defaults, constraints and application. Separate preferences, operational settings, session state, documents and derived data. Prohibit mutable global configuration by default. Document justified architectural exceptions.
 
-Default priority for overridable values, highest first, is explicit CLI arguments, runtime overrides, environment variables, environment-specific files, user configuration, project configuration, then application defaults. Document adaptations. Restrictive policies and domain invariants always apply. Multiple sources require safe inspection of effective settings and origins with secrets redacted. Never persist a transient override without instruction.
+Default priority, highest first, is explicit CLI arguments, runtime overrides, environment variables, environment-specific files, user configuration, project configuration, then application defaults. Document deviations. Restrictive policies and domain invariants always apply. Expose effective values and origins safely with secrets redacted. Persist temporary overrides only on explicit instruction.
 
-## Validate throughout the lifecycle
+## Resolve before applying
 
-| Finding | Behaviour |
+| Finding | Decision |
 |---|---|
-| Required value missing or constraints conflict | Report the actionable error, retain valid state and seek direction on consequential conflicts. |
-| Optional value absent | Resolve the documented default. |
-| Harmless invalid preference | Apply intentional documented correction, disclose and retain the original. |
-| Unknown key or deprecated field | Warn, preserve where safe and migrate through known transformations. |
-| Unsupported newer schema | Avoid destructive writes. Do not assume compatibility. |
-| Critical or corrupt data | Preserve original and invoke approved recovery. |
+| Optional value absent | Try the next source or default. Respect explicitly disabled values allowed by the schema. |
+| Required value unresolved | Explain what is missing and block affected operations. |
+| Conflicting valid sources | Use documented precedence. Report consequential conflicts. |
+| Invalid CLI argument | Reject with corrective feedback, even for cosmetic options. |
+| Invalid consequential override | Reject and explain. Fail securely on invalid security settings. For storage or databases never substitute a destination. |
+| Invalid non-CLI preferences for appearance or performance | Permit only documented, harmless fallbacks. Disclose it and preserve the original. |
+| Unknown key, deprecated field or unsupported version | Warn, preserve unknowns where safe and avoid destructive writes. Migrate only through known transformations. |
+| Corrupt configuration | Preserve the original and use approved recovery. |
 
-Version evolving persistent schemas independently from product releases. Test incremental, deterministic, validated transformations from representative historical fixtures. Within an explicitly approved migration contract, run lossless compatible migrations automatically when originals are retained and results validated. Obtain approval before breaking changes, irreversible conversions, changed meaning or retiring historical support. Test interrupted migration and verify unknown fields survive.
+Prefer an immutable candidate snapshot. Validate values and cross-setting constraints before activation. Apply atomically and retain the last valid state on failure. Block incompatible work and seek direction on consequential unresolved conflicts. Explain restart requirements. Introduce hot reload only for a requirement, with approval for material architectural effects.
 
-## Environment and verification
+## Migration and verification
 
-Resolve dependencies and settings at boundaries. Isolate development, CI, testing, performance and production resources. Never silently fall back to production. Version shared defaults and sanitised templates, exclude local overrides and credentials. Avoid hot reload without requirements. Validate changes before application and indicate restart requirements.
+Version persistent schemas independently of releases. Migrate incrementally and deterministically. Automate compatible lossless transformations only under an approved contract with originals retained and results verified. Obtain approval before breaking changes, irreversible conversions, changed meaning or retiring historical support.
 
-Document reproducible setup for substantial projects and automate where practical. Test clean setup, conflicting precedence, invalid combinations, reload failure, historical migration and non-persistence of overrides.
+Isolate development, CI, testing, performance and production resources. Never fall back silently to production. Version shared defaults and sanitised templates. Exclude credentials and local overrides. For substantial projects document reproducible setup and automate where practical. Test clean setup, precedence, invalid combinations, transient overrides, failed reload, historical fixtures, interruptions and unknown-field preservation.
 
 ## Related guidance
 

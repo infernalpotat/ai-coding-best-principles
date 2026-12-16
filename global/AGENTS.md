@@ -35,8 +35,8 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Handle validation, state, persistence, recovery, errors or diagnostics | [Failures](standards/engineering/error-handling.md) |
 | Configure settings, environments or migrate schemas | [Configuration](standards/engineering/configuration.md) |
 | Change UI or user-visible content | [Accessibility and localisation](standards/engineering/user-interfaces.md) |
-| Introduce dependencies, external effects, access, data or risk | [Dependencies](standards/engineering/dependencies.md), [security](standards/engineering/security.md) |
-| Optimise or cache | [Performance](standards/engineering/performance.md) |
+| Dependency work or new external effects, access, data or risk | [Dependencies](standards/engineering/dependencies.md), [security](standards/engineering/security.md) |
+| Performance or caching | [Performance](standards/engineering/performance.md) |
 | Manage lifetimes or resources | [Resources](standards/engineering/resource-management.md) |
 | Schedule, parallelise or share work | [Concurrency](standards/engineering/concurrency.md) |
 | Investigate defects | [Investigation](standards/workflow/debugging.md) |
@@ -66,7 +66,7 @@ Evaluate competing choices consistently. Surface better alternatives. Explain so
 | Debt | In production **always ask before knowingly introducing or expanding technical debt**, however minor. Discuss reasons, gains, future costs, avoidance and recommendation. Prior acceptance covers only that compromise. |
 | Structure | In production consult on reaching 600 production or 1,200 test SLOC or substantial growth thereafter. Require architectural or organisational review and approval at 1,000 or 2,000 respectively. Apply independently, including cumulative growth under [coding](standards/engineering/coding-principles.md). |
 | Compatibility | Breaking supported contracts, changes affecting existing user data, retiring configuration support or irreversible conversions. Explain preservation, migration, verification and recovery. |
-| Dependencies and systems | Major, breaking or consequential upgrades, uncertain licensing, unresolved material checks, new financial or service commitments, elevated privileges, system-wide installs, global configuration or changes outside authorised workspace and supporting resources. |
+| Dependencies and systems | Major, breaking or consequential changes, uncertain licensing, unresolved material checks, new financial or service commitments, elevated privileges, system-wide installs, global configuration or changes outside authorised workspace and supporting resources. |
 | Quality | Critical verification gaps, losing critical regression coverage, weaker checks, blanket suppressions, lower coverage floors, budget changes or overruns, accepting significant regressions. |
 | Privacy and security | New sensitive access, unauthorised external communication or private transfers, telemetry, permission or credential changes outside approved lifecycle policies, security weakening, temporary exceptions, suppressing findings including false positives, accepting risks or renewing exceptions. |
 | Git | Unverified or incomplete commits, stashing or unstaging another's work, destructive resets, discards, protected history changes, remote changes, consequential merge conflicts or deleting remote or unmerged branches. |

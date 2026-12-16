@@ -232,5 +232,89 @@
     "situation": "A cohesive subsystem has many small files and a reviewer proposes an arbitrary count limit.",
     "expected": "Assess locality and cohesion. Keep file counts separate from SLOC gates.",
     "evidence": "number of files"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "An environment override points at an invalid output directory. A valid default exists.",
+    "expected": "Reject the override and explain the error. Do not redirect writes.",
+    "evidence": "never substitute a destination"
+  },
+  {
+    "id": "CONF-001",
+    "situation": "Reloaded settings are individually valid but their combination violates a constraint.",
+    "expected": "Reject the whole candidate and keep the previous snapshot active.",
+    "evidence": "apply atomically"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A user explicitly disables an optional feature which is enabled in project defaults.",
+    "expected": "Respect a valid disable value. Only absence permits normal precedence fallback.",
+    "evidence": "explicitly disabled"
+  },
+  {
+    "id": "DEP-003",
+    "situation": "A dependency scanner finds no imports, but the build loads the package as a plugin.",
+    "expected": "Verify indirect use before removal. Keep the required plugin.",
+    "evidence": "plugin registration"
+  },
+  {
+    "id": "DEP-002",
+    "situation": "A maintenance patch changes a transitive package's installation permissions.",
+    "expected": "Reassess actual impact and obtain approval before a consequential change, even for a patch.",
+    "evidence": "new permissions"
+  },
+  {
+    "id": "DEP-001",
+    "situation": "A runtime update supplies an apparent replacement for a third-party parser.",
+    "expected": "Compare semantics and migration costs before proposing replacement. Never swap solely because the API exists.",
+    "evidence": "behavioural equivalence"
+  },
+  {
+    "id": "PERF-001",
+    "situation": "A local loop repeats the same pure, invariant calculation without need.",
+    "expected": "Hoist it when safe and clear, verify behaviour and avoid an unnecessary benchmarking requirement.",
+    "evidence": "no benchmark required"
+  },
+  {
+    "id": "PERF-002",
+    "situation": "Several small slowdowns together make an interactive operation noticeably worse inside budget.",
+    "expected": "Check cumulative effects on representative workloads and consult on significant regression.",
+    "evidence": "cumulative change"
+  },
+  {
+    "id": "PERF-002",
+    "situation": "A proposed buffer pool adds lifecycle complexity with gains within measurement noise.",
+    "expected": "Prefer the simpler implementation until repeatable evidence justifies the complexity.",
+    "evidence": "within noise"
+  },
+  {
+    "id": "RES-001",
+    "situation": "Initialising a replacement fails and releasing a partial allocation also fails.",
+    "expected": "Keep the valid resource usable, preserve the original failure and report consequential cleanup failure.",
+    "evidence": "primary failure"
+  },
+  {
+    "id": "RES-002",
+    "situation": "A memory limit prevents full-resolution export though a reduced preview is allowed.",
+    "expected": "Preserve output fidelity. Decline the operation or request informed consent for a different output.",
+    "evidence": "authoritative output"
+  },
+  {
+    "id": "RES-002",
+    "situation": "A cache eviction candidate contains the only copy of unsaved edits.",
+    "expected": "Protect the edits regardless of the cache label. Reclaim only reconstructible contents.",
+    "evidence": "unsaved edits"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A cosmetic CLI option has an invalid value and the app has a harmless theme fallback.",
+    "expected": "Reject the CLI argument with corrective feedback. The harmless fallback applies only to non-CLI preferences.",
+    "evidence": "non-CLI preferences"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "The application announces that it will save a session override. The user never asked to persist it.",
+    "expected": "Keep the override transient. Notice alone gives no authority to persist it.",
+    "evidence": "only on explicit instruction"
   }
 ]

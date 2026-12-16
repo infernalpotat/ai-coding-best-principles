@@ -1,28 +1,33 @@
 # Ownership and resource lifetime
 
-Apply to buffers, files, connections, GPU handles, queues, tasks, subscriptions, locks, timers, temporary storage and caches.
+## Lifecycle
 
-## Mandatory lifecycle
+Name the owner, borrowers, transfers and release point for significant resources including files, connections, locks, memory, GPU handles, tasks, timers and subscriptions. Acquire late and release promptly after the last user, including asynchronous consumers. Prefer native scope-bound cleanup, context managers or explicit disposal. Handle partial initialisation, re-entry, interruption, cancellation and shutdown. Preserve the primary failure and report consequential cleanup failures.
 
-Identify who acquires, owns, borrows, transfers and releases each significant resource. Account for initialisation failure, interruption, cancellation, asynchronous consumers, shutdown and re-entry. Prefer scope-bound native cleanup, context managers or explicit disposal. Garbage collection alone does not define all external resource lifetimes.
-
-Prefer local/exclusive ownership, then borrowing or immutable sharing. Synchronise shared mutation explicitly. Avoid hidden ownership, cycles and extending lifetimes inadvertently. Prefer narrow inputs. Copy when independent state, isolation or safety requires it. Consider structural sharing, snapshots, read-only views and owned working buffers. Check nested mutable references.
+Prefer exclusive ownership, borrowing or immutable sharing. Synchronise shared mutation. Avoid cycles and accidental retention through references, closures, subscriptions or background tasks. Use narrow inputs, snapshots, read-only views and structural sharing. Check nested aliases. Copy when isolation requires it. Keep existing valid resources until replacements are acquired and initialised.
 
 ## Bound growth
 
-| Resource | Strategy |
-|---|---|
-| Caches, logs and temporary artifacts | Evict reconstructible data, rotate and clean up scoped resources. |
-| Queues, workers and network requests | Apply capacity, backpressure, time limits and cancellation. |
-| History and recovery | Agree retention and budgets. Never silently discard unsaved data. |
-| GPU and shared buffers | Track pending users, release only after last use and preserve valid resources on allocation failure. |
-| Large input | Assess streaming, validation and incremental processing. |
+Set workload-specific limits for growing collections, queues, caches, logs, histories, workers and requests. Use backpressure, timeouts, cancellation, rotation and scoped cleanup. Obtain approval for performance budgets. Check consequential resource needs before committing where practical. Stream, chunk or process incrementally when useful. Require demonstrated benefit for pooling, preallocation or complex reuse.
 
-Choose project-specific limits for potentially unbounded growth. Obtain approval for performance budgets. Reclaim unused resources and suspend optional work safely. Follow established policy for preview changes and history retention. Never silently lower output quality. Reject unsafe work gracefully.
+## Resource pressure
+
+Protect correctness, integrity and retention guarantees throughout. Adapt this order to the constrained resource. Restore temporarily degraded functionality when safe and capacity returns.
+
+| Order | Action | Conditions |
+|---|---|---|
+| 1–2 | Release unused temporary buffers and completed task resources, then evict caches, thumbnails and intermediates | Release after last use. Evict only reconstructible contents. Pending work follows its cancellation contract. |
+| 3–5 | Defer optional work, reduce concurrency or batch size, then switch algorithms | Automatic where safe with equivalent results. |
+| 6 | Reduce interactive preview quality temporarily | Follow documented policy and disclose consequential changes. |
+| 7 | Trim undo or redo history and recovery snapshots | Only within approved retention guarantees. |
+| 8–9 | Reject unsafe new work with actionable guidance, then offer alternatives | Require informed consent for consequential compromises. Never reduce authoritative output quality, resolution, accuracy or completeness without explicit user consent. |
+| 10 | Shut down under control | Last resort when continuation is unsafe. |
+
+Never automatically discard unsaved edits, authoritative data or recovery originals, regardless of where stored.
 
 ## Verify
 
-Test significant acquisition, repeated use, release, cancellation, partial initialisation, exhaustion, leaks and shutdown with supported diagnostics. Measure representative sustained workloads where relevant. Distinguish retained capacity from actual leaks. Investigate uncontrolled growth as a defect and disclose missing platform verification.
+Test acquisition, partial initialisation, repeated use and release, replacement failure, cancellation, exhaustion, restoration, cleanup failure, leaks and shutdown. Measure sustained representative workloads where relevant. Distinguish intentional caching and retained capacity from leaks. Treat uncontrolled growth as a defect and disclose missing platform checks.
 
 ## Related guidance
 

@@ -2,25 +2,24 @@
 
 Apply during architecture, tuning and efficiency-sensitive changes. Protect correctness, safety and user data throughout.
 
-## Default choices
+## Match evidence to the work
 
-| Context | Decision |
+Design for credible workloads and execution frequency without speculative scale. Consider time and space complexity, locality, collection sizes, ordering and access patterns. Reject changes that compromise correctness or data integrity. Record unrelated opportunities separately. Theoretical inefficiency alone is insufficient evidence of debt.
+
+| Class | Decision and evidence |
 |---|---|
-| Ordinary work | Prefer the simpler efficient approach. Remove obvious duplicate computation, copies, allocations and unnecessary I/O. |
-| Potential scaling issue | Consider time and space complexity, data locality, collection size and execution frequency. Compare iteration, indexing, ordering and memory needs. |
-| Repeated searches, nested loops or repeated queries | Evaluate indexing, precomputation or batching. Small data may favour a simple scan. |
-| Hot path | Define workloads early. Measure practical effects of changes on all relevant metrics. |
-| Unrelated opportunity | Record a useful proposal. Theoretical inefficiency alone does not establish debt. |
+| Fundamental efficiency | Use judgment. Prefer equally clear, more efficient algorithms and structures. Remove obvious repeated calculations, sorting, copies, allocations or I/O safely. Verify behaviour. No benchmark required for simple low-risk improvements. |
+| Structural optimisation | Justify indexing, batching, streaming or incremental updates against workload and memory needs. Check repeated queries, nested scans, unbounded recursion, growing strings and redundant full reprocessing. Small inputs may favour simple scans. |
+| Targeted optimisation | Profile suspected bottlenecks first. Compare alternatives and produce reproducible before-and-after measurements for confirmed hot paths. |
+| Specialised optimisation | Require representative measurements, alternatives and risk analysis for substantial complexity such as pooling, custom memory layouts, SIMD, unsafe code or parallelisation. Obtain approval and an ADR for material architecture changes. |
 
-Review redundant sorting, cloning, unbounded recursion, growing strings, excessive intermediates and full processing after local edits. Prefer hoisting invariants, reuse, batching and incremental updates when sufficient. Require evidence for substantial complexity such as specialised layouts, pooling, unsafe optimisations or parallel execution.
+## Budgets and regressions
 
-## Budgets and evidence
+Obtain approval before setting, changing or removing budgets. In [local performance records](../../templates/PERFORMANCE.md) specify targets, hardware, representative workloads and commands for critical or performance-sensitive work. Document consequential choices, trade-offs, assumptions and when to reconsider.
 
-For performance-sensitive projects and critical operations obtain approval before creating, relaxing or removing budgets. Use [local performance documentation](../../templates/PERFORMANCE.md) for approved targets, hardware, representative workloads and commands.
+Verify correctness. Compare equivalent optimised builds, stable environments and comparable cache states. Use appropriate warm-up, repetitions and percentiles. Disclose variability and missing measurements. Distinguish predictions from measured gains. Require meaningful demonstrated benefit for extra complexity or reduced clarity. Prefer reverting isolated optimisations whose gains are within noise or immaterial.
 
-Baseline, profile, identify the bottleneck, compare alternatives, verify correctness, repeat measurements and disclose all consequential trade-offs. Use equivalent optimised builds, stable environments, sufficient repetitions, appropriate warm-up and percentiles. Investigate noise. Never equate theoretical improvement with measured gains. Reconsider isolated unsuccessful optimisations.
-
-Block completion for reproducible budget violations until fixed or explicitly accepted. Consult on significant regressions even inside budget. Disclose unavailable measurements and evaluate accepted compromises as debt.
+Assess absolute, relative and cumulative change, frequency, user impact, budget, variation and competing resource costs. Automate critical workload regression checks when reliable. Consult on significant regressions even within budget. Block completion for reproducible violations pending correction or explicit acceptance. Evaluate accepted compromises as debt.
 
 ## Caches and verification
 

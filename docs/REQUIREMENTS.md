@@ -1,6 +1,6 @@
 # Requirements index
 
-This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–8 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
+This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–12 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
 
 See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The [decision scenarios](../tests/scenarios/decisions.json) illustrate cases where an agent must exercise judgment.
 
@@ -95,33 +95,33 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 
 | ID | Approved outcome |
 |---|---|
-| CONF-001 | Coordinate configuration centrally with domain ownership. Separate preferences, state and derived data. Restrict mutable globals. |
-| CONF-002 | Approve new user-facing settings. Document precedence and inspect effective values safely. Isolate environments. |
+| CONF-001 | Coordinate resolution centrally with domain-owned schemas. Separate preferences, state and derived data. Restrict mutable globals. Prefer immutable snapshots. Validate combinations and apply changes atomically, keeping valid state on failure. |
+| CONF-002 | Approve new user-facing settings and architecturally significant hot reload. Distinguish absence, disablement and invalid overrides. Reject consequential errors. Allow only documented safe fallbacks, show effective values and sources with secrets redacted, isolate environments and keep overrides transient. |
 | CONF-003 | Version evolving persistent schemas independently. Incrementally validate lossless migrations, preserve originals and unknown fields, approve retirement. |
 
 ## [Dependency lifecycle](../global/standards/engineering/dependencies.md)
 
 | ID | Approved outcome |
 |---|---|
-| DEP-001 | Evaluate need, provenance, security, licences, maintainability, fit, footprint, coupling and privacy for all dependency types. |
-| DEP-002 | Require approval and an ADR for every significant dependency. Disclose additions and record meaningful decisions. |
-| DEP-003 | Use ecosystem lock and integrity controls. Isolate maintenance and approve major or consequential upgrades. |
-| DEP-004 | Monitor direct and indirect risks. Generate SBOMs for substantial distributed products where supported. |
+| DEP-001 | Prefer adequate standard facilities. Assess direct and indirect need, provenance, compatibility, security, licences, maintenance, footprint, reproducibility, coupling and privacy across production and tooling. |
+| DEP-002 | Require approval and a local ADR for significant dependencies and their replacement or removal. Disclose additions. Verify indirect use and equivalence before cleanup or substitution. |
+| DEP-003 | Review necessity during substantial maintenance, major upgrades and release preparation. Isolate changes, maintain manifests, locks, integrity controls, docs and tests. Approve major, breaking or consequential changes regardless of label. |
+| DEP-004 | Assess abandonment, vulnerabilities and new permissions. Automate checks for unused, outdated, vulnerable and conflicting packages and generate release SBOMs for substantial distributed applications where supported. |
 
 ## [Performance](../global/standards/engineering/performance.md)
 
 | ID | Approved outcome |
 |---|---|
-| PERF-001 | Consider measured frequency, complexity, locality, appropriate data structures and tuning costs. |
-| PERF-002 | Approve budgets and revisions. Establish reproducible before/after benchmarks, investigate regressions and record trade-offs. |
+| PERF-001 | Use judgment for obvious efficiencies and workload evidence for structural changes. Profile targeted work. Require measurements and risk analysis before accepting specialised complexity. |
+| PERF-002 | Approve budget changes. Compare reproducible baselines, investigate cumulative user and resource impact, automate reliable critical checks and document trade-offs and review conditions. |
 | PERF-003 | Justify caches and test consistency. Require approval and an ADR for consequential caching infrastructure. |
 
 ## [Resource lifecycle](../global/standards/engineering/resource-management.md)
 
 | ID | Approved outcome |
 |---|---|
-| RES-001 | Define ownership, cleanup and bounded growth. Test significant lifecycles, exhaustion and recovery. |
-| RES-002 | Protect data, undo retention and output fidelity when degrading. Prefer borrowing and bounded reuse. |
+| RES-001 | Define ownership, deterministic cleanup and bounded growth. Preserve primary errors and valid resources through replacement failure. Test exhaustion, cleanup, recovery and repeated lifecycles. |
+| RES-002 | Prefer borrowing and justified reuse. Reclaim disposable resources first. Protect user data, history and recovery guarantees. Restore degraded previews safely and require informed consent before reducing output fidelity. |
 
 ## [Concurrency](../global/standards/engineering/concurrency.md)
 
