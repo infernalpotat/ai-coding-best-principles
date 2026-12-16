@@ -1,6 +1,6 @@
 # Requirements index
 
-This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–17 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
+This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–22 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
 
 See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The [decision scenarios](../tests/scenarios/decisions.json) illustrate cases where an agent must exercise judgment.
 
@@ -170,9 +170,9 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 
 | ID | Approved outcome |
 |---|---|
-| REV-001 | Review actual changes independently of implementation reasoning. Report concise compliance evidence and unresolved risks. |
-| REV-002 | Use independent AI review for substantial work and PRs where supported and authorised. Preserve human approval. |
-| REV-003 | Distinguish Complete, Implemented with incomplete verification, Partially complete and Blocked. |
+| REV-001 | Review the whole change against requirements and evidence. Classify findings by severity, verify them independently, escalate serious risks and preserve scope. |
+| REV-002 | Require independent AI review for substantial changes and PRs where supported and authorised. Default to read-only, one pass and targeted follow-up for major or critical fixes. Renew after material architectural changes. Preserve human authority. |
+| REV-003 | Report status, evidence, exceptions, review priorities and integration state proportionately. Distinguish Complete, Implemented with incomplete verification, Partially complete and Blocked. |
 
 ## [Execution](../global/standards/workflow/implementation.md)
 
@@ -185,17 +185,17 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 
 | ID | Approved outcome |
 |---|---|
-| BUG-001 | Confirm non-trivial root causes, establish regression protection and distinguish containment. |
-| BUG-002 | Reassess after three failed corrections. Persist complex, unresolved or multi-session investigations. |
+| BUG-001 | Use competing hypotheses and controlled probes. Require evidence for fixes, confirm non-trivial causes, test related regressions and disclose containment or uncertainty. |
+| BUG-002 | Count failed fixes per defect across sessions. Reassess at three, consult before further fixes after six and escalate earlier for repetition, stalled progress, risk or scope changes. Preserve investigation evidence. |
 
 ## [Documentation](../global/standards/workflow/documentation.md)
 
 | ID | Approved outcome |
 |---|---|
 | DOC-001 | Use explanatory comments and tracked TODOs. Document public and shared internal interfaces proportionately. |
-| DOC-002 | Scale local documents to complexity. Use Git for history, no separate changelog. Maintain a single authority per fact. |
+| DOC-002 | Scale documentation to complexity. Read essential, active, specialist and historical context selectively. Keep one authority per fact, stable references and Git history without a separate changelog. |
 | DOC-003 | Assess impact on every change. Audit at milestones, releases, major architecture changes and substantial discrepancies. |
-| DOC-004 | Maintain plans and conditional status summaries. Follow issue tracker and local backlog boundaries. |
+| DOC-004 | Maintain active plans, approved roadmap and optional status. Respect tracker and backlog boundaries. Archive completed plans and investigations while preserving decision and resolution evidence. |
 | DOC-005 | Require architecture overview diagrams, record supersession and prefer testable text diagrams. |
 
 ## [Git](../global/standards/workflow/git.md)
@@ -205,8 +205,8 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 | GIT-001 | Preserve initial index and worktree. Use separate worktrees for independent concurrent AI edits. |
 | GIT-002 | Allow verified coherent incremental commits. Preserve unfinished work uncommitted unless approved. |
 | GIT-003 | Use scoped Conventional Commits, meaningful bodies and direct record references. Follow repository exceptions. |
-| GIT-004 | Use main/develop and task branches with approved squash integration. Isolate standalone fixes. |
-| GIT-005 | Require authorised remote scope or per-push approval. Protect permissions, published history and destructive actions. |
+| GIT-004 | Preserve main, develop and task branches. Isolate standalone fixes. Review locally or through the available infrastructure. Verify both revisions and obtain human approval before squash integration into develop. Verify the result before cleanup. |
+| GIT-005 | Require authority for remote creation, configuration and publication. Honour approved remote scope or per-push approval. Protect permissions, published history and destructive actions. Defer remote operations during outages. |
 
 ## [Pull requests](../global/standards/workflow/pull-requests.md)
 

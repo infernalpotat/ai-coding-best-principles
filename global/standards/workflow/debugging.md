@@ -1,26 +1,26 @@
 # Investigate defects
 
-Use for defects, unexplained behaviour, failing checks or persistent regressions. Preserve initial evidence and protect affected user data.
+## Establish the cause
 
-## Investigation loop
+1. Preserve evidence and user data. Compare expected and observed behaviour against authoritative contracts. Record versions and conditions. Create a minimal reproduction or failing regression test with synthetic inputs where practical. If unreproduced, compare environments and gather evidence.
+2. Inspect authorised logs and recent changes. Separate confirmed causes, probable explanations, hypotheses and unknowns. Rank competing explanations by evidence. Vary one significant factor at a time where possible.
+3. Require evidence before corrective production edits. Isolate experiments. Before trying an unrelated hypothesis, isolate or safely undo only your own failed edits. Protect unrelated work.
+4. Make the smallest complete correction. Confirm the cause before declaring a non-trivial defect resolved. Repeat the original reproduction and related regressions. Check similar components proportionately and investigate why consequential defects escaped verification. Remove temporary instrumentation.
 
-1. Establish expected behaviour from authoritative contracts. Record versions, conditions and safe reproduction with synthetic inputs.
-2. Inspect logs, recent changes and transitions. Label confirmed observations, probable explanations, hypotheses and unknowns distinctly.
-3. Form competing explanations. Vary one condition at a time where possible. Instrument only as needed and retain useful diagnostics safely.
-4. Confirm the underlying mechanism before declaring a non-trivial defect resolved. Check related implementations, establish a failing regression case and correct the cause.
-5. Repeat the original reproduction and adjacent cases. Review regressions, remove temporary instrumentation, reconcile records and disclose remaining limits.
+## Count failed corrections per defect
 
-## Escalation
+Count each proposed fix, replacement fix or compensating behaviour change that fails verification. Exclude reading, research, logs, instrumentation, reproductions and diagnostic probes testing a hypothesis without attempting a fix. Preserve the cumulative count across sessions and reassessments.
 
-| Situation | Required action |
+| Trigger | Required action |
 |---|---|
-| Three failed correction attempts on the same defect | Stop speculative edits. Reassess assumptions, unsuccessful hypotheses and missing evidence. Restore isolated failed experiments and change strategy. Investigative probes are distinct from correction attempts. |
-| Intermittent failure | Preserve conditions, seeds and observations. Improve instrumentation without arbitrary sleeps. |
-| Unavailable hardware or services | Seek alternate evidence and disclose what remains unverified. |
-| Workaround only | Explain containment, outstanding cause and trade-offs. Obtain approval and track debt. |
-| External blocker | Report what was attempted, risk, remaining decision and independent progress. |
+| Each failure | Inspect results and update the hypothesis. |
+| Three failed correction attempts | Stop speculative edits. Reassess assumptions, failed hypotheses, missing evidence and strategy before another fix. |
+| Six failed corrections | Record the count, result and next decision locally, then consult the owner. Until authorised, limit this defect to safe read-only investigation. Continue independent authorised work. |
+| Repetition, stalling, added risk or scope growth | Escalate earlier with evidence and options. Consult before architectural restructuring. |
+| Intermittent or environment-dependent | Preserve seeds and conditions. Seek alternative evidence and disclose gaps. |
+| Workaround or symptom relief only | Disclose uncertainty and trade-offs. Keep the investigation open. Obtain applicable debt approval before containment. |
 
-For complex, unresolved or multi-session problems maintain a local [investigation](../../templates/INVESTIGATION.md). Do not mask a defect with fallback values, broad catches or repeated reruns. Reopen decisions only when evidence warrants it.
+For complex, unresolved or multi-session work maintain a local [investigation](../../templates/INVESTIGATION.md) with significant failed hypotheses, results, attempt count, decisions, blockers and next action. Never mask defects with arbitrary delays, excessive retries, fallback values, broad suppression or weaker assertions.
 
 ## Related guidance
 

@@ -18,7 +18,7 @@ For a permitted exception to a mandatory rule explain the rule, reasons, complia
 
 ## Find context before editing
 
-1. Establish outcome, acceptance criteria, root, branch and staged, unstaged and untracked work. Read applicable path instructions, README, plan, decisions, glossary and debt. Never assume ownership.
+1. Establish outcome, acceptance criteria, root, branch and staged, unstaged and untracked work. Read applicable path instructions and README, then relevant plans, decisions, glossary and debt. Consult history on demand. Never assume ownership.
 2. Classify project and task complexity and risk separately. Explain during planning. Apply the higher plausible safeguards until uncertainty clears. Raise on evidence, consult before lowering. Reassess scope, data, distribution, privileges, dependencies and concurrency changes.
 3. Verify languages, versions, platforms, frameworks, tools, checks and conventions from code, manifests, locks and CI. Resolve paths below relative to this guide’s physical directory (follow the AGENTS.md link). In this library use `global/`. In managed installs use `${CODEX_HOME:-$HOME/.codex}/.engineering-standards/current`.
 4. Read applicable guidance explicitly before decisions. Use just the matching sections and templates. Reuse unchanged context, recheck on scope changes, checkpoints or context loss. Inspect relevant profiles under `standards/{languages,frameworks,libraries,platforms,specialisations}/`. For a missing profile consult authoritative version-matched sources, apply verified conventions and propose a reusable referenced profile for approval. Disclose missing required evidence or tools. Continue safe independent work.
@@ -44,7 +44,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Change behaviour or tests | [Testing](standards/quality/testing.md) |
 | Identify a compromise, exception or cleanup | [Technical debt](standards/quality/technical-debt.md) |
 | Maintain documentation or records | [Documentation](standards/workflow/documentation.md) and relevant files under `templates/` |
-| Stage, branch, commit or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
+| Stage, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
 
 ## How to work with the owner
 
@@ -76,8 +76,8 @@ Evaluate competing choices consistently. Surface better alternatives. Explain so
 **Separate decisions.** Preserve the boundaries below even when related engineering work is approved.
 
 - Require separate authority for destructive operations affecting existing user data, rewriting published history, force pushes, permission expansion and global deployment. Never grant or expand your own permissions.
-- Push only within verified owner-approved standing project policy or explicit per-push approval. Check all outgoing commits and destination. After an authorised task push, prepare its pull request. Never approve your own PR. An implementation change invalidates prior review approval.
-- Merge only with fresh human approval and successful mandatory checks. Squash task branches into develop. After authorised release preparation, release approval covers the ancestry-preserving merge into main and version tag. Publication needs separate approval first, including where tagging automatically publishes.
+- Push only within verified owner-approved standing project policy or explicit per-push approval. Check all outgoing commits and destination. After an authorised task push, use PRs where supported or equivalent documented review. Never approve your own PR. An implementation change invalidates prior review approval.
+- Require fresh human approval and successful mandatory checks before any integration, including local merges. Squash task branches into develop at integration. After authorised release preparation, release approval covers the ancestry-preserving merge into main and version tag. Publication needs separate approval first, including where tagging automatically publishes.
 
 ## Working agreements
 
@@ -87,7 +87,7 @@ Explain small tasks briefly. Persist substantial production plans with criteria,
 
 Prefer cohesive features, inward dependencies, clear names, immutable transformations, pure logic and explicit effects. Centralise shared rules without coupling unrelated domains. Avoid speculative infrastructure.
 
-Default to test-first work. Derive expectations independently. Protect originals during recovery. Never conceal partial failure. Reproduce defects, confirm causes and retain regression protection. Reassess after three failed corrections. Stop affected actions on suspected credential exposure.
+Default to test-first work. Derive expectations independently. Protect originals during recovery. Never conceal partial failure. Reproduce defects, confirm causes and retain regression protection. Count failed fixes per defect across sessions. Reassess at three. Consult before further fixes at six, earlier for stalled progress or increased risk. Stop affected actions on suspected credential exposure.
 
 Check baselines and test incrementally. Meet applicable Standard checks before completion and higher milestone requirements. Identify reused evidence. No new warnings. Keep new projects warning-free. Never hide failures, weaken controls or adjust expectations merely to pass. Verify every critical behaviour plus 95% line and 90% branch coverage in critical code where applicable. Document alternative evidence and gaps.
 

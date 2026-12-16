@@ -11,7 +11,7 @@ Check HEAD, current branch, target base, index, unstaged and untracked paths, re
 | Independent concurrent AI development | Require separate branches and worktrees. Prefer isolation for interrupts and experiments. |
 | Unrelated dirty edits | Preserve content and index. Isolate paths or verified hunks. Ask on ambiguous overlap. |
 | Authorised remote inspection | Fetch without modifying user work. Only use a clean intended fast-forward under established workflow. Investigate divergence. |
-| Cleanup | Remove only own completed integrated branches and worktrees after verifying no outstanding work. For squash merges verify PR and content explicitly. |
+| Cleanup | Remove only own completed integrated branches and worktrees after verifying no outstanding work. For squash merges verify content and any applicable review record. |
 
 Ask before discarding or stashing prior work, unstaging others’ edits, altering hooks or remote configuration, deleting unmerged or remote branches, destructive resets and published history changes. Obtain separate approval for force pushes. Do not amend, rebase or overwrite another's history on assumed authority.
 
@@ -23,9 +23,29 @@ Inspect the staged diff, protect prior selections, check secrets and artifacts, 
 
 Default to `type(scope): imperative outcome`. Prefer roughly 50 characters, soft cap 72 including prefix, no trailing period or padding. Use feat, fix, refactor, perf, test, docs, style, build, ci, chore or revert. Scope by domain. For nontrivial work include rationale and relevant consequences in the body. Mark breaks with ! and an explicit breaking change footer. Reference all directly relevant ADR, plan and debt IDs. Automate where practical.
 
-## Before publishing
+## Review route
 
-Verify owner-approved local remote policy or obtain per-push approval. Inspect destination, branch, entire outgoing range, unexpected commits, sensitive content, protection rules, deployment effects and current checks. Verify outcome. Never self-grant permissions. Create the review request after authorised feature push.
+Follow compatible repository requirements and branch protections. Never create or configure remotes, publish or expand Git permissions without owner authority. Local instructions alone cannot grant permissions.
+
+| Infrastructure | Procedure |
+|---|---|
+| Local only | Present a local review in conversation. No separate PR file required. |
+| Remote with PRs | After an authorised task-branch push create the [pull request](pull-requests.md) within external permissions. |
+| Remote without PR support | Document equivalent review and human approval. |
+| Expected remote unavailable | Preserve local commits and defer remote operations. Never bypass required checks or review. |
+
+Before pushing verify the owner-approved standing policy or obtain per-push approval. Inspect destination, branch, entire outgoing range, unexpected commits, sensitive content, protections, deployment effects and checks. Verify the result.
+
+## Task integration
+
+Preserve incremental commits through review. Present source and destination branches and exact revisions, affected files, outcome, significant decisions, debt, risks, verification gaps and results, independent findings, open decisions and proposed squash message. Use the [completion summary](../quality/code-review.md) proportionately.
+
+1. Require mandatory checks and explicit human approval for integration into develop, even locally. Independent review never grants approval.
+2. Immediately before integration verify both revisions. If the source changed, stop and review the new candidate. If the destination advanced, reassess compatibility and rerun affected checks. Implementation or material changes invalidate approval. Resolve uncertainty with the owner.
+3. Squash only at integration. Preserve rationale and applicable plan, ADR and debt references in the commit.
+4. Verify the integrated content and checks before declaring success. Retain the task branch until verified. On failure report the state and preserve recovery options. Apply cleanup rules only after success.
+
+Integration into main and release operations require [separate release authority](releases.md). Publication remains independent.
 
 ## Related guidance
 
