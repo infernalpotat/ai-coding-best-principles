@@ -1,0 +1,45 @@
+"""Local repository checks and optional coverage gates."""
+import re
+from pathlib import Path
+
+CRITICAL = ("bundle", "deploy", "install", "update", "rollback")
+SENSITIVE = re.compile(
+    r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
+    r"|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{30,}"
+    r"|(?:AKIA|ASIA)[A-Z0-9]{16}"
+    r"""|(?i:\b(?:password|secret|api_key|access_token)\s*[:=]\s*['"][^'"\n]{16,}['"])"""
+)
+
+
+def check_secrets(name: str, content: str) -> None:
+    """Stop on common credential markers without echoing any matched content."""
+    if SENSITIVE.search(content):
+        raise ValueError(f"Possible credential in {name}. Review privately before publishing")
+
+
+def check_sources(root: Path) -> None:
+    """Check owned source and documentation paths, excluding unrelated home data."""
+    paths = [*root.glob("*.md"), root / "bundle.json", root / "VERSION"]
+    for folder in ("scripts", "global", "docs", "tests"):
+        paths.extend((root / folder).rglob("*"))
+    for path in paths:
+        if path.is_symlink():
+            raise ValueError(f"Unexpected repository link {path}")
+        if path.is_file() and path.suffix in {".md", ".json", ".py", ""}:
+            data = path.read_text(encoding="utf-8")
+            check_secrets(str(path.relative_to(root)), data)
+            if path.suffix == ".py":
+                compile(data, str(path), "exec")
+
+
+def check_coverage(entries: dict) -> None:
+    """Validate each critical module independently, without rounding up."""
+    for module in CRITICAL:
+        name = f"scripts/{module}.py"
+        if name not in entries:
+            raise ValueError(f"Missing coverage for {name}")
+        summary = entries[name]["summary"]
+        if (not summary["num_statements"]
+                or 100 * summary["covered_lines"] < 95 * summary["num_statements"]
+                or 100 * summary["covered_branches"] < 90 * summary["num_branches"]):
+            raise ValueError(f"Critical line or branch coverage below minimum in {name}")

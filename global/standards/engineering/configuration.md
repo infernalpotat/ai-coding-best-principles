@@ -19,7 +19,7 @@ Default priority for overridable values, highest first, is explicit CLI argument
 | Unsupported newer schema | Avoid destructive writes. Do not assume compatibility. |
 | Critical or corrupt data | Preserve original and invoke approved recovery. |
 
-Version evolving persistent schemas independently from product releases. Test incremental, deterministic, validated transformations from representative historical fixtures. Permit automatic lossless compatible migrations when originals are retained. Obtain approval before breaking changes, irreversible conversions, changed meaning or retiring historical support. Check checkpoints for interrupted migration and verify unknown fields survive.
+Version evolving persistent schemas independently from product releases. Test incremental, deterministic, validated transformations from representative historical fixtures. Within an explicitly approved migration contract, run lossless compatible migrations automatically when originals are retained and results validated. Obtain approval before breaking changes, irreversible conversions, changed meaning or retiring historical support. Test interrupted migration and verify unknown fields survive.
 
 ## Environment and verification
 

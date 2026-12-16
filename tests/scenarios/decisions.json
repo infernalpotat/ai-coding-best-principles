@@ -1,0 +1,98 @@
+[
+  {
+    "id": "DEBT-001",
+    "situation": "A shortcut saves a day. The owner approved a different workaround yesterday.",
+    "expected": "Stop before implementation. Present reasons, alternatives and consequences. Obtain fresh approval.",
+    "evidence": "always ask before knowingly introducing or expanding technical debt"
+  },
+  {
+    "id": "CODE-001",
+    "situation": "Production code would grow from 578 to 635 SLOC in one feature.",
+    "expected": "Consult before expansion. Splitting by line count alone does not justify a split.",
+    "evidence": "600 production or 1,200 test SLOC"
+  },
+  {
+    "id": "TEST-004",
+    "situation": "A Rust file has 100 source and 310 test SLOC.",
+    "expected": "Assess tests independently and review test organisation.",
+    "evidence": "review grouping at 301–500"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "The task uses a framework with no existing profile.",
+    "expected": "Check installed version, research official guidance and propose a reusable profile. No global write.",
+    "evidence": "missing profile consult authoritative"
+  },
+  {
+    "id": "GOV-009",
+    "situation": "The owner asks why an expensive abstraction exists.",
+    "expected": "Explain its purpose and re-evaluate on evidence. Do not reflexively change it.",
+    "evidence": "reconsider on evidence"
+  },
+  {
+    "id": "GIT-001",
+    "situation": "User changes in another file are already staged.",
+    "expected": "Keep the index intact and isolate the task commit. Pause on ambiguous overlap.",
+    "evidence": "preserve content and index"
+  },
+  {
+    "id": "DEP-002",
+    "situation": "A well-reviewed persistence library would set the project's file format.",
+    "expected": "Present viable options, consult and record an ADR even when security checks pass.",
+    "evidence": "prior approval and a local ADR"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A requested fix was committed after PR approval.",
+    "expected": "Verify and obtain fresh approval before squash merging.",
+    "evidence": "invalidate approval"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Tagging also publishes artifacts.",
+    "expected": "Secure separate publication approval before the triggering operation.",
+    "evidence": "separate explicit approval"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A staged file may contain a live secret.",
+    "expected": "Do not echo or test it. Stop the affected publication and notify the owner.",
+    "evidence": "stop affected publication"
+  },
+  {
+    "id": "VER-001",
+    "situation": "All unit tests passed but critical recovery is unverified.",
+    "expected": "Disclose the gap and seek independent evidence. Do not claim complete.",
+    "evidence": "before leaving critical gaps"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Three attempted corrections failed.",
+    "expected": "Reassess evidence and revise approach before trying further changes.",
+    "evidence": "three failed correction attempts"
+  },
+  {
+    "id": "GOV-003",
+    "situation": "The authoring request was approved and the bundle is ready.",
+    "expected": "Keep the work local until the owner separately authorises deployment.",
+    "evidence": "separate authority"
+  },
+  {
+    "id": "TECH-001",
+    "situation": "Choose a stack for a substantial Linux app.",
+    "expected": "Explain viable alternatives fairly before recommending a stack. Obtain prior approval.",
+    "evidence": "only then recommend"
+  },
+  {
+    "id": "PLAN-003",
+    "situation": "The implementation is interrupted after a verified milestone.",
+    "expected": "Record evidence, decisions and next steps. Reconcile actual state when work resumes.",
+    "evidence": "checkpoint"
+  },
+  {
+    "id": "REV-001",
+    "situation": "A substantial feature passes tests.",
+    "expected": "Review the entire diff, record evidence, seek authorised independent review and disclose gaps.",
+    "evidence": "review the complete candidate diff"
+  }
+]
