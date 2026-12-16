@@ -6,7 +6,9 @@
 
 ## Overview
 
-Replace this illustrative dependency diagram with the actual architecture. Label dependency direction separately from runtime flow.
+{Cover applicable system context, components, dependencies, runtime, data, state and deployment views. Combine where clear. Distinguish proposed designs and link ADRs.}
+
+Replace this dependency example with the implemented structure. Label dependency direction, runtime communication and data flow separately.
 
 ```mermaid
 flowchart LR

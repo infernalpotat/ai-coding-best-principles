@@ -10,11 +10,11 @@
 
 ## 3. Evaluation criteria
 
-{Priorities and hard constraints derived from those needs.}
+{Agree Mandatory, Important and Desirable criteria before assessing options. Eliminate failures of mandatory requirements.}
 
 ## 4. Viable alternatives
 
-{Identify realistic languages, frameworks and important library combinations. Justify exclusions.}
+{Compare viable end-to-end stacks including runtimes, build, testing and distribution. Give reasons for exclusions.}
 
 ## 5. Individual assessments
 
@@ -22,9 +22,9 @@
 
 ## 6. Comparison
 
-| Criterion | {Option A} | {Option B} | Evidence or uncertainty |
-|---|---|---|---|
-| {priority} | {assessment} | {assessment} | {reference} |
+| Criterion | Priority | {Option A} | {Option B} | Evidence and uncertainty |
+|---|---|---|---|---|
+| {need} | {rank} | {assessment} | {assessment} | {measured, documented, estimated or unknown, source or experiment} |
 
 ## 7. Recommendation
 
@@ -32,7 +32,7 @@
 
 ## 8. Risks and compromises
 
-{Maintenance, migration, tooling, performance and dependency costs.}
+{Ownership, portability, interoperability, migration, recovery, tooling and dependency costs. Identify unresolved experiments.}
 
 ## 9. Approval
 

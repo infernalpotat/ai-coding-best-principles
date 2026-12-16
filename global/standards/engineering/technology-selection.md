@@ -1,36 +1,31 @@
 # Choosing a technology stack
 
-Use for new projects or significant technology changes. Start with the intended outcome and constraints. Existing profiles, previous projects and personal familiarity confer no automatic preference.
+Start with outcomes. Preserve established stacks. Familiarity, existing profiles and novelty confer no preference. Default to Linux. Plan Windows support when distribution warrants it. Never promise untested support.
 
-## Mandatory proposal sequence
+## Decision matrix
 
-For a substantial project use the [assessment template](../../templates/TECHNOLOGY_ASSESSMENT.md). Complete these steps in order before implementation.
-
-1. Capture objectives, workloads, target users and measurable success criteria.
-2. Establish hard constraints such as Linux support, distribution, offline operation, costs and licensing.
-3. Agree on the evaluation criteria that matter most. Explain trade-offs without inventing precision.
-4. Identify all viable alternatives found for languages, frameworks and major libraries. Explain exclusions, including a lack of alternatives when applicable.
-5. Justify each candidate with strengths, weaknesses, assumptions and version-matched sources. Credit genuine advantages over the eventual recommendation.
-6. Compare using consistent criteria. Separate measured performance from estimates.
-7. Only then recommend a stack tied to actual requirements. Explain what would change the decision.
-8. Identify residual costs, portability limits and likely migration or maintenance risks.
-9. Obtain explicit approval for the substantial stack and each significant dependency, possibly in one clearly scoped decision.
-10. Preserve the rationale, alternatives and decision in a local ADR. Link consequential dependency records and implementation plans.
-
-## Comparison dimensions
-
-| Dimension | Evaluate |
+| Context | Minimum response |
 |---|---|
-| Fit | Domain primitives, safety, architecture and ability to meet actual workloads. |
-| Lifetime cost | Simplicity, documentation, hiring or learning burden, sustainability, dependencies and licensing. |
-| Delivery | Supported targets, packaging, runtime requirements, reproducible builds, updates and distribution. |
-| Evidence | Tests, tooling, diagnostics, profiling, release stability and security support. |
+| Small disposable script / reusable utility | Choose autonomously, briefly justify reusable choices. |
+| Standard standalone application | Compare viable options concisely and obtain approval. |
+| Substantial application | Complete the [assessment](../../templates/TECHNOLOGY_ASSESSMENT.md), obtain approval and record a local ADR. |
+| Designated experiment | Choose within approved scope and risk gates. Reassess before production. |
+| Additional application language | Explain cumulative complexity and obtain approval. |
+| Conventional supporting scripts or natural DSLs such as SQL | Choose autonomously within architecture, runtime, dependency and risk gates. |
+| Framework or runtime replacement | Formal assessment and approval. For migration require approved plan and ADR including interoperability, compatibility, rollback and long-term benefit. |
 
-## Exceptions and checks
+## Assessment sequence
 
-Choose proportionately for small scripts and utilities. Explain material choices. Preserve existing stacks unless a change is justified and approved. Avoid extra languages without benefit. Linux is the default. Include Windows when warranted by distribution. Do not promise untested platform support.
-
-Verify toolchains, critical package compatibility and platform constraints. If a profile is absent, research authoritative current guidance for the relevant versions and propose a reusable standard. Never write global profiles on project authority.
+1. Define users, workloads, lifetime, outcomes and measurable success.
+2. Establish mandatory constraints first, including targets, distribution, offline operation, licensing and cost.
+3. Agree criteria before evaluating candidates. Rank Mandatory (disqualifying), Important (decision drivers), Desirable (tie-breakers). Prefer qualitative ratings. Use numerical weights only for meaningful measurements or explicit priorities.
+4. Identify all realistic combinations of languages, runtimes, frameworks, key libraries, build, test and distribution tools. Explain exclusions and absent alternatives. No quotas.
+5. Assess strengths, costs and limitations consistently. Check domain fit, safety, maturity, support, diagnostics, security, documentation, learning, performance, packaging, portability, reproducibility and maintenance. Prefer fewer languages and runtimes. Avoid adding one for isolated convenience.
+6. Distinguish measured, documented, estimated and unknown claims. Verify versions, platforms, toolchains and critical package compatibility against authoritative sources. Recommend a benchmark or prototype for consequential uncertainty and validate before relying on the claim.
+7. Only then recommend. Explain ties to criteria, competing advantages and what could change the decision.
+8. Disclose residual costs, migration risks and trade-offs.
+9. Secure required stack and significant dependency approvals, optionally bundled by name.
+10. Preserve substantial rationale and significant dependency decisions in linked local ADRs and plans. Propose missing researched profiles separately for approval.
 
 ## Related guidance
 

@@ -4,6 +4,8 @@ Assess impact on every implementation. Update affected records with the code bef
 
 ## Proportionate local set
 
+These are production requirements. For [disposable experiments](planning.md), record local scope, safeguards and consequential decisions with minimal supporting documentation.
+
 | Scope | Documents |
 |---|---|
 | All | README with purpose, usage and proportionate setup. Track meaningful debt, decisions and work as needed. |
@@ -11,7 +13,14 @@ Assess impact on every implementation. Update affected records with the code bef
 | Substantial | Maintain local AGENTS, README, approved roadmap, glossary, architecture overview, diagrams, ADRs, development, testing, diagnostics and substantial plans. Document justified consolidations. |
 | Conditional | Performance budgets, migration guides, protected security records, backlog, investigations, specialised diagrams, release or user guidance and navigation for concurrent work. |
 
-Local AGENTS routes to durable conventions, constraints and commands. Architecture describes current responsibilities, permitted dependencies, data and state flow, communication, resources, concurrency, persistence and extensions. Require an overview diagram for substantial projects. Prefer versioned text diagrams. Split complex subsystems into linked pages.
+Local AGENTS routes to durable conventions, constraints and commands. Architecture describes current responsibilities, permitted dependencies, data and state flow, communication, resources, concurrency, persistence and extensions. Use these views proportionately. Prefer versioned Mermaid in Markdown or suitable local alternatives. Combine clear views, link complex subsystems and distinguish implementation from proposals. Label dependency direction separately from runtime calls and data flow.
+
+| Views | Small | Standard | Substantial |
+|---|---|---|---|
+| System context, components and dependencies | README summary and boundaries as useful | Recommend overview diagram, responsibilities and boundaries | Require overview, diagram, responsibilities and boundaries |
+| Runtime workflows, data flow, state and lifecycle, deployment | Optional | Where warranted | Require diagrams for complex workflows, consequential data flows, complex state machines and complex deployments |
+
+Apply risk and ADR duties at every size. Check architectural drift at milestones, after major changes and before production release.
 
 ## Ownership
 

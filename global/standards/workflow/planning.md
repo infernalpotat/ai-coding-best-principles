@@ -1,28 +1,40 @@
 # Planning and continuity
 
-Use before choosing approach or resuming interrupted work. Verify scope and authority from current instructions and local records. Work on outcomes. Establish substantial acceptance criteria collaboratively.
+## Minimum process
 
-## Classify independently
+Classify project and task independently before implementation. Small is single-purpose, Standard coordinates behaviours or established tools, Substantial spans subsystems, significant dependencies, distribution or sustained milestones. Apply the highest relevant risk to the operation, even in a small tool. Explain classifications. Raise on evidence, use the higher plausible level when unsure, obtain approval before lowering either.
 
-| Complexity | Response |
+| Complexity | Low · easily reversible | Moderate · known recovery | High · data, compatibility or security at risk | Critical · severe or irreversible harm |
+|---|---|---|---|---|
+| Small or Standard | Autonomous | Inform first | Consult | Formal approval |
+| Substantial | Approved plan | Approved plan | Enhanced plan | Enhanced plan and formal approval |
+
+Autonomous includes verification and reporting. Inform explains approach and risk before acting. Consult compares options and mitigations and waits for approval. Formal approval documents informed consent for the specific operation. Separate gates always apply.
+
+Agree acceptance collaboratively. Obtain approval for a substantial [local plan](../../templates/IMPLEMENTATION_PLAN.md) with scope, exclusions, stack, architecture, dependencies, alternatives, rationale, risks, tests and commit boundaries. Specify success, failure, cancellation, partial completion, rollback, irreversible effects and recovery. Enhanced plans include failure scenarios, mitigation, recovery procedures and explicit risk acceptance.
+
+## Disposable experiments only
+
+Production applies unless the owner explicitly designates an exploratory scope. Mark it in local project instructions. Within that scope these exceptions override ordinary production process rules. Choose tools autonomously, minimise architecture and documentation, relax SLOC and treat design principles as guidance. At low or moderate risk, plans and ordinary tests are optional. At high or critical risk retain the full matrix. Disposable shortcuts within the designation need no individual debt approval. Preserve every risk-related safeguard including verification of consequential behaviour. Preserve security, data, permissions, Git and global governance. Keep controls for actual external effects and significant dependencies.
+
+Before production use compare rewrite versus refactor for fit, quality, dependencies, stack, security, tests, debt, effort and risk. Recommend, obtain approval of the choice and remediation plan, then verify production compliance and approved exceptions before release.
+
+## Authority across sessions
+
+| Local approval | Validity |
 |---|---|
-| Small | Single-purpose, little coordination. Brief approach, proportionate choices, basic verification. |
-| Standard | Several related behaviours, persistence or established tooling. Communicate approach, use affected documentation and focused milestones. |
-| Substantial | Interconnected subsystems, significant dependencies, distribution or sustained milestones. Document stack, architecture, risk, phases and standard verification. |
+| Persistent | Architecture, stack or conventions until revoked, superseded or invalidated |
+| Scope-bound | Named plan, adoption or debt through that scope only |
+| Operation-specific | One destructive migration, push exception or publication. Approved lossless automation follows its own scope. |
+| Temporary | Until specified expiry or removal condition |
 
-Low risk is limited and readily reversible. Moderate risk has meaningful effects with known recovery. High risk includes potential data loss, compatibility breaks or material security exposure. Critical risk includes irreversible loss or severe compromise. Apply the highest relevant safeguards to the affected operation even within a small project. Explain initial classifications. Review distribution, data, integration or architectural changes. Obtain approval before lowering classifications.
+Verify actual owner consent and unused scope. Respect revocation immediately. Pause affected work for expansion, new risks, invalid assumptions, undermining evidence, changed behaviour, design, dependencies, performance, acceptance, cost, complexity, consequences or reversibility when material. Explain original and proposed options and obtain renewed approval. Record minor adjustments. Never transfer authority between projects.
 
-## Approval and scope
+## Work and continuity
 
-Use a [local plan](../../templates/IMPLEMENTATION_PLAN.md) for substantial work. Define requirements, exclusions, architecture, alternatives, rationale, significant dependencies, risks, operational contracts, tests, acceptance and coherent commit checkpoints. For significant operations define success, cancellation, partial completion, rollback, irreversible effects and recovery. Obtain approval before implementation. Include consequential decisions explicitly in a consolidated request.
+Include required work and necessary support. Only clean up autonomously in the affected component for clear benefit, low risk, proportional effort and tests, easy review, no changed external behaviour, no new dependencies, architectural changes or exceptions. Inform and commit independently meaningful cleanup separately where practical. Consult on substantial refactoring and added features. Record unrelated debt locally and worthwhile proposals in the backlog. Immediately report critical defects or security threats and discuss remediation.
 
-Scope persists across sessions only for documented, unchanged circumstances. Preserve distinct publication, integration, destructive and deployment decisions. Record minor adjustments. For material scope, design, performance, dependency, compatibility, behaviour or acceptance changes, stop affected work, explain original and proposed approaches, seek approval and record outcome. Disclose discoveries even when the plan stands.
-
-## Continuity
-
-- Update the local plan at meaningful checkpoints before a possible context reset. Preserve completed work, evidence, discoveries, approval scope, deviations, unknowns and next steps.
-- On resume compare authoritative records to actual files, outstanding changes, Git and test evidence. Resolve discrepancies first. Preserve unrelated contributions.
-- Review requirements, defects, unresolved decisions and evidence before archiving. Use a short local status document only for multiple streams or handoff complexity. Never persist secrets, transcripts or internal deliberation.
+Checkpoint scope, evidence, decisions, authority, deviations, unknowns, blockers and next steps before context loss. Reconcile Git, files, tests and approvals on resume. Resolve discrepancies first. Check requirements, defects and open decisions before archiving. Use a short status page only for complex handoffs.
 
 ## Related guidance
 

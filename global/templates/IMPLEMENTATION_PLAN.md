@@ -1,7 +1,7 @@
 # PLAN-{number} · {Outcome}
 
 **State** — Proposed
-**Authority** — {owner, date, approved decisions, constraints, excluded actions and outstanding approvals}
+**Authority** — {owner, date, project, mode, named decisions, rationale, approval category, expiry or consumed operation, exclusions, revoked and outstanding permissions}
 
 ## Objective and acceptance
 
@@ -16,6 +16,8 @@
 {List consequential decisions separately with costs, alternatives and reasons. Distinguish external publication and other independent gates.}
 
 ## Operations and risks
+
+{For exploration moving to production compare rewrite and refactor, stack and outstanding debt. For enhanced plans record failure scenarios, mitigations and explicit risk acceptance. Record oversized file approvals with path, rationale and separate production/test SLOC baselines when applicable.}
 
 {Success, failure, cancellation, partial completion, compatibility, data safety, mitigation and recovery.}
 

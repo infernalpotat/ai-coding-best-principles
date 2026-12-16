@@ -1,50 +1,49 @@
 # Writing and organising code
 
-Use when creating, expanding or reviewing code. Prefer simple explicit designs (KISS). Use the approved roadmap to avoid costly barriers. YAGNI applies to unused extension points, hypothetical settings, dependencies and features. Tentative future needs confer no implementation authority.
+Prefer KISS and locality of behaviour. Keep related changes easy to find and trace. Respect approved roadmap needs without speculative extension points, features or dependencies (YAGNI).
 
-## Mandatory · responsibilities and knowledge
+## Responsibilities and knowledge
 
-Group code that changes for the same reason. Keep functions focused at one level of abstraction (SLAP). Separate workflows from calculations, and protect invariants where state is owned. Evaluate cohesion, dependencies and independent change before extracting functions. Each extraction should improve meaning, reuse, testing or isolation. No numerical limits on functions, classes or parameter counts.
+Group code that changes together. Keep functions focused at one abstraction level (SLAP), separate workflows from calculations and protect invariants at their owner. Evaluate function and class length, parameter counts, number of files or abstractions and delegation depth by purpose, without quotas.
 
-Use a single source of truth (SSOT) for each rule, schema, default, contract and state value. Investigate before implementing. Apply strict DRY to knowledge, including equivalent rules expressed differently. Explain consequential retained repetition. Consult on debt.
+Extract only when cohesion, clarity, reuse, testing, isolation, encapsulation or a real module boundary outweighs navigation and indirection. Keep transparent one-use expressions inline. Extract a meaningful concept even once. Reassess forwarding layers, long chains and helpers exposing state or many parameters. Group related types where idiomatic. Consolidate pointless abstractions within approved scope.
+
+Apply strict DRY to shared knowledge. Give each rule, schema, default, contract and state value one authoritative source (SSOT). Investigate existing owners. Explain consequential retained repetition.
 
 | Observation | Decision |
 |---|---|
-| Same rule, differing implementations | Reconcile requirements, then centralise and verify all consumers. |
-| Independent constraints with equal values | Name independently. Share only truly common operations. |
-| Same algorithm across types | Prefer idiomatic generics, traits, protocols or composition if simpler. |
-| Unrelated components share behaviour | Prefer composition. Inject dependencies where meaningful. |
-| Shared helper would couple unrelated domains | Keep local. Revisit if the underlying requirements converge. |
-| Legacy duplication | Prevent expansion, clean up related safe cases and track consequential debt locally. |
+| Same rule, even expressed differently | Reconcile requirements, centralise and verify all consumers. |
+| Equal values with independent meaning | Keep separate. Avoid coupling unrelated domains. |
+| Same algorithm across types | Prefer idiomatic generics, traits or protocols when simpler. |
+| Shared behaviour in unrelated classes | Prefer composition and inject meaningful dependencies. |
+| Legacy duplication | Prevent expansion, clean safe related cases and track consequential debt locally. |
 
-## Mandatory · review signals
+## Size and complexity
 
-Count physical source lines containing code, excluding blank and comment-only lines. Separate production and tests, including inline tests. Declare tool limitations and use inspection for ambiguous counts. Treat generated artifacts, static datasets and specialised fixtures separately with justification. Only approved profile exceptions change thresholds.
+Count proposed physical code lines excluding blanks and comment-only lines. Separate production and tests even inline. Justify separate treatment of generated assets, static datasets and specialised fixtures. Disclose tool limits and inspect ambiguous counts. Only approved profiles change thresholds in production mode.
 
-| Production SLOC | Action before growth, including new files |
+| Production SLOC | Action for new files or growth |
 |---|---|
-| 1–100 | Preferred when cohesive. |
-| 101–150 | Acceptable. Keep the soft limit in view. |
-| 151–250 | Review responsibilities before adding behaviour. |
-| 251–400 | Actively look for meaningful decomposition. |
-| 401–599 | Justify retaining structure and further growth. |
-| 600–999 | Consult before creation or substantial expansion. |
-| 1,000+ | Require architectural review and approval before creation or substantial expansion. |
+| 1–100 / 101–150 | Preferred when cohesive / acceptable soft limit |
+| 151–250 / 251–400 | Review responsibilities / actively investigate decomposition |
+| 401–599 | Justify retaining structure and further growth |
+| 600–999 | Consult before creation, crossing or substantial expansion |
+| 1,000+ | Architectural review and approval for creation, crossing or substantial expansion |
 
-Count proposed totals. A small repair in an oversized file need not become a rewrite. Review at any size for unrelated changes, section banners hiding separate modules, excess imports or unhelpful names. Never compress code, strip comments or split into numbered parts to meet targets.
+Apply the same rules independently from 1,200 and 2,000 test SLOC with organisational review. Any crossing counts. For oversized files first consider separate components. Consult before retaining a new responsibility, significant behaviour or cumulative growth of **10% or 100 SLOC, whichever comes first** since last approved review. Compare projected totals to the recorded baseline across tasks. Record approved path, date, rationale and counts locally. Never reset through routine edits. If missing, recover the last approved baseline or consult before assuming growth is authorised. Automate detection and reports where practical.
 
-Prefer 0–2 control-flow nesting levels. Three is acceptable for clear logic. At four review simplification. From five strongly favour restructuring and justify retention. Prefer guard clauses, named predicates and explicit states over nested conditions, ternaries and flags. Use language-specific complexity checks.
+Allow minor repairs and safe reductions within scope below triggers. Size alone implies neither debt nor rewrite. Review unrelated responsibilities, excessive imports and disguised modules at any size. Never compress code, strip comments or fragment files for metrics.
 
-## Defaults · clarity and state
+Prefer 0–2 control-flow levels. Three may be clear. At four review simplification. At five or more strongly favour restructuring and justify retention. Prefer guards, named predicates and explicit state over nested branches, ternaries and flags. Use language-specific checks.
 
-- Keep inputs narrow. Replace repeated primitive groups and ambiguous switches with domain values, named options or enums. Avoid opaque context bags.
-- Name literals representing policy, units, algorithms, protocol fields, limits, identifiers and defaults, even when used once. Exceptions include intrinsic arithmetic, indexing, neutral initialisers, counting, idiomatic syntax, simple formatting, descriptive text, independent test values and generated code. Meaning overrides any numeric exemption. Use standard constants and derive dependent values. Avoid generic constants files and names like TWO.
-- Require a reason for mutable shared state, public values, configuration and domain objects. Prefer native immutable bindings, immutable nested data and copy-based updates. Check shallow sharing. Use read-only views, ownership or defensive copies as needed. Allow controlled local buffers and accumulators for clarity, safety or performance.
-- Prefer pure computation with effects at boundaries. Expose significant mutations, cost and lossy conversions. Queries preserve observable application state. Commands may return results or errors. Transparent caching must preserve contracts. Use explicit public and shared types, infer obvious locals where idiomatic. Justify custom reflection, metaprogramming or hidden registration.
+## Values and state
 
-## Verify
-
-Inspect the actual diff against sizes and decision tables. Exercise invariants and boundary values. Check that snapshots survive later edits and queries preserve observable state.
+- Prefer narrow domain types and named options over repeated primitive groups, opaque context bags and ambiguous booleans. Represent mutually exclusive states by construction.
+- Name meaningful literals even once. Keep policies, limits, algorithms, defaults, format identifiers, protocol fields and file extensions with their narrowest owner. Prefer enums, schema definitions, standard constants and typed units. Derive dependent values. Configure genuinely variable inputs only. Keep secrets out of literals and follow localisation rules for user text.
+- Permit obvious arithmetic, indexing, counting, initialisers, syntax, formatting, descriptive text, independent test expectations and generated values. Meaning overrides numeric exemptions. Avoid catch-all constants and names like TWO. Automate checks with idiomatic exceptions.
+- Prefer deep immutability and native immutable collections, then encapsulated internals, read-only views without mutable aliases, temporary local mutation and lastly justified shared mutation. A fixed binding or shallow copy can retain writable aliases. Verify earlier snapshots survive later edits.
+- Prefer pure deterministic calculations, immutable domain, settings and UI snapshots, and copy-based transformations. Use structural sharing where useful. Avoid costly copies or dependencies just for purity. Never mutate caller inputs outside an explicit contract. Allow local accumulators, builders and buffers. Control ownership, synchronisation and lifetime of mutable caches, resources and performance-critical state. Justify shared mutation, especially global state.
+- Expose significant conversions, costs and effects. Prefer explicit shared and public types, infer obvious locals. Justify hidden registration, reflection or metaprogramming. Queries preserve observable state including with caching. Commands may return results or errors. Verify invariants and actual diff.
 
 ## Related guidance
 

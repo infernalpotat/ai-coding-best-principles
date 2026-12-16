@@ -1,25 +1,32 @@
 # Technical debt and scope
 
-Use for compromises, shortcomings and review findings. Keep the [register](../../templates/TECH_DEBT.md) or equivalent exclusively within the project.
+Keep a single [register](../../templates/TECH_DEBT.md) or equivalent in the project. Restrict sensitive details. Ordinary trade-offs meeting the contract without outstanding remediation need no debt entry. Size alone proves nothing.
 
-## Mandatory decision matrix
+## Decisions
 
-| Situation | Decision |
+- Record existing meaningful debt after checking for duplicates. Include origin if known, evidence, locations, impact and remedy. Link actionable TODO and FIXME annotations to local records.
+- Always obtain specific prior approval for any new or expanded production compromise, including critical verification gaps. Explain reasons, immediate gains, future costs, avoidance alternatives and recommendation. Urgency, silence and existing debt grant no waiver. Only the explicitly disposable [exploratory scope](../workflow/planning.md) relaxes ordinary debt approval. Protect risk boundaries.
+- Fix low-risk related issues proportionately, verify and report. Consult before substantial cleanup. Record independent ideas locally. External trackers require authority.
+
+## Lifecycle
+
+| Status | Meaning |
 |---|---|
-| Ordinary trade-off meeting the contract without outstanding remediation | Explain important consequences. Avoid recording stylistic speculation as debt. |
-| Existing meaningful defect in maintainability or reliability | Check for duplicates, investigate and record origin if known, location, risk and remedy. |
-| Low-risk related correction | Improve within scope, verify and disclose. Isolate in a commit when practical. |
-| Substantial refactor needed | Pause affected work and compare alternatives with the owner. |
-| Any new or expanded compromise, including minor shortcuts and critical verification gaps | Obtain explicit approval before introduction. Prior acceptance never authorises expansion. |
-| Useful independent idea | Record a local backlog proposal. Use external trackers only under owner authority. |
+| Identified / Proposed | Existing issue discovered / new compromise awaiting decision |
+| Accepted / Rejected | Owner permits the exact compromise / declines proposal |
+| Scheduled / In progress | Remediation in approved plan / underway |
+| Resolved / Obsolete | Verified fix / affected circumstances no longer exist |
 
-## Approval content
+Preserve dates, decision limits, reassessment and closure evidence. Keep significant rationale in an ADR. Assess severity independently from effort or priority.
 
-Describe the actual compromise, why it is being considered, immediate benefits, future costs, avoided alternatives and recommendation. Discuss viable ways to prevent debt entirely. Time pressure, silence and a request to deliver grant no waiver. Record decision scope, date, rationale, owner permission, review criteria, priority, stable ID and relevant references. Link actionable TODO and FIXME annotations locally. Avoid indefinite exceptions.
+| Severity | Action |
+|---|---|
+| Low · minor friction | Resolve opportunistically |
+| Moderate · recurring cost | Consider remediation during related work |
+| High · material architecture, reliability or delivery impact | Establish a remediation plan |
+| Critical · serious integrity, correctness or security risk | Escalate immediately and block affected unsafe operations |
 
-## Verify and maintain
-
-Review relevant records before work. Check that the change does not deepen existing debt. Update changed circumstances, record tests for resolution and close or archive resolved items. Preserve significant rationale in an ADR where appropriate. Security risk records need restricted handling, mitigation and owner-approved reassessment dates. Reapprove expired exceptions explicitly.
+Reassess relevant entries when modifying the component, before reuse or expansion, when an assumption fails, a solution becomes viable, debt contributes to a defect or regression, risk or cost materially increases, or expiry or removal conditions arrive. Review outstanding debt before production releases and on transition from exploration. Refresh severity, mitigation and authority. Renew expired security exceptions explicitly.
 
 ## Related guidance
 

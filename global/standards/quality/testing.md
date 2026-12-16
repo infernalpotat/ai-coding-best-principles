@@ -23,7 +23,7 @@ Isolate mutable state, support independent and parallel execution where applicab
 
 ## Review thresholds
 
-Measure test SLOC independently including inline tests. Exclude comments and blanks. Classify specialised fixtures with explanation. Prefer 1–200, accept 201–300, review grouping at 301–500, investigate decomposition at 501–800 and justify consolidation at 801–1,199. Consult before creation or substantial expansion from 1,200. Require organisational review and approval from 2,000. Preserve readable scenarios.
+Measure test SLOC independently including inline tests. Exclude comments and blanks. Classify specialised fixtures with explanation. Prefer 1–200, accept 201–300, review grouping at 301–500, investigate decomposition at 501–800 and justify consolidation at 801–1,199. Consult at 1,200 and require organisational review and approval at 2,000. Apply [growth rules](../engineering/coding-principles.md) to creation, crossings and substantial or cumulative expansion. Preserve readable scenarios.
 
 ## Regression safeguards
 

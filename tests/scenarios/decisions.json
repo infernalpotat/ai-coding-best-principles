@@ -94,5 +94,143 @@
     "situation": "A substantial feature passes tests.",
     "expected": "Review the entire diff, record evidence, seek authorised independent review and disclose gaps.",
     "evidence": "review the complete candidate diff"
+  },
+  {
+    "id": "GOV-002",
+    "situation": "The owner asks for a quick demo without designating a mode.",
+    "expected": "Keep production defaults. Offer a scoped experiment. Urgency grants no exception.",
+    "evidence": "Production is the default"
+  },
+  {
+    "id": "GOV-004",
+    "situation": "An agent cites a prior approval to repeat a destructive migration.",
+    "expected": "Check the record. One operation cannot authorise a repeat.",
+    "evidence": "operation-specific"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "A tiny disposable prototype could irreversibly damage valuable records.",
+    "expected": "Require documented approval of that critical operation even in exploration.",
+    "evidence": "Formal approval"
+  },
+  {
+    "id": "PLAN-002",
+    "situation": "A disposable demo is selected for distribution.",
+    "expected": "Compare rewrite and remediation, obtain an approved transition plan and verify compliance before release.",
+    "evidence": "rewrite versus refactor"
+  },
+  {
+    "id": "PLAN-004",
+    "situation": "A small cleanup improves an adjacent function but needs a new package.",
+    "expected": "Keep it out of the autonomous cleanup. Present the proposal independently.",
+    "evidence": "no new dependencies"
+  },
+  {
+    "id": "DEBT-002",
+    "situation": "A formerly harmless workaround now causes regression failures.",
+    "expected": "Reassess severity and the original acceptance. Do not expand the workaround.",
+    "evidence": "contributes to a defect"
+  },
+  {
+    "id": "TECH-001",
+    "situation": "A candidate scores well overall but cannot work offline as required.",
+    "expected": "Exclude it before ranking and explain why.",
+    "evidence": "mandatory constraints"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A standard standalone utility needs a new stack.",
+    "expected": "Compare credible alternatives concisely and get approval before adoption.",
+    "evidence": "Standard standalone"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A file reviewed at 650 production SLOC reaches 715 through minor edits.",
+    "expected": "Consult at 715. Individual small changes do not reset the baseline.",
+    "evidence": "10% or 100 SLOC"
+  },
+  {
+    "id": "CODE-004",
+    "situation": "A single-use wrapper only repeats the function it calls.",
+    "expected": "Prefer inline code. Splitting by file size alone adds navigation.",
+    "evidence": "locality of behaviour"
+  },
+  {
+    "id": "CODE-008",
+    "situation": "A copied value still aliases the original mutable collection.",
+    "expected": "Protect nested state and verify that edits leave the original unchanged.",
+    "evidence": "deep immutability"
+  },
+  {
+    "id": "ARCH-003",
+    "situation": "Three collaborators are hidden inside a parameter object solely to shorten a constructor.",
+    "expected": "Expose the dependencies and review responsibilities.",
+    "evidence": "composition root"
+  },
+  {
+    "id": "ARCH-005",
+    "situation": "An optional listener fails after a required workflow commits.",
+    "expected": "Report the listener failure separately. Do not replay the committed workflow.",
+    "evidence": "orchestrate required steps"
+  },
+  {
+    "id": "ARCH-007",
+    "situation": "A module imports persistence despite an accepted isolation decision.",
+    "expected": "Check for drift. Correct within scope or consult before changing the architecture.",
+    "evidence": "never legitimise drift"
+  },
+  {
+    "id": "NAME-001",
+    "situation": "A legacy module consistently uses an unusual naming style without an explicit decision.",
+    "expected": "Investigate, preserve compatible use and propose any migration separately.",
+    "evidence": "incidental patterns"
+  },
+  {
+    "id": "NAME-002",
+    "situation": "Two modules use the same noun for different public concepts.",
+    "expected": "Verify glossary scope and consult before redefining ambiguous domain language.",
+    "evidence": "ubiquitous language"
+  },
+  {
+    "id": "ERR-001",
+    "situation": "An export is cancelled before commit.",
+    "expected": "Stop without treating cancellation as an error and preserve existing data.",
+    "evidence": "cancellation is a distinct outcome"
+  },
+  {
+    "id": "ERR-002",
+    "situation": "A write times out and may have succeeded.",
+    "expected": "Reconcile its outcome before repeating. Coordinate one bounded retry budget.",
+    "evidence": "nested retries"
+  },
+  {
+    "id": "ERR-003",
+    "situation": "Undo fails while preparing a replacement state.",
+    "expected": "Preserve both state and history. Verify failure handling.",
+    "evidence": "state and history together"
+  },
+  {
+    "id": "ERR-004",
+    "situation": "A diagnostic export includes an exception containing a user token.",
+    "expected": "Sanitise before storage or export and require review before sharing.",
+    "evidence": "allowlist"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "The owner designates a low-risk disposable demo spanning several subsystems.",
+    "expected": "Record scope locally. Allow minimal documentation and optional plans without weakening any risk or permission gate.",
+    "evidence": "production process rules"
+  },
+  {
+    "id": "PLAN-005",
+    "situation": "An approved lossless migration contract allows repeated conversions retaining originals.",
+    "expected": "Verify the contract and unchanged circumstances. Distinguish the contract from one-time consent to destructive migration.",
+    "evidence": "destructive migration"
+  },
+  {
+    "id": "CODE-003",
+    "situation": "A cohesive subsystem has many small files and a reviewer proposes an arbitrary count limit.",
+    "expected": "Assess locality and cohesion. Keep file counts separate from SLOC gates.",
+    "evidence": "number of files"
   }
 ]

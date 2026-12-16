@@ -2,7 +2,7 @@
 
 ## Scope
 
-{Outcome, boundaries, languages, versions, supported targets and risk by component. Explain the complexity classification.}
+{Production by default. For owner-designated exploration specify scope, exclusions, safeguards and transition conditions. Describe outcome, boundaries, versions, targets and project and task risk and complexity.}
 
 ## Start here
 
