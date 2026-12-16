@@ -1,19 +1,26 @@
 # Verification and coverage
 
-Apply while implementing, before committing, at phase completion and before release. Substantial projects require one documented standard verification entry point and useful exit status. Automate reliable checks in development and CI.
+Document one automated Standard entry point for substantial projects. Require reproducibility, production isolation, meaningful exit status and actionable errors. Automate reliable checks locally and in CI. Prefer non-interactive runs with human and machine-readable results.
 
-## Stages
+## Minimum levels
 
-| Stage | Evidence |
-|---|---|
-| Before substantial edits | Record relevant working state, existing failures and warnings. |
-| During work | Test first and run targeted diagnostics. |
-| Increment | Check build, relevant tests, lint, formatting, staged scope, secrets and docs. |
-| Phase or completion | Run broader integration and regression checks, applicable standard suite, static typing, contracts, architecture and affected documentation. |
-| Integration or release | Confirm full applicable CI, compatibility, security, licences and performance. Separate remote from local results. |
-| Maintenance | Use approved periodic scans, mutation testing and expensive combinations where appropriate. |
+Map to relevant tools without requiring five commands. Honour all applicable minimums.
 
-Apply zero warnings to new projects and no new warnings to existing ones. Investigate actual baselines. Resolve related failures. Support unrelated classifications with evidence. Diagnose flakes, environment failures and missing checks, seek alternative evidence and disclose remaining limits.
+| Level | Checks | When |
+|---|---|---|
+| Focused | Affected tests, compilation and analysis | Individual changes, test first |
+| Quick | Fast tests, formatting, lint and structure | Development checkpoints, or Standard for broader changes |
+| Standard | Quick plus build, unit, integration, regression and documentation checks | Coherent local commits and ordinary code completion. Broaden at substantial phases. |
+| Full | Standard plus coverage, typing, contracts, architecture, security and broader integration or end-to-end checks | Substantial feature completion. PRs require Full or equivalent verified CI for the candidate. |
+| Extended | Relevant stress, fuzz, mutation, benchmarks or compatibility matrices | Add to Full for production releases. Critical security or integrity changes require relevant Full and Extended checks. |
+
+For prose-only edits, check affected documentation and structure. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.
+
+## Evidence reuse
+
+Cite reused evidence by successful run and verified inputs. Require materially equivalent source, tests, fixtures, commands, flags, tools, CI workflows, dependencies, configuration, build inputs and environment. Reject unknown provenance. On relevant changes or contrary evidence invalidate and rerun affected checks. Distinguish reuse from reruns and local from CI results. Disclose skipped, incomplete and unavailable checks and seek alternatives.
+
+Record baselines before substantial edits. Keep new projects warning-free and introduce no warnings elsewhere. Investigate intermittent and environmental failures. Fix related issues and substantiate unrelated findings.
 
 ## Coverage policy
 
@@ -27,7 +34,7 @@ Apply zero warnings to new projects and no new warnings to existing ones. Invest
 | Changed code | ≥90% | ≥85% | Recommended |
 | Presentation | Contextual | Contextual | Demonstrate behaviour and appearance |
 
-Require verification of every identified critical behaviour, invariant and meaningful failure scenario. Verify persistent data, recovery, destructive paths, migrations, sensitive boundaries and consequential compatibility first. Use relevant alternatives for hardware or unmeasurable behaviour. Obtain prior approval and track debt before leaving critical gaps. Measure individual critical components, not just totals. Keep legacy baselines from declining without justification. Deleting obsolete covered code may change percentages.
+Measure each critical component. Verify critical behaviours, invariants and failures, prioritising persistence, recovery, destructive paths, migrations, sensitive boundaries and compatibility. Use alternative evidence for hardware or unmeasurable behaviour. Obtain approval and track debt before leaving critical gaps. Justify any legacy baseline decline including obsolete code removal.
 
 ## Controls
 

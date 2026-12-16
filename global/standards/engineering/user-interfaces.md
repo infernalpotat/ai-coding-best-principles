@@ -15,13 +15,23 @@ Make important actions discoverable, preserve predictable focus and keyboard acc
 
 ## Language and locale
 
-Use appropriate Unicode support. Preserve original user data. Specify stable locale-independent numeric, time, identifier, protocol and persistence representations. Convert at display boundaries. Accommodate local calendars, time zones, plural rules, decimal conventions, unit preferences, text expansion and direction. Compose complete messages with placeholders. Equal text in different contexts may require separate translations.
+Use Unicode throughout and preserve original data. Keep persisted numbers, times, identifiers, protocols, machine keys and diagnostic codes locale-independent. Format for locale, calendar, time zone, decimals and units at presentation boundaries.
 
-Prefer framework-native centralised resources for substantial applications where suitable. Include accessibility labels and user-facing errors. Keep machine keys and diagnostic identifiers stable. Avoid speculative infrastructure. Adding language support requires approval.
+| Scope | String strategy |
+|---|---|
+| Disposable prototype or small personal tool | Permit maintainable inline strings. |
+| Standard standalone app | Prefer framework-native resources where practical. |
+| Substantial standalone app | Centralise user-facing strings by default, including errors, validation and accessible labels. Prefer native resources. Group by feature or domain where supported. |
+| Intended for distribution | Prefer localisation-ready resources from the outset, even for one language. |
+| Approved multilingual support | Require appropriate localisation infrastructure and verification. |
+
+Use complete messages with placeholders, plural rules and grammatical variants. Avoid concatenating translatable fragments. Identical text can need different translations by context. Avoid essential text embedded in graphics. Allow for text expansion, glyph widths and writing direction where applicable.
+
+Avoid speculative infrastructure and third-party dependencies without demonstrated need. Obtain approval before adding supported languages or language selection settings.
 
 ## Verify
 
-Combine available automated checks with relevant keyboard, focus, scaling, non-colour and assistive interaction tests. Do not claim conformance on automation alone. Exercise locale changes around persistence and data exchange. Disclose limitations, obtain approval for avoidable regressions as debt and identify any missing manual verification.
+Combine available automated checks with relevant keyboard, focus, scaling, non-colour and assistive interaction tests. Do not claim conformance on automation alone. Exercise locale changes around persistence and data exchange. Consider pseudo-localisation for substantial distributable apps to expose clipping, layout and direction issues. Disclose limitations, obtain approval for avoidable regressions as debt and identify any missing manual verification.
 
 ## Related guidance
 
