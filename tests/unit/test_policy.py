@@ -69,6 +69,26 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.root)
 
+    def test_classification_table_and_gates_cannot_silently_drift(self):
+        text = self.guide.read_text()
+        for original, replacement in (
+            ("**Default**", "**Optional**"),
+            ("| Governance | Creation", "| Other | Creation"),
+            ("| **Recommended** |", "| **Default** |"),
+            ("| **Default** |", "| **Default** | extra |"),
+        ):
+            with self.subTest(change=replacement), self.assertRaises(ValueError):
+                self.guide.write_text(text.replace(original, replacement))
+                audit(self.root)
+
+    def test_rejects_incomplete_standard(self):
+        path = self.root / "global/standards/workflow/git.md"
+        text = path.read_text()
+        for missing in ("## Related guidance", "../../AGENTS.md"):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                path.write_text(text.replace(missing, ""))
+                read_bundle(self.root)
+
     def test_scenario_must_refer_to_live_guidance(self):
         cases = self.root / "tests/scenarios/decisions.json"
         cases.write_text(cases.read_text().replace("invalidate approval", "invent approval"))

@@ -53,9 +53,18 @@ def validate_markdown(name: str, text: str) -> None:
         raise ValueError(f"Missing title or unclosed fence in {name}")
     if any(line != line.rstrip() for line in text.splitlines()):
         raise ValueError(f"Trailing whitespace in {name}")
+    width = None
     for line in text.splitlines():
-        if line.startswith("|") and not line.endswith("|"):
+        if not line.startswith("|"):
+            width = None
+            continue
+        if not line.endswith("|") or (width is not None and line.count("|") != width):
             raise ValueError(f"Incomplete table row in {name}")
+        width = line.count("|")
+    if name.startswith("standards/") and (
+        "## Related guidance" not in text or "../../AGENTS.md" not in references(text)
+    ):
+        raise ValueError(f"Missing related guidance or approval link in {name}")
 
 
 def references(text: str) -> list[str]:
@@ -73,6 +82,9 @@ def read_bundle(root: Path) -> dict[str, bytes]:
     if len(files["AGENTS.md"]) > CORE_LIMIT:
         raise ValueError("Entry guide exceeds default instruction budget")
     guide = files["AGENTS.md"].decode()
+    classes = re.findall(r"^\| \*\*([A-Za-z]+)\*\* \|", guide, flags=re.MULTILINE)
+    if classes != ["Mandatory", "Default", "Recommended"]:
+        raise ValueError("Check the rule classifications in AGENTS.md")
     for gate in GATES:
         if gate.casefold() not in guide.casefold():
             raise ValueError(f"Missing central gate {gate}")

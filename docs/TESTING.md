@@ -4,7 +4,7 @@ Run from the repository root. Nonzero exit means investigate the reported failur
 
 | Mode | Command | Evidence |
 |---|---|---|
-| Quick | `python3 -B scripts/verify.py --quick` | Syntax, common credential markers, inventory, Markdown conventions, relative links, context bytes, approval phrases, trace IDs and decision anchors |
+| Quick | `python3 -B scripts/verify.py --quick` | Syntax, common credential markers, inventory, table columns, Markdown conventions, links to approval rules, context bytes, rule classes, approval phrases, trace IDs and decision anchors |
 | Standard | `python3 -B scripts/verify.py` | Quick checks plus isolated unit and integration tests with warnings treated as errors |
 | Full | `python3 -B scripts/verify.py --full` | Standard checks with coverage.py, branch measurement and independent gates for deployment modules |
 

@@ -2,7 +2,7 @@
 
 This register preserves the decisions approved in the design discussion on 2026-12-15. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
 
-Delivery and verification evidence live in [PLAN-0001](plans/PLAN-0001.md). During bootstrap, targets are planned until their phase lands.
+See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The [decision scenarios](../tests/scenarios/decisions.json) illustrate 16 cases where an agent must exercise judgment.
 
 ## [Governance and consent](../global/AGENTS.md)
 
