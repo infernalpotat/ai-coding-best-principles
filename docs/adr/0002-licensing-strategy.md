@@ -1,6 +1,6 @@
 # ADR-0002 · Licence the standards and software separately
 
-Strategy accepted by the project owner on 2026-12-17. The wording of the additional permissions is pending review.
+The project owner approved the licensing strategy and the wording of the additional permissions on 2026-12-17.
 
 ## Decision
 
