@@ -3,3 +3,6 @@ __pycache__/
 .coverage
 htmlcov/
 .venv/
+
+# Generated release artifacts
+/dist/

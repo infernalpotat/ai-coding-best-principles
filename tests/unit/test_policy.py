@@ -28,7 +28,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(files), 48)
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
-        self.assertEqual(audit(self.root)[0], 102)
+        self.assertEqual(audit(self.root)[0], 103)
 
     def test_review_and_release_templates_are_reachable_and_distinct(self):
         files = read_bundle(self.root)

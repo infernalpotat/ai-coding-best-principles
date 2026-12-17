@@ -10,6 +10,8 @@ Run from the repository root. Nonzero exit means investigate the reported failur
 
 For full mode use a separate interpreter with coverage.py (verified with 7.18.0). The optional tool is test-only and absent from the payload. Use an authorised disposable environment. If unavailable the full command fails. Standard checks still run independently. Outputs go to terminal and temporary coverage files. No live home is read as a test fixture.
 
+With Git available, Standard and Full also exercise the root `.gitignore` in a disposable repository. Confirm that release outputs under `/dist/` are ignored while nested source directories and archive fixtures stay visible. Without Git this case reports a skip.
+
 ## Risk and evidence
 
 | Requirement | Evidence to inspect |
