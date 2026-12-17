@@ -19,13 +19,13 @@ def check_secrets(name: str, content: str) -> None:
 
 def check_sources(root: Path) -> None:
     """Check owned source and documentation paths, excluding unrelated home data."""
-    paths = [*root.glob("*.md"), root / "bundle.json", root / "VERSION"]
-    for folder in ("scripts", "global", "docs", "tests"):
+    paths = [*root.glob("*.md"), root / "bundle.json", root / "VERSION", root / "LICENSE"]
+    for folder in ("scripts", "global", "docs", "tests", "LICENSES"):
         paths.extend((root / folder).rglob("*"))
     for path in paths:
         if path.is_symlink():
             raise ValueError(f"Unexpected repository link {path}")
-        if path.is_file() and path.suffix in {".md", ".json", ".py", ""}:
+        if path.is_file() and path.suffix in {".md", ".json", ".py", ".txt", ""}:
             data = path.read_text(encoding="utf-8")
             check_secrets(str(path.relative_to(root)), data)
             if path.suffix == ".py":

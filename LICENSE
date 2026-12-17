@@ -1,0 +1,27 @@
+# AI Coding Best Principles
+
+Copyright (c) 2026 infernalpotat
+
+Source: https://github.com/infernalpotat/ai-coding-best-principles
+
+## Standards, templates and documentation
+
+The material under `global/` (including AGENTS.md, all standards, profiles and
+templates), the repository instructions, README, roadmap and `docs/` are licensed
+under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.txt)
+with [additional permissions](LICENSES/ADDITIONAL-PERMISSIONS.md).
+
+When sharing the material, credit infernalpotat and any other credited creators,
+identify changes, and retain the applicable notices and source link. See section 3
+of the CC licence for attribution and ShareAlike and section 5 for the warranty
+disclaimer and limitation of liability. Please pass along the additional permissions so
+recipients can see which uses the rights holders allow.
+
+## Tooling and tests
+
+The [MIT License](LICENSES/MIT.txt) covers `scripts/`, `tests/` (including test
+scenarios), `bundle.json`, `VERSION` and `.gitignore`. Retain its copyright and
+permission notices in copies or substantial portions of the software.
+
+Each licence applies to its own material, including when distributed together.
+The licence texts themselves retain their original terms.
