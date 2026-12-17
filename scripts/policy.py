@@ -48,7 +48,8 @@ def audit(root: Path) -> tuple[int, int]:
     """Return register and scenario counts after structural checks."""
     parse_version((root / "VERSION").read_text().strip())
     read_bundle(root)
-    for doc in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]:
+    for doc in [*root.glob("*.md"), *(root / "docs").rglob("*.md"),
+                root / "LICENSE", *(root / "LICENSES").glob("*.md")]:
         check_links(root, doc)
     owners = trace(root, (root / "docs/REQUIREMENTS.md").read_text(encoding="utf-8"))
     for path in (root / "global/standards").rglob("*.md"):
