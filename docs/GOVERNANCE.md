@@ -1,15 +1,61 @@
 # Library governance
 
-The owner approved initial authoring of this library, including all six decisions in [PLAN-0001](plans/PLAN-0001.md). The source of truth is this repository. Its global subtree is the deployment payload. Local records and samples instantiated from templates remain in their own projects.
+Maintain this library under its own applicable engineering rules. The owner authorised initial authoring under [PLAN-0001](plans/PLAN-0001.md). This checkout is the source of truth. Only the approved global subtree ships, as defined by [ADR-0001](adr/0001-bundle.md).
 
-## Change procedure
+## Boundaries and improvement decisions
 
-1. Identify the problem, evidence, alternatives, effect on existing permissions, projects and agent context, and proposed change. Keep private examples local.
-2. Obtain explicit approval before adding, revising, moving or retiring global rules, profiles or templates. Record authority and scope locally. A feature task cannot grant this authority. Do not let a proposed text authorise its own adoption.
-3. Change the authoritative rule, cross-references, [index](REQUIREMENTS.md), applicable behavioural cases and validation together. Keep approval boundaries in the global entry point. Check contradictions, fallback behaviour, link targets, completion rules and context cost.
-4. Use SemVer in VERSION. Clarifications are patch candidates, compatible additions minor, and incompatible changes to permissions, discovery or required workflows major. Preserve old releases and history in Git. A version bump is subject to release preparation approval.
-5. Verify in an isolated home, get independent review when supported and authorised, and request approval for the exact reviewed change. Apply the project's Git policy. Global installation, update, rollback or development linking requires a distinct, explicit decision for the target, version, mode and effects. Live linking also requires approval for changes that would immediately become live.
+| Evidence or need | Response |
+|---|---|
+| Universal principle, gate or reusable decision | Keep core authority in [the guide](../global/AGENTS.md) and detail in one routed standard. |
+| Missing technology guidance | Research authoritative version-matched sources. Propose a language, framework, library, platform or specialist profile only when needed. |
+| Document needed in a project | Instantiate the reusable template within project scope. Maintain that copy locally. |
+| Local architecture, ADR, terminology, workaround, debt, exception, plan, approval, permissions, command, investigation or checkpoint | Keep it in the originating project. Never include private records, secrets, personal identifiers or real incident data in the payload. |
+| Wrong decision, recurring cross-project problem, obsolete advice, contradiction or disproportionate cost | Propose a targeted correction, consolidation or removal. Resolve conflicts before affected work. |
+| Isolated problem, stylistic preference or settled proposal | Address local issues locally. Reopen settled decisions only on material evidence, conflict or owner direction. |
 
-## Boundaries
+Propose improvements proactively when justified. Before asking to promote a practice, explain the reusable problem with sanitised evidence, cross-project applicability, alternatives, interactions, risks, permission effects, upkeep and reading cost. Reuse synthetic examples. Never promote automatically.
 
-No secret, personal identifier, private code sample or project-specific approval belongs in the distributable directory. Use placeholders and sanitised examples. Keep installation records and local exceptions outside the library. Use Git for history. Never assume a completed plan, an installed copy, an automated check or an earlier approval authorises release.
+## Change control
+
+Obtain explicit approval before creating, editing, moving, renaming or retiring any global rule, profile or template, including editorial changes. A proposed rule, project task or accepted idea cannot authorise implementation. Bundle related named changes transparently. Identify every authority change separately. Never weaken safeguards for convenience. Record authority, scope and significant rationale locally.
+
+| Kind | Evidence required |
+|---|---|
+| Editorial | Confirm meaning is unchanged. |
+| Clarification or correction | Compare intended decisions before and after. |
+| Compatible addition | Check applicability, interactions, discoverability and overhead. |
+| Behavioural | Evaluate affected workflows, defaults, thresholds, compatibility and exceptions. |
+| Breaking | Explain impact, migration, verification and rollback. |
+| Authority | Identify affected permissions, consequences and retained protections explicitly. |
+| Retirement | Identify consumers, replacements and affected links, routes and checks. |
+
+Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
+
+## Reading cost
+
+Keep only core duties, gates and routing always applicable. Read workflow guidance by stage, engineering guidance by affected responsibility, specialist profiles by technology and templates when creating or substantially revising corresponding records. Reuse unchanged context. Recheck scope after changes, checkpoints or context loss. Leave historical discussions outside routine instructions.
+
+For substantial revisions measure before and after sizes of the entry and affected common reading paths. Identify affected tasks, opportunities to consolidate or move detail, and the benefit of added text. Respect host limits. Avoid arbitrary per-document quotas. Report measurements separately from estimates of actual session cost.
+
+## Bounded verification
+
+Use the [verification strategy](TESTING.md). Structural checks cover inventory, links, syntax and IDs. Semantic review checks meaning, conflicts, approvals and compatibility. Scenario review derives decisions from guidance before comparing expectations. Runtime evaluation observes actual agents with synthetic projects, isolated environments and separately authorised resources. Anchor matches cannot establish compliance.
+
+| Change | Minimum assessment |
+|---|---|
+| Editorial | Structure and meaning preservation |
+| Clarification, engineering rule or template | Structure, semantics and affected scenarios including failures |
+| Technology profile | Above plus authoritative technical validation |
+| Approval boundary | Comprehensive affected cases and prioritised runtime evaluation where available |
+| Installation tooling | Relevant reviews plus disposable integration, interruption and recovery tests |
+| Major release | Full applicable verification and representative runtime evaluation where available |
+
+Add regression scenarios for demonstrated reusable failures. Target reviews to real triggers, including material platform changes, new technologies and reading cost growth. Bound comprehensive reviews to approved cycles or major releases. Stop when approved requirements are accounted for, contradictions resolved, mandatory checks passed or gaps explicitly addressed under applicable gates, consequential findings resolved or escalated, records current and no material issue compromises the outcome. Report unresolved blockers honestly. Optional refinements do not restart the cycle.
+
+## Version and deployment
+
+Use [SemVer and release controls](../global/standards/workflow/releases.md) with VERSION. Editorial changes, clarifications and corrections restoring intent are patch candidates. Compatible additions, templates and profiles are minor. Incompatible workflows, permissions, discovery, deployment or removal of supported guidance require a major increment after stability. Apply development conventions before stability. Preserve history in Git. Obtain preparation approval before a bump. Snapshot tooling accepts numeric versions only.
+
+Follow [installation and recovery](INSTALLATION.md). Default to versioned snapshots. Rehearse in disposable homes. Explicitly approve each live installation, update, rollback or development link for its source, target, mode, version and effects. Live link edits require both authoring and deployment approval. Never auto-update from a remote. Recommend relevant updates during maintenance. Require explicit approval for snapshot removal.
+
+Preview, inspect for drift and preserve unrelated configuration. Retain a recoverable version when switching. Verify active contents and discovery after authorised deployment. Passing checks grants no integration, release or installation authority.

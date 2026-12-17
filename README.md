@@ -1,5 +1,30 @@
 # AI Coding Best Principles
 
-A versioned Markdown library for AI-assisted engineering. It separates universal decision rules from local plans, risk decisions and project history.
+This library gives coding agents a shared set of engineering rules and tells them when to consult the project owner. The [global guide](global/AGENTS.md) routes tasks to 24 focused standards. Its 23 templates cover local decisions, verification, work in progress and release notes.
 
-Start with the [requirements index](docs/REQUIREMENTS.md) and [implementation plan](docs/plans/PLAN-0001.md). The [governance policy](docs/GOVERNANCE.md) distinguishes authoring, integration and live installation. This checkout is in development.
+## Review the implementation
+
+1. Start with the [requirements index](docs/REQUIREMENTS.md). Each group of decisions links to its detailed rule. Use the IDs to follow a decision through review.
+2. Read the [implementation plan](docs/plans/PLAN-0001.md) for the six checkpoints, evidence and remaining limits.
+3. Check the approval table in the [global guide](global/AGENTS.md). For example, follow `DEBT-001` to the [technical debt standard](global/standards/quality/technical-debt.md) and the [project record template](global/templates/TECH_DEBT.md). Accepting one compromise gives no permission to expand it.
+
+## What belongs where
+
+| Location | Purpose |
+|---|---|
+| [Repository instructions](AGENTS.md) | How to maintain this checkout under the [governance policy](docs/GOVERNANCE.md) |
+| `global/` | Reusable Markdown files listed in the [bundle inventory](bundle.json). Keep the guide and its linked files together. |
+| [Project instructions template](global/templates/PROJECT_AGENTS.md) | Starting point for a project's own conventions, commands and constraints |
+| `docs/` | This library's [architecture](docs/ARCHITECTURE.md), [development process](docs/DEVELOPMENT.md) and local records |
+
+## Verify locally
+
+From the checkout root on Linux with Python 3.11 or later, run the standard checks using only the Python standard library.
+
+```bash
+python3 -B scripts/verify.py
+```
+
+The [verification strategy](docs/TESTING.md) explains coverage and behavioural review. The [installation guide](docs/INSTALLATION.md) includes a disposable rehearsal, previews and rollback. Live activation requires separate approval.
+
+See [VERSION](VERSION) for the development version and the [roadmap](ROADMAP.md) for release criteria and deferred technology profiles.

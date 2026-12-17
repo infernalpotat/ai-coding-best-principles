@@ -1,0 +1,13 @@
+# Developing {project}
+
+## Fresh checkout
+
+{Exact supported toolchain, lockfiles, platforms, dependencies, isolated setup commands and expected output. Explain secure configuration without credentials.}
+
+## Local workflow
+
+{How to build, run, format, verify and clean only owned artifacts. Distinguish test, development and production resources. Link to test authority.}
+
+## Contributions
+
+{Base branch, issue naming, commit requirements, PR checks, change review and compatibility process. Describe permissions through local instructions.}
