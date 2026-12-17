@@ -2,6 +2,21 @@
 
 Check HEAD, current branch, target base, index, unstaged and untracked paths, related worktrees and conflicts before changes. Treat outstanding edits as intentional. Verify ownership again before staging.
 
+## Repository hygiene
+
+When initialising a repository or changing tooling, inspect actual outputs, existing exclusions and tracking decisions. Create or update shared `.gitignore` rules where needed. Prefer the repository root for project-wide rules and nested files for subtree-specific conventions.
+
+| Situation | Action |
+|---|---|
+| Reproducible build or release output, caches, local environments or test reports | Ignore only the paths the project generates. For root-only output use a pattern like `/dist/` in the root file. Avoid broad extension rules that hide fixtures. |
+| Source, manifests, required lockfiles, examples or deliberately versioned outputs | Keep them visible. Preserve exceptions and verify a clean checkout can reproduce the project. |
+| Personal editor or machine files | Recommend personal exclusions such as `.git/info/exclude`. Respect permission boundaries before changing personal or global settings. |
+| An output is already tracked | Ignore rules do not change the index. Check intent and consult before removing tracked content. Preserve existing files and staged work. |
+
+Test representative ignored and visible paths with `git check-ignore -v --no-index -- <paths>`. Inspect the matching rule, including negations. Confirm actual tracking with `git ls-files` and review status and the staged diff before committing. Never clean files merely because they are ignored.
+
+Exclude local secrets and retain sanitised examples. Ignore rules cannot remove secrets from history. On suspected exposure stop affected work and follow [security guidance](../engineering/security.md).
+
 ## Authority and branch choices
 
 | Situation | Action |
