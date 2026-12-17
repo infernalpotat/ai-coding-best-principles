@@ -17,9 +17,9 @@ class PolicyTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for folder in ("global", "docs", "scripts", "tests/scenarios"):
+        for folder in ("global", "docs", "scripts", "tests/scenarios", "LICENSES"):
             shutil.copytree(ROOT / folder, self.root / folder)
-        for name in ("bundle.json", "VERSION", "README.md", "ROADMAP.md", "AGENTS.md"):
+        for name in ("bundle.json", "VERSION", "README.md", "ROADMAP.md", "AGENTS.md", "LICENSE"):
             shutil.copy(ROOT / name, self.root)
         self.guide = self.root / "global/AGENTS.md"
 
@@ -29,6 +29,12 @@ class PolicyTests(unittest.TestCase):
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
         self.assertEqual(audit(self.root)[0], 103)
+
+    def test_reject_broken_permission_links(self):
+        grant = self.root / "LICENSES/ADDITIONAL-PERMISSIONS.md"
+        grant.write_text(grant.read_text() + "\n[Missing](lost.txt)\n")
+        with self.assertRaisesRegex(ValueError, "lost.txt"):
+            audit(self.root)
 
     def test_review_and_release_templates_are_reachable_and_distinct(self):
         files = read_bundle(self.root)

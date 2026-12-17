@@ -28,3 +28,12 @@ python3 -B scripts/verify.py
 The [verification strategy](docs/TESTING.md) explains coverage and behavioural review. The [installation guide](docs/INSTALLATION.md) includes a disposable rehearsal, previews and rollback. Live activation requires separate approval.
 
 See [VERSION](VERSION) for the development version and the [roadmap](ROADMAP.md) for release criteria and deferred technology profiles.
+
+## Licensing
+
+You can build commercial products, keep internal adaptations private and charge for professional services. You can use completed project documents under your own terms. You cannot sell the standards themselves or put modified versions behind a paywall.
+
+- **Standards, templates and documentation** use [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) with [additional permissions](LICENSES/ADDITIONAL-PERMISSIONS.md). If you bundle the standards with a paid product, make the exact included version separately available for free.
+- **Python tooling and tests** use the [MIT License](LICENSES/MIT.txt).
+
+See the [licence map](LICENSE) for scope and attribution. Before submitting changes, check that you can offer them under the terms for those files, including the additional permissions where applicable. [ADR-0002](docs/adr/0002-licensing-strategy.md) explains the decision.
