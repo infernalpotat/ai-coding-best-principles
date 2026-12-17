@@ -45,6 +45,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Change behaviour or tests | [Testing](standards/quality/testing.md) |
 | Identify a compromise, exception or cleanup | [Technical debt](standards/quality/technical-debt.md) |
 | Maintain documentation or records | [Documentation](standards/workflow/documentation.md) and relevant files under `templates/` |
+| Initialise a repository, change tooling or maintain `.gitignore` | [Git](standards/workflow/git.md) for repository hygiene |
 | Stage, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
 
 ## How to work with the owner

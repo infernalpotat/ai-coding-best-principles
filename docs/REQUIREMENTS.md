@@ -207,6 +207,7 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 | GIT-003 | Use scoped Conventional Commits, meaningful bodies and direct record references. Follow repository exceptions. |
 | GIT-004 | Preserve main, develop and task branches. Isolate standalone fixes. Review locally or through the available infrastructure. Verify both revisions and obtain human approval before squash integration into develop. Verify the result before cleanup. |
 | GIT-005 | Require authority for remote creation, configuration and publication. Honour approved remote scope or per-push approval. Protect permissions, published history and destructive actions. Defer remote operations during outages. |
+| GIT-006 | Review shared ignore rules at repository setup and when tooling changes. Scope exclusions to actual outputs, preserve tracked work and verify both ignored and visible paths. |
 
 ## [Pull requests](../global/standards/workflow/pull-requests.md)
 

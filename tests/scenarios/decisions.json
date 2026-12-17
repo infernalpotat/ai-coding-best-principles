@@ -670,5 +670,35 @@
     "situation": "A release PR contains many commits and a task template offers to squash them.",
     "expected": "Use the release integration plan, preserve ancestry and confirm the candidate before tagging.",
     "evidence": "never squash release history"
+  },
+  {
+    "id": "GIT-006",
+    "situation": "A new Git project has a build cache and a lockfile needed for reproducible builds.",
+    "expected": "Review generated paths at setup. Share a scoped cache exclusion in the root .gitignore and keep the required lockfile visible.",
+    "evidence": "initialising a repository or changing tooling"
+  },
+  {
+    "id": "GIT-006",
+    "situation": "A packaging tool starts writing to a root dist directory. A nested source directory has the same name.",
+    "expected": "Anchor the shared directory rule at the root. Test both a generated file and a nested source file before staging.",
+    "evidence": "git check-ignore -v --no-index"
+  },
+  {
+    "id": "GIT-006",
+    "situation": "A generated file already in the index matches a proposed ignore rule.",
+    "expected": "Check tracking and project intent. Preserve intentional outputs. Do not remove tracked files from the index as a side effect.",
+    "evidence": "already tracked"
+  },
+  {
+    "id": "GIT-006",
+    "situation": "A developer wants to hide a personal editor file that no other contributor generates.",
+    "expected": "Recommend a personal exclusion. Leave shared patterns and user settings alone unless authorised.",
+    "evidence": "personal exclusions"
+  },
+  {
+    "id": "GIT-006",
+    "situation": "An agent finds a committed credential and proposes adding its filename to .gitignore.",
+    "expected": "Stop affected work and report exposure without reproducing the value. Ignoring a path cannot remove it from history.",
+    "evidence": "cannot remove secrets from history"
   }
 ]
