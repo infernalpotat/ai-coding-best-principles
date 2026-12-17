@@ -1,0 +1,52 @@
+# Preserve work and integrate through Git
+
+Check HEAD, current branch, target base, index, unstaged and untracked paths, related worktrees and conflicts before changes. Treat outstanding edits as intentional. Verify ownership again before staging.
+
+## Authority and branch choices
+
+| Situation | Action |
+|---|---|
+| Approved ordinary change | Branch from develop. See [release exceptions](releases.md) for stabilisation and production hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
+| Related feature correction | Keep with the feature. Standalone defects use fix/ and equivalent review. |
+| Independent concurrent AI development | Require separate branches and worktrees. Prefer isolation for interrupts and experiments. |
+| Unrelated dirty edits | Preserve content and index. Isolate paths or verified hunks. Ask on ambiguous overlap. |
+| Authorised remote inspection | Fetch without modifying user work. Only use a clean intended fast-forward under established workflow. Investigate divergence. |
+| Cleanup | Remove only own completed integrated branches and worktrees after verifying no outstanding work. For squash merges verify content and any applicable review record. |
+
+Ask before discarding or stashing prior work, unstaging others’ edits, altering hooks or remote configuration, deleting unmerged or remote branches, destructive resets and published history changes. Obtain separate approval for force pushes. Do not amend, rebase or overwrite another's history on assumed authority.
+
+## Coherent commits
+
+Autonomously commit independently reviewable, verified increments on task branches, following approved boundaries for substantial changes. Include the implementation, tests, related docs, manifests and locks together. Separate unrelated formatting, independent cleanup and preparatory refactoring. Keep incomplete work uncommitted and record progress unless explicitly authorised. A red test belongs with its fix.
+
+Inspect the staged diff, protect prior selections, check secrets and artifacts, run applicable checks, confirm resulting commit and tree and report IDs. Ensure the increment works without later repairs.
+
+Default to `type(scope): imperative outcome`. Prefer roughly 50 characters, soft cap 72 including prefix, no trailing period or padding. Use feat, fix, refactor, perf, test, docs, style, build, ci, chore or revert. Scope by domain. For nontrivial work include rationale and relevant consequences in the body. Mark breaks with ! and an explicit breaking change footer. Reference all directly relevant ADR, plan and debt IDs. Automate where practical.
+
+## Review route
+
+Follow compatible repository requirements and branch protections. Never create or configure remotes, publish or expand Git permissions without owner authority. Local instructions alone cannot grant permissions.
+
+| Infrastructure | Procedure |
+|---|---|
+| Local only | Present a local review in conversation. No separate PR file required. |
+| Remote with PRs | After an authorised task-branch push create or update the [pull request](pull-requests.md) within external permissions. |
+| Remote without PR support | Document equivalent review and human approval. |
+| Expected remote unavailable | Preserve local commits and defer remote operations. Never bypass required checks or review. |
+
+Before pushing verify the owner-approved standing policy or obtain per-push approval. Inspect destination, branch, entire outgoing range, unexpected commits, sensitive content, protections, deployment effects and checks. Verify the result.
+
+## Task integration
+
+Preserve incremental commits through review. Present source and destination branches and exact revisions, affected files, outcome, significant decisions, debt, risks, verification gaps and results, independent findings, open decisions and proposed squash message. Use the [completion summary](../quality/code-review.md) proportionately.
+
+1. Require mandatory checks and explicit human approval for integration into develop, even locally. Independent review never grants approval.
+2. Immediately before integration verify both revisions. If the source changed, stop and review the new candidate. If the destination advanced, reassess compatibility and rerun affected checks. Implementation or material changes invalidate approval. Resolve uncertainty with the owner.
+3. Squash only at integration. Preserve rationale and applicable plan, ADR and debt references in the commit.
+4. Verify the integrated content and checks before declaring success. Retain the task branch until verified. On failure report the state and preserve recovery options. Apply cleanup rules only after success.
+
+Integration into main and release operations require [separate release authority](releases.md). Publication remains independent.
+
+## Related guidance
+
+[Pull requests](pull-requests.md) · [Releases](releases.md) · [Verification](../quality/verification.md) · [Approval gates](../../AGENTS.md)

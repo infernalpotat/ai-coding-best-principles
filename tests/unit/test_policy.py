@@ -1,0 +1,149 @@
+"""Reject incomplete, inconsistent and unsafe source bundles."""
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from bundle import read_bundle
+from policy import audit
+
+
+class PolicyTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for folder in ("global", "docs", "scripts", "tests/scenarios"):
+            shutil.copytree(ROOT / folder, self.root / folder)
+        for name in ("bundle.json", "VERSION", "README.md", "ROADMAP.md", "AGENTS.md"):
+            shutil.copy(ROOT / name, self.root)
+        self.guide = self.root / "global/AGENTS.md"
+
+    def test_approved_inventory(self):
+        files = read_bundle(self.root)
+        self.assertEqual(len(files), 48)
+        self.assertIn("templates/ADR.md", files)
+        self.assertNotIn("docs/REQUIREMENTS.md", files)
+        self.assertEqual(audit(self.root)[0], 102)
+
+    def test_review_and_release_templates_are_reachable_and_distinct(self):
+        files = read_bundle(self.root)
+        for topic, template, heading in (
+            ("pull-requests", "PULL_REQUEST", "## Suggested review order"),
+            ("releases", "RELEASE_NOTES", "## Migration"),
+        ):
+            with self.subTest(topic=topic):
+                path = f"templates/{template}.md"
+                guide = files[f"standards/workflow/{topic}.md"].decode()
+                self.assertIn(f"](../../{path})", guide)
+                self.assertIn(heading, files[path].decode())
+        self.assertNotIn("templates/CHANGELOG.md", files)
+
+    def test_missing_and_unapproved_payload(self):
+        extra = self.guide.with_name("secrets.env")
+        extra.write_text("local")
+        with self.assertRaises(ValueError):
+            read_bundle(self.root)
+        extra.unlink()
+        self.guide.unlink()
+        with self.assertRaises(ValueError):
+            read_bundle(self.root)
+
+    def test_link_instead_of_template(self):
+        path = self.root / "global/templates"
+        path.rename(self.root / "elsewhere")
+        path.symlink_to(self.root / "elsewhere")
+        with self.assertRaises(ValueError):
+            read_bundle(self.root)
+
+    def test_bad_document(self):
+        for text in ("[broken](missing.md)", "[outside](../VERSION)", "```", "x "):
+            with self.subTest(text=text):
+                original = self.guide.read_text()
+                self.guide.write_text(original + "\n" + text + "\n")
+                with self.assertRaises(ValueError):
+                    audit(self.root)
+                self.guide.write_text(original)
+
+    def test_missing_gate_or_context_overflow(self):
+        content = self.guide.read_text()
+        for bad in (content.replace("Separate decisions", "Later"), content + "a" * 32769):
+            self.guide.write_text(bad)
+            with self.assertRaises(ValueError):
+                audit(self.root)
+
+    def test_duplicate_requirement(self):
+        index = self.root / "docs/REQUIREMENTS.md"
+        index.write_text(index.read_text().replace("GOV-002", "GOV-001"))
+        with self.assertRaises(ValueError):
+            audit(self.root)
+
+    def test_classification_table_and_gates_cannot_silently_drift(self):
+        text = self.guide.read_text()
+        for original, replacement in (
+            ("**Default**", "**Optional**"),
+            ("| Governance | Creation", "| Other | Creation"),
+            ("| **Recommended** |", "| **Default** |"),
+            ("| **Default** |", "| **Default** | extra |"),
+        ):
+            with self.subTest(change=replacement), self.assertRaises(ValueError):
+                self.guide.write_text(text.replace(original, replacement))
+                audit(self.root)
+
+    def test_rejects_incomplete_standard(self):
+        path = self.root / "global/standards/workflow/git.md"
+        text = path.read_text()
+        for missing in ("## Related guidance", "../../AGENTS.md"):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                path.write_text(text.replace(missing, ""))
+                read_bundle(self.root)
+
+    def test_scenario_must_refer_to_live_guidance(self):
+        cases = self.root / "tests/scenarios/decisions.json"
+        cases.write_text(cases.read_text().replace("invalidate approval", "invent approval"))
+        with self.assertRaises(ValueError):
+            audit(self.root)
+
+    def test_missing_route_table_and_symlink_root(self):
+        content = self.guide.read_text()
+        for bad in (content.replace("[Testing]", "missing").replace(
+                "(standards/quality/testing.md)", ""), content + "\n| open table\n"):
+            self.guide.write_text(bad)
+            with self.assertRaises(ValueError):
+                read_bundle(self.root)
+        folder = self.guide.parent
+        destination = folder.rename(self.root / "outside")
+        folder.symlink_to(destination)
+        with self.assertRaises(ValueError):
+            read_bundle(self.root)
+
+    def test_malformed_register(self):
+        index = self.root / "docs/REQUIREMENTS.md"
+        content = index.read_text()
+        for bad in (content.replace("GOV-001", "unknown"),
+                    content.replace("GOV-011", "GOV-012"),
+                    content.split("| LIB-003")[0], "# Title\n\n## No owner\n",
+                    content.replace("engineering/naming-conventions.md",
+                                    "engineering/architecture.md")):
+            index.write_text(bad)
+            with self.assertRaises(ValueError):
+                audit(self.root)
+
+    def test_external_and_invalid_project_link(self):
+        readme = self.root / "README.md"
+        readme.write_text("# [Web](https://example.org)\n")
+        audit(self.root)
+        readme.write_text("# [Missing](lost.md)\n")
+        with self.assertRaises(ValueError):
+            audit(self.root)
+
+    def test_incomplete_scenario(self):
+        cases = self.root / "tests/scenarios/decisions.json"
+        for text in ('[]', '[{"id": "UNKNOWN"}]'):
+            cases.write_text(text)
+            with self.assertRaises(ValueError):
+                audit(self.root)
