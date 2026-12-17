@@ -391,9 +391,9 @@
   },
   {
     "id": "VER-003",
-    "situation": "A substantial feature passes a quick smoke check. A pull request is next.",
-    "expected": "Require Full checks or verified equivalent CI evidence for the candidate before preparing the PR.",
-    "evidence": "equivalent verified CI"
+    "situation": "A substantial feature passes a smoke check. Full CI runs only after a PR opens.",
+    "expected": "After applicable checkpoint and commit checks and an authorised push, open a draft. Require Full or equivalent verified CI for the candidate before marking it ready.",
+    "evidence": "before review readiness"
   },
   {
     "id": "VER-004",
@@ -520,5 +520,155 @@
     "situation": "A reviewer is explicitly authorised to implement a correction.",
     "expected": "Edit only within that authority. The reviewer still cannot grant human approval.",
     "evidence": "cannot grant human approval"
+  },
+  {
+    "id": "PR-001",
+    "situation": "An authorised follow-up push affects a draft with owner-written notes.",
+    "expected": "Refresh the existing PR and retain human edits. Keep it in draft until the current candidate qualifies.",
+    "evidence": "preserve human-authored content"
+  },
+  {
+    "id": "PR-001",
+    "situation": "A small verified correction satisfies all readiness criteria.",
+    "expected": "It can go directly to review. The agent still cannot approve or integrate it alone.",
+    "evidence": "directly to review"
+  },
+  {
+    "id": "PR-001",
+    "situation": "A project has no draft support and mandatory checks are pending.",
+    "expected": "Make pending status explicit and withhold the approval request.",
+    "evidence": "without draft support"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A reviewer asks why a choice was made and suggests a broader redesign.",
+    "expected": "Explain the rationale. Assess the suggestion and consult on expansion without dismissing human reviews.",
+    "evidence": "never dismiss human reviews"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A substantial revision follows approval while the base also advances.",
+    "expected": "Return to draft, recheck both revisions and seek fresh human approval.",
+    "evidence": "return to draft"
+  },
+  {
+    "id": "REL-001",
+    "situation": "The roadmap milestone is complete and the registry credentials work.",
+    "expected": "Assess and recommend a release. Leave metadata and publication untouched without authority.",
+    "evidence": "recommend preparation"
+  },
+  {
+    "id": "REL-001",
+    "situation": "A fix removes a supported CLI flag in a stable product with other compatible additions.",
+    "expected": "Propose a major increment based on the cumulative contract change.",
+    "evidence": "highest applicable increment"
+  },
+  {
+    "id": "REL-001",
+    "situation": "A pre-stable release changes saved files incompatibly.",
+    "expected": "Propose the next development minor version and obtain separate migration and compatibility decisions.",
+    "evidence": "0.y.z"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Production needs an urgent fix while develop contains unfinished work.",
+    "expected": "Start at the affected production baseline and reconcile into develop after authorised release integration.",
+    "evidence": "hotfix/"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Merging the release PR automatically publishes packages. Only integration and tagging were approved.",
+    "expected": "Wait for separate publication authority before the merge and check Git authority too.",
+    "evidence": "before the trigger"
+  },
+  {
+    "id": "REL-002",
+    "situation": "An upload timed out after the first destination succeeded.",
+    "expected": "Inspect each destination and checksum. Resume only missing authorised steps with verified artifacts.",
+    "evidence": "partial publication"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A distributed build is defective and reverting would lose newer records.",
+    "expected": "Contain the risk, preserve originals, consult and propose a new version without silently changing existing artifacts.",
+    "evidence": "never reuse"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "A Linux utility has a configured absolute cache directory and a relative configuration path.",
+    "expected": "Respect the cache override, ignore the invalid configuration override and use the appropriate default.",
+    "evidence": "relative values"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "An older application stores user projects alongside caches outside XDG paths.",
+    "expected": "Preserve the files and plan an approved migration before moving or cleaning anything.",
+    "evidence": "never silently relocate"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "An installer proposes a tool available to all projects under the current user without root.",
+    "expected": "Seek explicit approval and evaluate project-local tooling first.",
+    "evidence": "install globally available user tools, even without root"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "A Windows target cross-compiles on Linux. No Windows runner or graphics device is available.",
+    "expected": "Report build evidence and remaining native gaps without asserting runtime compatibility.",
+    "evidence": "cross-compilation"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "A personal Linux-only tool could use a large portability framework.",
+    "expected": "Use suitable native capabilities and inexpensive portable APIs. Avoid speculative abstractions.",
+    "evidence": "avoid speculative abstractions"
+  },
+  {
+    "id": "LIB-001",
+    "situation": "A project has a unique production workaround and private incident details.",
+    "expected": "Keep local records local. Only propose a reusable rule with sanitised evidence and approval.",
+    "evidence": "never promote automatically"
+  },
+  {
+    "id": "LIB-001",
+    "situation": "A typo appears in a global template while editing its local instance.",
+    "expected": "Fix the local copy within scope. Seek explicit approval before any global correction.",
+    "evidence": "including editorial changes"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A large routing change passes all link and scenario anchor checks.",
+    "expected": "Measure affected reading paths and review interpretation independently. Link checks cannot establish actual compliance.",
+    "evidence": "reading paths"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A completed review yields only a different stylistic preference.",
+    "expected": "Close the review. Keep settled decisions unless material evidence or a new owner direction emerges.",
+    "evidence": "stop when"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "An approved template edit would immediately affect a live development link.",
+    "expected": "Obtain deployment approval in addition to authoring authority before editing.",
+    "evidence": "both authoring and deployment approval"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "A verified remote update exists and an older snapshot is taking space.",
+    "expected": "Do not auto-update or remove snapshots. Obtain separate approval for each operation.",
+    "evidence": "snapshot removal"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "A package passes with a newer compiler than the minimum version the project supports.",
+    "expected": "Test supported toolchain versions and the actual package. Disclose missing evidence.",
+    "evidence": "test supported toolchain versions"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A release PR contains many commits and a task template offers to squash them.",
+    "expected": "Use the release integration plan, preserve ancestry and confirm the candidate before tagging.",
+    "evidence": "never squash release history"
   }
 ]

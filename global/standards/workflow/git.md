@@ -6,7 +6,7 @@ Check HEAD, current branch, target base, index, unstaged and untracked paths, re
 
 | Situation | Action |
 |---|---|
-| Approved ordinary change | Branch from develop. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
+| Approved ordinary change | Branch from develop. See [release exceptions](releases.md) for stabilisation and production hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
 | Related feature correction | Keep with the feature. Standalone defects use fix/ and equivalent review. |
 | Independent concurrent AI development | Require separate branches and worktrees. Prefer isolation for interrupts and experiments. |
 | Unrelated dirty edits | Preserve content and index. Isolate paths or verified hunks. Ask on ambiguous overlap. |
@@ -30,7 +30,7 @@ Follow compatible repository requirements and branch protections. Never create o
 | Infrastructure | Procedure |
 |---|---|
 | Local only | Present a local review in conversation. No separate PR file required. |
-| Remote with PRs | After an authorised task-branch push create the [pull request](pull-requests.md) within external permissions. |
+| Remote with PRs | After an authorised task-branch push create or update the [pull request](pull-requests.md) within external permissions. |
 | Remote without PR support | Document equivalent review and human approval. |
 | Expected remote unavailable | Preserve local commits and defer remote operations. Never bypass required checks or review. |
 

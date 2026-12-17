@@ -1,6 +1,6 @@
 # Requirements index
 
-This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–22 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
+This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–26 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
 
 See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The [decision scenarios](../tests/scenarios/decisions.json) illustrate cases where an agent must exercise judgment.
 
@@ -163,7 +163,7 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 |---|---|
 | VER-001 | Require critical 95% line and 90% branch coverage where applicable, plus all critical behaviours or explicit exception. |
 | VER-002 | Recommend 90% line and 85% branch on changes. Monitor overall and component targets and ratchet legacy baselines. |
-| VER-003 | Map Focused, Quick, Standard, Full and Extended checks to milestones. Document the automated Standard command for substantial projects. Zero warnings on new projects and no new warnings elsewhere. |
+| VER-003 | Map Focused, Quick, Standard, Full and Extended checks to milestones. Allow drafts after checkpoint and commit checks. Require Full or equivalent verified CI before review readiness. Document Standard automation. Zero warnings on new projects and no new warnings elsewhere. |
 | VER-004 | Establish baselines and prohibit gaming. Reuse only attributable, still-valid successes. Rerun affected checks, disclose reused and missing evidence and justify alternatives. |
 
 ## [Self-review and completion](../global/standards/quality/code-review.md)
@@ -212,26 +212,26 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 
 | ID | Approved outcome |
 |---|---|
-| PR-001 | Create PRs following authorised pushes. Provide verification, risk, scope and focused review guidance. |
-| PR-002 | Require fresh user approval after implementation changes. Squash into develop only after approval and checks. |
+| PR-001 | Open or update one PR after authorised task pushes. Default substantial work to draft. Mark ready autonomously only after the readiness criteria. Preserve human content and give risk-ordered review guidance. |
+| PR-002 | Assess feedback independently. Return material revisions to draft and renew human approval after implementation changes. Recheck both revisions and checks before squash integration into develop. |
 
 ## [Releases](../global/standards/workflow/releases.md)
 
 | ID | Approved outcome |
 |---|---|
-| REL-001 | Require SemVer, authoritative versions and annotated stable tags. Prepare releases only when authorised. |
-| REL-002 | Preserve ancestry into main. Approval covers merge and tag, publication requires separate authorisation. |
+| REL-001 | Assess milestones and recommend releases from cumulative SemVer impact. Obtain approval for preparation and first stability. Verify version consistency, compatibility, artifacts, release notes and recovery. |
+| REL-002 | Preserve ancestry into main. Release approval covers integration and annotated version tag. Separate Git, publication and deployment permissions. Check triggers before acting. Protect published versions and reconcile fixes. |
 
 ## [Platform](../global/standards/platforms/linux.md)
 
 | ID | Approved outcome |
 |---|---|
-| LIN-001 | Use idiomatic Linux paths, reproducible user-local setup and explicit platform validation. |
+| LIN-001 | Default to Linux. Respect XDG with justified exceptions, isolate tools and obtain approval for global user installs. Scope portability, packaging and native verification to project targets. |
 
 ## [Library governance](../docs/GOVERNANCE.md)
 
 | ID | Approved outcome |
 |---|---|
-| LIB-001 | Keep deployable instructions separate from repository guidance. Maintain global templates and defer technology profiles. |
-| LIB-002 | Verify structural requirements and behavioural scenarios. Version installs, support rollback and optional development links. |
-| LIB-003 | Require separate approval before global deployment and preserve unrelated configuration. |
+| LIB-001 | Separate deployable rules and templates from local records. Propose evidence-backed improvements and needed profiles. Classify impact and obtain explicit approval even for editorial changes. |
+| LIB-002 | Bound reviews. Assess context cost, structure, semantics, scenarios and runtime evidence. Version snapshots, support rollback and isolate development links. |
+| LIB-003 | Require distinct approval for live operations, live-linked edits and snapshot removal. Preview, preserve unrelated configuration and verify activation. |

@@ -11,7 +11,7 @@ Map to relevant tools without requiring five commands. Honour all applicable min
 | Focused | Affected tests, compilation and analysis | Individual changes, test first |
 | Quick | Fast tests, formatting, lint and structure | Development checkpoints, or Standard for broader changes |
 | Standard | Quick plus build, unit, integration, regression and documentation checks | Coherent local commits and ordinary code completion. Broaden at substantial phases. |
-| Full | Standard plus coverage, typing, contracts, architecture, security and broader integration or end-to-end checks | Substantial feature completion. PRs require Full or equivalent verified CI for the candidate. |
+| Full | Standard plus coverage, typing, contracts, architecture, security and broader integration or end-to-end checks | Substantial feature completion. Require Full or equivalent verified CI for the candidate before review readiness. Draft PRs may open after applicable checkpoint and commit checks. |
 | Extended | Relevant stress, fuzz, mutation, benchmarks or compatibility matrices | Add to Full for production releases. Critical security or integrity changes require relevant Full and Extended checks. |
 
 For prose-only edits, check affected documentation and structure. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.

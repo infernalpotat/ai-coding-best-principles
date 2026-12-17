@@ -25,10 +25,23 @@ class PolicyTests(unittest.TestCase):
 
     def test_approved_inventory(self):
         files = read_bundle(self.root)
-        self.assertEqual(len(files), 47)
+        self.assertEqual(len(files), 48)
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
         self.assertEqual(audit(self.root)[0], 102)
+
+    def test_review_and_release_templates_are_reachable_and_distinct(self):
+        files = read_bundle(self.root)
+        for topic, template, heading in (
+            ("pull-requests", "PULL_REQUEST", "## Suggested review order"),
+            ("releases", "RELEASE_NOTES", "## Migration"),
+        ):
+            with self.subTest(topic=topic):
+                path = f"templates/{template}.md"
+                guide = files[f"standards/workflow/{topic}.md"].decode()
+                self.assertIn(f"](../../{path})", guide)
+                self.assertIn(heading, files[path].decode())
+        self.assertNotIn("templates/CHANGELOG.md", files)
 
     def test_missing_and_unapproved_payload(self):
         extra = self.guide.with_name("secrets.env")

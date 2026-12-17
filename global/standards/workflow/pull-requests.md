@@ -1,25 +1,42 @@
 # Pull request workflow
 
-Use when preparing integration. Target develop from task branches. Keep individual increments for review. Authorised push permits creation of its pull request, subject to applicable external permissions.
+After an authorised task-branch push, open or update one PR against develop within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for release PRs into main, including their merge strategy.
+
+Keep one coherent objective and retain incremental commits through review. Recommend splitting independent changes when risk or review effort warrants it. Avoid arbitrary size limits.
+
+## Lifecycle
+
+| Situation | Action |
+|---|---|
+| Substantial or unfinished work | Open a draft for verified increments after applicable [checkpoint and commit checks](../quality/verification.md). State what remains. |
+| Small, complete change meeting every readiness criterion | May go directly to review. |
+| Host without draft support | Mark pending work clearly in the description and withhold the approval request until ready. |
+| Further authorised pushes | Refresh the same PR, preserve human-authored content and update evidence, risks and review order. |
+| Missing requirements, pending or failed mandatory checks, blocking findings | Keep in draft or return to draft. Resolve blockers and update the gaps. |
+| Ready | Within external permissions, mark ready autonomously and present the candidate for human review. Readiness grants no integration authority. |
+| Material change during review | Return to draft and reassess readiness. All implementation changes invalidate approval. |
+| Obsolete or superseded | Explain why and consult before closing. |
 
 ## Readiness
 
-- Compare the entire branch to the intended destination. Verify scope, mandatory tests, dependencies, compatibility, relevant docs, debt and plan status. Resolve blockers.
-- Use the [PR template](../../templates/PULL_REQUEST.md). Lead with outcome and motivation, describe implementation and alternatives, identify sensitive files and consequences and propose a meaningful squash subject and body. Preserve direct ADR, plan and debt references.
-- Separate actual local checks from remote CI. Obtain independent AI review of substantial changes and PRs where supported and authorised. Record evidence and outstanding limits. Never substitute that for human approval.
+Compare the whole branch with its intended base. Confirm agreed acceptance criteria, applicable engineering standards, documentation and plan status. Verify required approvals for dependencies, deviations and debt. Require Full or equivalent verified CI for this candidate and any additional mandatory checks. Distinguish local, reused, remote and missing evidence.
 
-## Feedback and merge
+Apply [independent review and severity rules](../quality/code-review.md) where supported and authorised. Report limits, resolve blocking findings and verify corrections. Link existing evidence instead of repeating the review.
+
+Use the [PR template](../../templates/PULL_REQUEST.md) proportionately. Lead with user impact. For substantial changes give a risk-ordered reading path through specific files and explain what to check. Confirm the description, exact revisions and proposed integration message are current. Include the squash subject and body for tasks. Omit irrelevant sections and protect private information.
+
+## Feedback and integration
 
 | Event | Response |
 |---|---|
-| Question | Explain and investigate without assuming a change request. |
-| Scoped correction | Fix in another verified increment and recheck coverage. Preserve publication policy. |
-| Conflicting feedback, significant change, expanded scope or debt | Consult before proceeding. |
-| Implementation changed after approval | Invalidate approval and request fresh review. |
-| Current reviewed head, successful mandatory checks and explicit owner approval | Perform authorised squash merge into develop. Confirm result and report. |
+| Question | Explain the choice without inferring a change request. |
+| Finding or suggestion | Verify independently. Explain rejected feedback with evidence. Never dismiss human reviews or bypass protections. |
+| Scoped correction | Make a verified increment, respect push permissions, update evidence and seek fresh approval. |
+| Significant change, conflict, expansion or new debt | Consult with alternatives before proceeding. |
+| Candidate approved | Recheck head, destination and mandatory checks immediately before integration. Reassess an advanced base and renew approval if the reviewed result changes. |
 
-Do not approve your own PR. Verify destination and final candidate at integration. Never bypass protections. Keep release ancestry intact for main. Confirm no outstanding work before eligible cleanup.
+Never approve your own PR. Squash a task into develop only with current explicit human approval. Verify the integrated result before reporting success or eligible cleanup.
 
 ## Related guidance
 
-[Git](git.md) · [Self-review and completion](../quality/code-review.md) · [Releases](releases.md) · [Approval gates](../../AGENTS.md)
+[Git](git.md) · [Verification](../quality/verification.md) · [Releases](releases.md) · [Approval gates](../../AGENTS.md)

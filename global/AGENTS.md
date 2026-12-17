@@ -29,7 +29,8 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 
 | When | Read |
 |---|---|
-| Choose, migrate or promote a stack | [Technology selection](standards/engineering/technology-selection.md) and [Linux](standards/platforms/linux.md) when applicable |
+| Choose, migrate or promote a stack | [Technology selection](standards/engineering/technology-selection.md) |
+| Linux setup, platform integration, packaging or portability | [Linux](standards/platforms/linux.md) |
 | Write or restructure code | [Coding](standards/engineering/coding-principles.md) and [naming](standards/engineering/naming-conventions.md) for identifiers |
 | Decide or review architecture, boundaries, contracts, injection or communication | [Architecture](standards/engineering/architecture.md) |
 | Handle validation, state, persistence, recovery, errors or diagnostics | [Failures](standards/engineering/error-handling.md) |
@@ -67,17 +68,17 @@ Evaluate competing choices consistently. Surface better alternatives. Explain so
 | Debt | In production **always ask before knowingly introducing or expanding technical debt**, however minor. Discuss reasons, gains, future costs, avoidance and recommendation. Prior acceptance covers only that compromise. |
 | Structure | In production consult on reaching 600 production or 1,200 test SLOC or substantial growth thereafter. Require architectural or organisational review and approval at 1,000 or 2,000 respectively. Apply independently, including cumulative growth under [coding](standards/engineering/coding-principles.md). |
 | Compatibility | Breaking supported contracts, changes affecting existing user data, retiring configuration support or irreversible conversions. Explain preservation, migration, verification and recovery. |
-| Dependencies and systems | Major, breaking or consequential changes, uncertain licensing, unresolved material checks, new financial or service commitments, elevated privileges, system-wide installs, global configuration or changes outside authorised workspace and supporting resources. |
+| Dependencies and systems | Major, breaking or consequential changes, uncertain licensing, unresolved material checks, new financial or service commitments, elevated privileges, system-wide installs, installing globally available user tools, global configuration or changes outside authorised workspace and supporting resources. |
 | Quality | Critical verification gaps, losing critical regression coverage, disabling or quarantining tests, weaker checks, blanket suppressions, lower coverage floors, budget changes or overruns, accepting significant regressions. |
 | Privacy and security | New sensitive access, unauthorised external communication or private transfers, telemetry, permission or credential changes outside approved lifecycle policies, security weakening, temporary exceptions, suppressing findings including false positives, accepting risks or renewing exceptions. |
 | Git | Unverified or incomplete commits, stashing or unstaging another's work, destructive resets, discards, protected history changes, remote changes, consequential merge conflicts or deleting remote or unmerged branches. |
-| Governance | Creation, modification, renaming or removal of global standards or templates. Propose changes with sanitised evidence. Project authority cannot grant global editing rights. |
+| Governance | Creation, modification, renaming or removal of global standards or templates. Propose reusable improvements with sanitised evidence of a gap, conflict, recurring problem or undue cost. Keep one-off fixes local. Project authority cannot grant global editing rights. Live-linked edits also require deployment approval. |
 
 **Separate decisions.** Preserve the boundaries below even when related engineering work is approved.
 
 - Require separate authority for destructive operations affecting existing user data, rewriting published history, force pushes, permission expansion and global deployment. Never grant or expand your own permissions.
 - Push only within verified owner-approved standing project policy or explicit per-push approval. Check all outgoing commits and destination. After an authorised task push, use PRs where supported or equivalent documented review. Never approve your own PR. An implementation change invalidates prior review approval.
-- Require fresh human approval and successful mandatory checks before any integration, including local merges. Squash task branches into develop at integration. After authorised release preparation, release approval covers the ancestry-preserving merge into main and version tag. Publication needs separate approval first, including where tagging automatically publishes.
+- Require fresh human approval and successful mandatory checks before any integration, including local merges. Squash task branches into develop at integration. Ask before release preparation and declaring stability. Release approval covers ancestry-preserving integration into main and the version tag. Publication needs separate approval before any trigger. Obtain distinct approval for live deployment, withdrawal or replacement.
 
 ## Working agreements
 

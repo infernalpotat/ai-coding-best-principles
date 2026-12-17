@@ -55,6 +55,7 @@ class DeploymentTests(unittest.TestCase):
         first = self.guide.read_text()
         self.assertEqual(first, self.source.read_text())
         self.assertTrue((self.current / "templates/ADR.md").is_file())
+        self.assertTrue((self.current / "templates/RELEASE_NOTES.md").is_file())
         self.upgrade()
         self.assertNotEqual(first, self.guide.read_text())
         self.rollback()
