@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
+INITIAL_VERSION = "0.1.0"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from deploy import run
@@ -27,8 +28,10 @@ class DeploymentTests(unittest.TestCase):
         self.repo.mkdir()
         for folder in ("global", "scripts", "docs", "tests/scenarios"):
             shutil.copytree(ROOT / folder, self.repo / folder)
-        for name in ("VERSION", "bundle.json", "README.md", "ROADMAP.md", "AGENTS.md"):
+        for name in ("bundle.json", "README.md", "ROADMAP.md", "AGENTS.md"):
             shutil.copy(ROOT / name, self.repo)
+        # Exercise a fixed upgrade history independently of the release being built.
+        (self.repo / "VERSION").write_text(INITIAL_VERSION + "\n")
         self.guide = self.home / "AGENTS.md"
         self.source = self.repo / "global/AGENTS.md"
         self.store = self.home / ".engineering-standards"
@@ -40,7 +43,7 @@ class DeploymentTests(unittest.TestCase):
     def install(self):
         return self.command("install")
 
-    def rollback(self, version="0.1.0"):
+    def rollback(self, version=INITIAL_VERSION):
         return run("rollback", self.home, self.repo, apply=True, version=version)
 
     def upgrade(self):
@@ -66,7 +69,7 @@ class DeploymentTests(unittest.TestCase):
 
     def test_previews_and_commands(self):
         for action, args in (("install", []), ("update", ["--dev-link"]),
-                             ("rollback", ["--version", "0.1.0"])):
+                             ("rollback", ["--version", INITIAL_VERSION])):
             cmd = [sys.executable, self.repo / "scripts" / f"{action}.py",
                    "--home", self.home, *args]
             before = list(self.home.iterdir())
@@ -106,7 +109,7 @@ class DeploymentTests(unittest.TestCase):
         for ver in ("../../outside", "0.2", "01.2.3", "0.2.0", "0.0.1", ""):
             with self.subTest(version=ver), self.assertRaises(ValueError):
                 self.rollback(ver)
-        for ver in ("0.1.0", "0.0.1", "not-semver"):
+        for ver in (INITIAL_VERSION, "0.0.1", "not-semver"):
             (self.repo / "VERSION").write_text(ver)
             with self.assertRaises(ValueError):
                 self.command("update")
@@ -168,8 +171,9 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(list(self.home.iterdir()), [])
 
     def test_documented_entrypoints(self):
+        release_version = (ROOT / "VERSION").read_text().strip()
         for action, suffix in (("install", []), ("update", ["--dev-link"]),
-                               ("rollback", ["--version", "0.1.0"])):
+                               ("rollback", ["--version", release_version])):
             path = str(ROOT / "scripts" / f"{action}.py")
             # Importing an entry point must never trigger the operation.
             before = list(self.home.iterdir())
@@ -244,7 +248,7 @@ class DeploymentTests(unittest.TestCase):
         self.install()
         original = self.current.readlink()
         self.current.unlink()
-        self.current.symlink_to("0.1.0--" + "0" * 64)
+        self.current.symlink_to(INITIAL_VERSION + "--" + "0" * 64)
         with self.assertRaises(ValueError):
             self.upgrade()
         self.rollback()

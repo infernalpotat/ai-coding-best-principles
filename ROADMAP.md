@@ -2,7 +2,11 @@
 
 ## 0.1.0 · Initial development
 
-[PLAN-0001](docs/plans/PLAN-0001.md) tracks delivery of the global guide, topic standards, project templates, tests and Linux installation tools. This is the only approved implementation scope.
+[PLAN-0001](docs/plans/PLAN-0001.md) tracks delivery of the global guide, topic standards, project templates, tests and Linux installation tools.
+
+## 0.1.1 · Licensing
+
+[ADR-0002](docs/adr/0002-licensing-strategy.md) records the terms for using the standards, templates and tooling. This patch includes the licence files in source archives and checks their links. The installed instructions are unchanged.
 
 ## 1.0.0 · Stable target
 
