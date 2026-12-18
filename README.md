@@ -1,6 +1,8 @@
 # AI Coding Best Principles
 
-This library gives coding agents a shared set of engineering rules and tells them when to consult the project owner. The [global guide](global/AGENTS.md) routes tasks to 24 focused standards. Its 23 templates cover local decisions, verification, work in progress and release notes.
+This library gives coding agents a shared set of engineering rules and tells them when to consult the project owner. The [global guide](global/AGENTS.md) routes tasks to 25 focused standards. Its 23 templates cover local decisions, verification, work in progress and release notes.
+
+The [communication guide](global/standards/workflow/communication.md) helps agents explain what changed, why it matters and when you need to make a decision. It starts with plain language and gives you more technical detail when you ask.
 
 ## Review the implementation
 
