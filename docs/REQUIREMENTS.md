@@ -20,6 +20,14 @@ See [PLAN-0001](plans/PLAN-0001.md) for delivery and verification evidence. The 
 | GOV-010 | Report meaningful milestones, advice, assumptions, limitations and immediate risks. Correct own mistakes. |
 | GOV-011 | Review the full changeset against a Definition of Done and report evidence and actual completion status. |
 
+## [Plain language communication](../global/standards/workflow/communication.md)
+
+| ID | Approved outcome |
+|---|---|
+| COM-001 | Start with the practical impact in language a novice can understand. Explain useful terms and adapt examples and depth to the reader. |
+| COM-002 | Match the situation. Explain trade-offs, risks, uncertainty, safe next steps and decisions without weakening approval requirements. |
+| COM-003 | Keep conversations concise, provide requested technical depth and preserve significant evidence in accurate project documentation. |
+
 ## [Risk, scope and continuity](../global/standards/workflow/planning.md)
 
 | ID | Approved outcome |

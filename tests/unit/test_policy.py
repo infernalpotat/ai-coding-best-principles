@@ -25,10 +25,19 @@ class PolicyTests(unittest.TestCase):
 
     def test_approved_inventory(self):
         files = read_bundle(self.root)
-        self.assertEqual(len(files), 48)
+        self.assertEqual(len(files), 49)
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
-        self.assertEqual(audit(self.root)[0], 103)
+        self.assertEqual(audit(self.root)[0], 106)
+
+    def test_communication_route_and_decisions(self):
+        topic = "standards/workflow/communication.md"
+        self.assertIn(f"]({topic})", self.guide.read_text())
+        path = self.root / "global" / topic
+        lines = path.read_text().splitlines(keepends=True)
+        path.write_text("".join(line for line in lines if not line.startswith("| Approval request |")))
+        with self.assertRaisesRegex(ValueError, "COM-002"):
+            audit(self.root)
 
     def test_reject_broken_permission_links(self):
         grant = self.root / "LICENSES/ADDITIONAL-PERMISSIONS.md"
