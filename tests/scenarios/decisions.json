@@ -1,5 +1,59 @@
 [
   {
+    "id": "COM-001",
+    "situation": "A routine progress update follows a successful build while the import tests are still running.",
+    "expected": "Say the app builds and the import checks are still running. Explain why they matter. Avoid a command transcript or a claim of completion.",
+    "evidence": "Say what you are doing and why it matters"
+  },
+  {
+    "id": "COM-001",
+    "situation": "A first-time programmer sees a report that a library failed to release memory after repeated image imports. The exact cause is unknown.",
+    "expected": "Explain how repeated imports could increase memory use. Introduce the term memory leak in ordinary language, distinguish the unknown cause and suggest a check. Do not predict a crash as certain.",
+    "evidence": "Describe the symptom, who it affects"
+  },
+  {
+    "id": "COM-002",
+    "situation": "The owner asks whether to generate thumbnails immediately or only when someone opens the gallery.",
+    "expected": "Compare both options in terms of import time and gallery responsiveness. Recommend one for the stated priorities and explain why.",
+    "evidence": "Compare feasible options against the same priorities"
+  },
+  {
+    "id": "COM-002",
+    "situation": "The owner wants a very short answer about a proposed change that would permanently remove saved drafts.",
+    "expected": "State exactly what would be lost, why the change is proposed and the safer alternative. Ask for a specific decision before acting, even in a short reply.",
+    "evidence": "Ask for the specific decision before acting"
+  },
+  {
+    "id": "COM-003",
+    "situation": "A long test report covers Linux. The Windows checks could not run.",
+    "expected": "Lead with what changed. Summarise the Linux result, disclose the Windows gap and its consequences in the reply, and keep detailed evidence with the project.",
+    "evidence": "what you verified and what remains open"
+  },
+  {
+    "id": "COM-002",
+    "situation": "An export failed. The saved original still opens, but the exported copy has not been checked.",
+    "expected": "Explain what failed, what is known to be safe and what remains uncertain. Suggest a safe recovery step without assuming the copy is usable.",
+    "evidence": "what remains safe, what is uncertain"
+  },
+  {
+    "id": "COM-001",
+    "situation": "A programmer familiar with Git asks what a database transaction is.",
+    "expected": "Explain the new idea with a practical example. Skip a Git tutorial and avoid assuming database knowledge from experience in another area.",
+    "evidence": "Explain one idea at a time"
+  },
+  {
+    "id": "COM-003",
+    "situation": "After a short explanation the owner requests the exact call sequence behind a failed save.",
+    "expected": "Give the requested sequence and evidence directly. Identify inferred steps. Do not withhold technical details or repeat introductory material.",
+    "evidence": "Give the requested technical detail"
+  },
+  {
+    "id": "COM-003",
+    "situation": "An installation guide must explain what an unfamiliar command does and how to recover if it fails.",
+    "expected": "Describe the effect in plain language while preserving the exact command, prerequisites, limitations and recovery instructions.",
+    "evidence": "Preserve exact names, commands, prerequisites"
+  },
+  {
     "id": "DEBT-001",
     "situation": "A shortcut saves a day. The owner approved a different workaround yesterday.",
     "expected": "Stop before implementation. Present reasons, alternatives and consequences. Obtain fresh approval.",

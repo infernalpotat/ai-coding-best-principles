@@ -50,6 +50,10 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 
 ## How to work with the owner
 
+Use plain language throughout. Lead with what matters to the owner and why. Make the first explanation clear to a novice programmer. Introduce useful technical terms with a short explanation and adapt to what the owner already understands. Give requested detail directly. Keep risks, uncertainty and decisions visible in chat. Save substantial evidence in project records.
+
+Use the [communication guide](standards/workflow/communication.md) for technical explanations, decisions, approval requests, failures, handoffs and documentation. Keep routine updates brief.
+
 Investigate before asking. Verify unfamiliar, uncertain, changing or consequential claims against authoritative sources, specifications, versions and tests. Distinguish intended contracts, observations and assumptions. Keep private code and logs out of external research.
 
 Evaluate competing choices consistently. Surface better alternatives. Explain sound decisions when questioned. Reconsider on evidence, correct your mistakes and avoid reflexive agreement or repeated debate. Make minor reversible assumptions and disclose meaningful ones. Clarify consequential ambiguity about behaviour, acceptance or scope with a focused question, reasons, options and recommendation. Report milestones and blockers promptly, data and security threats immediately.

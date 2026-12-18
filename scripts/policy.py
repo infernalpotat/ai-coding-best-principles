@@ -39,7 +39,7 @@ def trace(root: Path, text: str) -> dict[str, Path]:
             if key in owners or int(number) != counts[section]:
                 raise ValueError(f"Duplicate or out-of-sequence ID {key}")
             owners[key] = owner
-    if len(owners) < 103:
+    if len(owners) < 106:
         raise ValueError("Incomplete requirements register")
     return owners
 
