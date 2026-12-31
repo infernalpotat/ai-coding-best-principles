@@ -3,7 +3,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from bundle import contents, digest, read_bundle, routes_resolve
+from bundle import contents, digest, metadata, read_bundle, routes_resolve
 from preview import ENTRY, SNAPSHOT, STORE, retained
 
 
@@ -72,6 +72,7 @@ def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
                 raise ValueError("Unexpected snapshot")
             files = contents(active)
         else:
+            metadata(active.parent)
             files = read_bundle(active.parent)
         accessible = routes_resolve(current, files)
     except (ValueError, OSError):
@@ -92,6 +93,8 @@ def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
     if not selected or shadowed or not accessible or integrity == "mismatch":
         result["checkout"] = "hold"
     elif ref:
+        if git(root, "rev-parse", "--show-toplevel") != os.fsencode(root) + b"\n":
+            raise ValueError("Nested source. Inspect the actual Git worktree before switching")
         commit = git(root, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
         result["revision"] = commit
         result["revision_effect"] = ("isolated" if not live else

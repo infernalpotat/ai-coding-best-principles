@@ -6,7 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
-from bundle import VERSION_PATTERN, activation_valid, contents, digest, parse_version, read_bundle, routes_resolve
+from bundle import (VERSION_PATTERN, activation_valid, contents, digest, metadata,
+                    parse_version, read_bundle, routes_resolve)
 
 STORE = ".engineering-standards"
 ENTRY = Path(STORE) / "current/AGENTS.md"
@@ -148,13 +149,13 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
         fingerprint = digest(contents(source))
         effect, commit = "select retained snapshot", None
     else:
-        for path in (root / "VERSION", root / "bundle.json"):
-            if path.is_symlink() or not path.is_file():
-                raise ValueError("Expected regular source metadata")
+        metadata(root)
         commit = revision(root)
         version = (root / "VERSION").read_text().strip()
         parsed = parse_version(version)
         files = read_bundle(root)
+        if not routes_resolve(source, files):
+            raise ValueError("Source guide route unavailable")
         if dev_link and (prior.get("target") == str(source)
                          or any((source / name).stat().st_nlink != 1 for name in files)):
             raise ValueError("Use an isolated development checkout")
@@ -189,6 +190,7 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
             recovery = dict(target=backup.name, identity=identity(store / backup),
                             fingerprint=backup.name.split("--")[1])
         recovery.update(mode="conditional", attempts=1, effect=effect_on_failure,
+                        failed_selection=str(target), expected_fingerprint=fingerprint,
                         condition="Confirmed guide or route defect in unchanged selected bytes",
                         stop="Hold on interference, revocation, interruption or uncertainty",
                         evidence="Retain an exclusive attempt record in the private store")
@@ -219,6 +221,7 @@ def summary(plan: dict) -> str:
         f'From {display(plan["source"])} at {plan["revision"] or "local copy"}',
         f'Content SHA-256 {plan["fingerprint"]}',
         f'Current {old["mode"]} {display(old.get("target", ""))} {old.get("health", "")}'.rstrip(),
+        f'Prior content SHA-256 {old.get("fingerprint") or "unavailable"}',
         f'Proposed {plan["proposed"]["mode"]} {display(plan["proposed"]["target"])}',
         plan["effect"], plan["preserve"], recovery_summary(plan["recovery"]),
         f'Preview ID {plan["preview_id"]}',

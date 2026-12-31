@@ -631,16 +631,42 @@ class RecoveryTests(DeploymentFixture):
             run("install", self.home, self.repo, **options)
         self.assertEqual(self.guide.read_text(), "keep me")
 
-    def test_installed_route_failure_deactivates_owned_entry_without_mocking(self):
+    def test_staged_route_failure_prevents_first_install(self):
         # A path that works in the checkout depends on a directory absent in the copy.
         (self.source.parent / "empty").mkdir()
         route = "standards/workflow/planning.md"
         self.source.write_text(self.source.read_text() + f"\n[Plan](empty/../{route})\n")
         self.assertTrue((self.source.parent / "empty" / ".." / route).is_file())
-        opts = self.prepare_fallback("install", "deactivate")
-        with self.assertRaisesRegex(ValueError, "recovered once"):
-            run("install", self.home, self.repo, **opts)
+        with self.assertRaisesRegex(ValueError, "staged route"):
+            self.install()
         self.assertFalse(os.path.lexists(self.guide))
+        self.assertFalse(self.store.exists())
+
+    def test_resolved_failure_cancels_recovery(self):
+        opts = self.prepare_fallback()
+        with patch("recovery.activation_valid", side_effect=[False, False, True]):
+            with self.assertRaisesRegex(ValueError, "uncertain"):
+                run("update", self.home, self.repo, **opts)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+
+    def test_effective_path_limit_after_link_switch_recovers_without_mocking(self):
+        self.install()
+        old = self.current.readlink()
+        # A direct source route fits Linux PATH_MAX, but the longer installed prefix does not.
+        limit = os.pathconf(self.home, "PC_PATH_MAX")
+        suffix = "standards/workflow/planning.md"
+        step = "standards/../"
+        repeats = (limit - len(os.fsencode(self.source.parent / suffix)) - 1) // len(step)
+        route = step * repeats + suffix
+        self.assertTrue((self.source.parent / route).is_file())
+        self.assertGreaterEqual(len(os.fsencode(self.current / route)), limit)
+        self.source.write_text(self.source.read_text() + f"\n[Plan]({route})\n")
+        args = dict(dev_link=True, fallback=INITIAL_VERSION)
+        plan = run("update", self.home, self.repo, **args)
+        with self.assertRaisesRegex(ValueError, "recovered once"):
+            run("update", self.home, self.repo, **args, approve_recovery=True,
+                apply=plan["preview_id"])
+        self.assertEqual(self.current.readlink(), old)
         self.assertEqual(len(list(self.store.glob("recovery-*.attempt"))), 1)
 
     def test_invalid_raw_entry_link_is_not_accepted(self):
@@ -677,7 +703,7 @@ class RecoveryTests(DeploymentFixture):
         (self.repo / "VERSION").write_text("0.2.0")
         (self.source.parent / "empty").mkdir()
         self.source.write_text(self.source.read_text() + "\n[Plan](empty/../standards/workflow/planning.md)\n")
-        with self.assertRaisesRegex(ValueError, "Retained guide route"):
+        with self.assertRaisesRegex(ValueError, "staged route"):
             self.command("update")
         self.assertEqual(self.current.readlink(), prior)
 
@@ -775,7 +801,8 @@ class InspectionTests(DeploymentFixture):
         with patch.object(sys, "argv", args + ["--status"]), redirect_stdout(io.StringIO()) as out:
             runpy.run_path(path, run_name="__main__")
         self.assertEqual(json.loads(out.getvalue())["mode"], "snapshot")
-        for opts in (["--status", "--apply", "a"], ["--check-revision", "HEAD"], ["--apply"]):
+        for opts in (["--status", "--apply", "a"], ["--check-revision", "HEAD"], ["--apply"],
+                     ["--status", "--check-revision", ""], ["--status", "--expected-fingerprint", ""]):
             with patch.object(sys, "argv", args + opts), redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
                     runpy.run_path(path, run_name="__main__")
@@ -868,3 +895,35 @@ class InspectionTests(DeploymentFixture):
         os.symlink(raw + "/", self.current)
         with self.assertRaises(ValueError):
             self.status()
+
+    def test_nested_checkout_cannot_claim_isolation(self):
+        self.install()
+        self.command("update", dev_link=True)
+        active = self.source.parent
+        self.repo = self.repo.parent / "other"
+        shutil.copytree(active.parent, self.repo)
+        child = self.repo
+        self.repo = child.parent
+        self.git("init", "-q", "--template=")
+        self.git("add", "source/global", "other/global")
+        self.git("commit", "-qm", "parent checkout")
+        self.repo = child
+        with self.assertRaises(ValueError):
+            self.status(ref="HEAD", from_link=active)
+
+    def test_linked_inspection_refuses_indirect_metadata(self):
+        self.install()
+        self.command("update", dev_link=True)
+        meta = self.repo / "bundle.json"
+        meta.symlink_to(meta.rename(self.repo / "moved"))
+        self.assertEqual(self.status()["checkout"], "hold")
+
+    def test_competing_user_files_survive_entry_collision(self):
+        def collide(*args, **kwargs):
+            self.guide.write_text("user instructions")
+            (self.store / "unexpected").write_text("preserve")
+            raise FileExistsError
+        with patch("deploy.os.link", collide), self.assertRaises(FileExistsError):
+            self.install()
+        self.assertEqual((self.store / "unexpected").read_text(), "preserve")
+        self.assertEqual(self.guide.read_text(), "user instructions")

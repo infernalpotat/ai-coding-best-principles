@@ -50,24 +50,33 @@ def finish(home: Path, plan: dict, expected: dict, owned: list[int], activate, a
             raise ValueError("Deployment ownership changed")
         return selected(home, plan, owned)
 
+    def defect():
+        files = stable()
+        if not activation_valid(files):
+            return "guide"
+        if routes_resolve(store / "current", files):
+            return None
+        # Only a reproducible path-specific defect qualifies. Both the source
+        # and the selected directory must still resolve without the active link.
+        source = Path(plan["source"])
+        direct = store / plan["proposed"]["target"]
+        if (contents(source) != files or not routes_resolve(source, files)
+                or not routes_resolve(direct, files)):
+            raise ValueError("Route failure of uncertain origin. Inspect installation")
+        return "installed route"
+
+    failure = defect()
+    if not failure:
+        return
+
     def recheck():
-        stable()
+        if defect() != failure:
+            raise ValueError("Failure condition changed")
         if os.path.lexists(store / "stop-recovery"):
             raise ValueError("Recovery suspended")
         if recovery["target"]:
             check_backup(store, recovery)
 
-    files = stable()
-    if activation_valid(files):
-        if routes_resolve(store / "current", files):
-            return
-        # A lost route qualifies only when this operation created the copy,
-        # its exact source still resolves, and the failure is reproducible.
-        source = Path(plan["source"])
-        if (plan["effect"] not in {"copy and select snapshot", "create private store, snapshot and entry"}
-                or contents(source) != files or not routes_resolve(source, files)
-                or routes_resolve(store / "current", stable())):
-            raise ValueError("Route failure of uncertain origin. Inspect installation")
     if not approved or recovery["mode"] != "conditional":
         raise ValueError("Activation integrity failed. Stop for manual review")
     try:

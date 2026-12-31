@@ -1,6 +1,8 @@
 """Bundled paths and content validation for installation and verification."""
+import errno
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -87,7 +89,7 @@ def routes_resolve(folder: Path, files: dict[str, bytes]) -> bool:
             continue
         path = folder
         for part in Path(route).parts:
-            if part == ".." and path == folder or Path(part).is_absolute():
+            if (part == ".." and path == folder) or Path(part).is_absolute():
                 raise ValueError("Guide route leaves the bundle")
             path = path.parent if part == ".." else path / part
         expected = files.get(path.relative_to(folder).as_posix())
@@ -96,9 +98,22 @@ def routes_resolve(folder: Path, files: dict[str, bytes]) -> bool:
         try:
             if (folder / route).read_bytes() != expected:
                 raise ValueError("Route changed during verification")
-        except FileNotFoundError:
+        except OSError as error:
+            if error.errno == errno.ENAMETOOLONG:
+                limit = os.pathconf(folder, "PC_PATH_MAX")
+                if limit > 0 and len(os.fsencode(folder / route)) >= limit:
+                    return False
+                raise
+            if error.errno != errno.ENOENT:
+                raise
             return False
     return True
+
+
+def metadata(root: Path) -> None:
+    for path in (root / "VERSION", root / "bundle.json"):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Expected regular source metadata")
 
 
 def read_bundle(root: Path) -> dict[str, bytes]:

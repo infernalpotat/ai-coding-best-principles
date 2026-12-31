@@ -3,11 +3,12 @@ import argparse
 import fcntl
 import json
 import os
+import re
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from bundle import contents, digest, read_bundle
+from bundle import contents, digest, read_bundle, routes_resolve
 from preview import ENTRY, STORE, describe, identity, summary
 from recovery import finish
 from inspection import evidence, inspect_home
@@ -41,6 +42,8 @@ def stage(store: Path, plan: dict, files: dict[str, bytes]) -> Path:
             path.write_bytes(data)
         if contents(folder) != files or list(store.glob(plan["version"] + "--*")):
             raise ValueError("Incomplete staged copy or conflicting version")
+        if not routes_resolve(folder, files):
+            raise ValueError("Invalid staged route. Inspect source paths")
         folder.rename(store / target)
     return target
 
@@ -63,15 +66,22 @@ def bootstrap(home: Path, plan: dict, files: dict, check) -> tuple[list[int], di
         target = stage(staged, plan, files)
         owned = activate(staged, target, check)
         dest = home / STORE
-        check()
         entry = Path(tmp) / "entry"
         entry.symlink_to(ENTRY)
         created = dict(entry=identity(entry), store=identity(staged))
+        check()
         staged.rename(dest)
         try:
             os.link(entry, home / "AGENTS.md", follow_symlinks=False)
         except OSError:
-            dest.rename(staged)
+            # Reclaim only an unchanged private tree. Preserve any newly introduced files.
+            payload = dest / target
+            paths = {payload / name for name in files}
+            expected_paths = paths | {parent for path in paths for parent in path.parents}
+            if (identity(dest) == created["store"] and identity(dest / "current") == owned
+                    and set(dest.iterdir()) == {dest / "current", payload}
+                    and contents(payload) == files and set(payload.rglob("*")) <= expected_paths):
+                dest.rename(staged)
             raise
         return owned, created
 
@@ -146,7 +156,11 @@ def main(action: str) -> None:
     try:
         root = Path(__file__).resolve().parents[1]
         status, ref = args.pop("status", False), args.pop("check_revision", None)
-        expected = args.pop("expected_fingerprint", "")
+        expected = args.pop("expected_fingerprint", None)
+        if ref is not None and not ref.strip():
+            parser.error("Specify a nonempty revision")
+        if expected is not None and not re.fullmatch("[0-9a-f]{64}", expected):
+            parser.error("Specify the full reviewed SHA-256 fingerprint")
         if status:
             old = args.pop("from_link")
             home = args.pop("home")
