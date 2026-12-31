@@ -1042,5 +1042,47 @@
     "situation": "An explicit autosave path is invalid but platform defaults are available.",
     "expected": "Reject the invalid setting. Never create a substitute directory. Warn about lost protection.",
     "evidence": "autosave and recovery"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Two feature branches independently improve coverage.",
+    "expected": "Keep both results provisional. Raise the shared reference only from verified comparable integration evidence.",
+    "evidence": "provisional"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Overall coverage rises but one critical module loses branch coverage while gaining lines.",
+    "expected": "Inspect newly untested paths independently and enforce each floor. Do not offset losses.",
+    "evidence": "each metric"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Approved removal of obsolete tested code lowers the overall percentage.",
+    "expected": "Confirm authority and remaining protection, explain the change and preserve history. Avoid meaningless tests.",
+    "evidence": "obsolete code"
+  },
+  {
+    "id": "VER-002",
+    "situation": "A tool change alters eligible paths and a past report contains errors.",
+    "expected": "Preserve original results and reasons for correction. Start a distinct series when comparisons are invalid.",
+    "evidence": "distinct series"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Branch reporting is unexpectedly empty in a component that normally has branches.",
+    "expected": "Investigate. Only verified absence of eligible branches can be inapplicable. Never report 100 percent by default.",
+    "evidence": "eligible scope"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Instrumentation becomes unavailable during a critical change.",
+    "expected": "Use valid equivalent evidence or report a gap. Do not waive floors or silently lower the baseline.",
+    "evidence": "unavailable"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Several small declines collectively erase prior improvements.",
+    "expected": "Investigate cumulative loss against the verified reference. Seek approval for changing any mandatory threshold.",
+    "evidence": "cumulative declines"
   }
 ]

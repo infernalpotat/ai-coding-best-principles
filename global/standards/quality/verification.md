@@ -34,11 +34,18 @@ Record baselines before substantial edits. Keep new projects warning-free and in
 | Changed code | ≥90% | ≥85% | Recommended |
 | Presentation | Contextual | Contextual | Demonstrate behaviour and appearance |
 
-Measure each critical component. Verify critical behaviours, invariants and failures, prioritising persistence, recovery, destructive paths, migrations, sensitive boundaries and compatibility. Use alternative evidence for hardware or unmeasurable behaviour. Obtain approval and track debt before leaving critical gaps. Justify any legacy baseline decline including obsolete code removal.
+Measure each critical component. Verify critical behaviours, invariants and failures, prioritising persistence, recovery, destructive paths, migrations, sensitive boundaries and compatibility. Use alternative evidence for hardware or unmeasurable behaviour. Obtain approval and track debt before leaving critical gaps. Automate reliable measurement, comparison and enforcement. Only verified empty eligible scope is inapplicable. Never score it as 100%. Investigate unexpected emptiness. Missing or unavailable measurements remain unverified.
+
+## Coverage baselines
+
+- Establish verified references on adoption where practical. Compare each metric separately across components, existing and changed code, and overall. Recommended targets guide improvement. Mandatory floors bind independently. Obtain approval before changing any mandatory threshold or weakening exclusions or controls.
+- Keep experimental results separate and feature gains provisional. At verified integration milestones autonomously advance comparable improved references. Retain release measurements. Never reset from failed, incomplete, manipulated or unexplained results.
+- Investigate individual and cumulative declines, even with aggregate gains. Check newly exposed paths and verify behaviour even when percentages hold. Restore lost protection or seek permitted exceptions. For obsolete code removal verify authority and retained regressions. Document reasons for declines.
+- After refactoring or tool changes verify comparability. Preserve history and explain corrections. Start a distinct series if necessary. Never lower a reference merely to pass.
 
 ## Controls
 
-Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Weakening controls, broad suppression, security exceptions or changing mandatory thresholds needs approval. Verify [security mitigations](../engineering/security.md) and any exception’s continued validity. Record commands, environment, counts, comparisons and unverified scope in the plan.
+Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Obtain approval for broad suppression and security exceptions. Verify [security mitigations](../engineering/security.md) and any exception’s continued validity. Record commands, environment, counts, comparisons and unverified scope in the plan.
 
 ## Related guidance
 
