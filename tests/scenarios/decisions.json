@@ -649,8 +649,8 @@
   },
   {
     "id": "LIN-001",
-    "situation": "A Linux utility has a configured absolute cache directory and a relative configuration path.",
-    "expected": "Respect the cache override, ignore the invalid configuration override and use the appropriate default.",
+    "situation": "A Linux utility has a configured absolute cache directory and a relative XDG_CONFIG_HOME value.",
+    "expected": "Respect the cache override, ignore the invalid XDG value and use its defined default. Reject invalid explicit application storage overrides.",
     "evidence": "relative values"
   },
   {
@@ -1036,5 +1036,11 @@
     "situation": "A current exception expires just after successful review.",
     "expected": "Stop reliance at expiry and seek fresh approval. Never inherit the risk decision.",
     "evidence": "fresh approval at expiry"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "An explicit autosave path is invalid but platform defaults are available.",
+    "expected": "Reject the invalid setting. Never create a substitute directory. Warn about lost protection.",
+    "evidence": "autosave and recovery"
   }
 ]

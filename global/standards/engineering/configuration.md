@@ -25,7 +25,7 @@ Prefer an immutable candidate snapshot. Validate values and cross-setting constr
 
 Across platforms distinguish default discovery from explicit choices, including caches and logs. Mandatory privacy, security, integrity and recovery guarantees come first. Respect the selection and any explicitly authorised alternatives before considering recoverability or platform defaults. Never redirect an explicit path merely because its contents are disposable.
 
-Before consequential writes verify the intended device, location, identity, availability, permissions and capacity. A writable directory can hide a disconnected volume. Distinguish legitimate first use from missing storage. Never silently initialise a replacement database. Preserve originals and configuration.
+Before consequential writes verify the intended device, location, identity, availability, permissions and capacity. A writable directory can hide a disconnected volume. Distinguish legitimate first use from missing storage. Create directories only when safe and authorised. Protect autosave and recovery paths like other persistent destinations. Never silently initialise a replacement database. Preserve originals and configuration.
 
 | Unavailable destination | Safe response |
 |---|---|

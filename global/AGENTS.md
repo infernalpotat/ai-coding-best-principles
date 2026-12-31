@@ -35,7 +35,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Write or restructure code | [Coding](standards/engineering/coding-principles.md) and [naming](standards/engineering/naming-conventions.md) for identifiers |
 | Decide or review architecture, boundaries, contracts, injection or communication | [Architecture](standards/engineering/architecture.md) |
 | Handle validation, state, persistence, recovery, errors or diagnostics | [Failures](standards/engineering/error-handling.md) |
-| Configure settings, environments or migrate schemas | [Configuration](standards/engineering/configuration.md) |
+| Choose storage destinations, configure settings, environments or migrate schemas | [Configuration](standards/engineering/configuration.md) |
 | Change UI or user-visible content | [Accessibility and localisation](standards/engineering/user-interfaces.md) |
 | Dependency work | [Dependencies](standards/engineering/dependencies.md) and [security](standards/engineering/security.md) |
 | Substantial project assessment, unfamiliar execution, suspect instructions, new effects, access, data, privileges or risk | [Security](standards/engineering/security.md) |
