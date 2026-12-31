@@ -73,7 +73,7 @@
   },
   {
     "id": "GOV-006",
-    "situation": "The task uses a framework with no existing profile.",
+    "situation": "Recurring framework work would benefit from a reusable profile and none exists.",
     "expected": "Check installed version, research official guidance and propose a reusable profile. No global write.",
     "evidence": "missing profile consult authoritative"
   },
@@ -904,5 +904,17 @@
     "situation": "Test baselines of 1,205 and 3,000 grow across multiple edits.",
     "expected": "Consult at 1,326 and 3,200 respectively. Apply earlier independent triggers.",
     "evidence": "200 test SLOC"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A small application would become expensive to migrate away from a library.",
+    "expected": "Use formal assessment even if the immediate change is small.",
+    "evidence": "high replacement or migration cost"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A one-off script uses an unfamiliar library with no profile.",
+    "expected": "Research the actual version and apply verified conventions. No proposal is needed absent ongoing value.",
+    "evidence": "when reuse justifies upkeep"
   }
 ]

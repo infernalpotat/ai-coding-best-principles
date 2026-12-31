@@ -52,7 +52,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | TECH-001 | Set criteria first, eliminate mandatory failures, compare viable full stacks against priorities and validate decisive uncertainty. Recommend last. Require approval and ADR for substantial production choices. |
-| TECH-002 | Scale from reuse through lightweight and comparative to formal assessment. Require approval for Standard standalone choices, extra application languages and formal selections. Preserve independent gates, migration plans and ADRs. Reassess changed criteria. |
+| TECH-002 | Scale from reuse through lightweight and comparative to formal assessment. Require approval for Standard standalone choices, extra application languages and formal selections including costly replacement. Preserve independent gates, migration plans and ADRs. Reassess changed criteria. |
 | TECH-003 | Default to Linux and plan Windows support when warranted. Avoid technology bias or speculative portability. |
 
 ## [Code organisation](../global/standards/engineering/coding-principles.md)

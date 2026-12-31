@@ -10,8 +10,10 @@ Assess the decision in scope at the highest applicable level. Increase depth for
 |---|---|---|
 | 0 · Reuse | Suitable established stack or compatible maintenance | Reuse verified decisions. Run applicable dependency checks. |
 | 1 · Lightweight | Small utility, supporting script, conventional domain language such as SQL or designated experiment | Briefly justify fit, constraints and meaningful alternatives where useful. Choose within authority. Reassess before production. |
-| 2 · Comparative | Standard standalone application, extra application language or meaningful new ongoing support obligation | Compare credible options against priorities. Explain cumulative costs. Obtain approval for standalone choices and extra languages and apply all other gates. |
-| 3 · Formal | Any substantial production stack selection, language, framework or runtime replacement, major migration or consequential architectural technology choice | Complete the [assessment](../../templates/TECHNOLOGY_ASSESSMENT.md), obtain approval and record an ADR. Migrations require an approved plan covering interoperability, compatibility, recovery and long-term benefit. |
+| 2 · Comparative | Standard standalone application, extra application language meaningful new ongoing support obligation or materially different viable trade-offs | Compare credible options against priorities. Explain cumulative costs. Obtain approval for standalone choices and extra languages and apply all other gates. |
+| 3 · Formal | Any substantial production stack selection, language, framework or runtime replacement, major migration, high replacement or migration cost, significant coupling or other consequential architectural technology choice | Complete the [assessment](../../templates/TECHNOLOGY_ASSESSMENT.md), obtain approval and record an ADR. Migrations require an approved plan covering interoperability, compatibility, recovery and long-term benefit. |
+
+Assess new runtime and deployment effects. Resolve licensing uncertainty before adoption. Obtain representative measurements for decisive performance claims where practical. Investigate or consult on material unknowns before commitment.
 
 At every level, including experiments, verify unfamiliar, changing, uncertain or consequential claims. Where guidance is missing use authoritative version-matched sources and apply verified conventions. Propose referenced profiles for substantial or recurring needs when benefits justify upkeep. Obtain approval before authoring.
 
