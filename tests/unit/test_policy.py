@@ -23,6 +23,22 @@ class PolicyTests(unittest.TestCase):
             shutil.copy(ROOT / name, self.root)
         self.guide = self.root / "global/AGENTS.md"
 
+    def test_plan_states_and_active_routes(self):
+        plans = self.root / "docs/plans"
+        for path in plans.glob("PLAN-*.md"):
+            with self.subTest(plan=path.name):
+                text = path.read_text()
+                self.assertTrue(text.startswith(f"# {path.stem} · "))
+                state = text.splitlines()[2]
+                self.assertRegex(state, r"^\*\*State — (Proposed|Approved|Active|Blocked|"
+                                        r"Completed|Superseded|Cancelled)\.\*\*")
+                if state.startswith("**State — Active."):
+                    for name in ("AGENTS.md", "README.md"):
+                        self.assertIn(f"](docs/plans/{path.name})", (self.root / name).read_text())
+                if state.startswith("**State — Completed."):
+                    self.assertNotIn("Resume at section", text)
+                    self.assertNotIn("## Current checkpoint", text)
+
     def test_approved_inventory(self):
         files = read_bundle(self.root)
         self.assertEqual(len(files), 49)
