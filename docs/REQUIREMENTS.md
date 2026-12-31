@@ -201,7 +201,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | DOC-001 | Use explanatory comments and tracked TODOs. Document public and shared internal interfaces proportionately. |
-| DOC-002 | Scale documentation to complexity. Read essential, active, specialist and historical context selectively. Keep one authority per fact, stable references and Git history without a separate changelog. |
+| DOC-002 | Scale documentation and read selectively. Reuse suitable local records, follow specialist links, then select templates by purpose beside the resolved global guide. Verify destinations. Keep one authority per fact, stable references and Git history without a separate changelog. |
 | DOC-003 | Assess impact on every change. Audit at milestones, releases, major architecture changes and substantial discrepancies. |
 | DOC-004 | Maintain active plans, approved roadmap and optional status. Respect tracker and backlog boundaries. Archive completed plans and investigations while preserving decision and resolution evidence. |
 | DOC-005 | Require architecture overview diagrams, record supersession and prefer testable text diagrams. |

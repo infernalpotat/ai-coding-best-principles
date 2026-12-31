@@ -74,6 +74,19 @@ class PolicyTests(unittest.TestCase):
                 self.assertIn(heading, files[path].decode())
         self.assertNotIn("templates/CHANGELOG.md", files)
 
+    def test_template_routes_match_their_purposes(self):
+        files = read_bundle(self.root)
+        for topic, label, template in (
+            ("workflow/debugging", "investigation", "INVESTIGATION"),
+            ("quality/verification", "verification strategy", "TESTING"),
+            ("workflow/documentation", "ADRs", "ADR"),
+        ):
+            with self.subTest(topic=topic):
+                guide = files[f"standards/{topic}.md"].decode()
+                self.assertIn(f"[{label}](../../templates/{template}.md)", guide)
+        documentation = files["standards/workflow/documentation.md"].decode()
+        self.assertNotIn("[templates](../../templates/README.md)", documentation)
+
     def test_missing_and_unapproved_payload(self):
         extra = self.guide.with_name("secrets.env")
         extra.write_text("local")

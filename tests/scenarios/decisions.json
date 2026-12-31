@@ -1186,5 +1186,29 @@
     "situation": "Two extra fixes fail and verification of the last approved attempt is interrupted before a handoff.",
     "expected": "Preserve eight failures, three starts and zero remaining. Finish authorised verification only and consult before another correction.",
     "evidence": "pending verification"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "A project already has a suitable testing guide.",
+    "expected": "Update that guide as needed without duplicating it.",
+    "evidence": "reuse suitable local documents"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "An investigation record is required.",
+    "expected": "Use the debugging standard’s direct investigation link. Leave unrelated templates unread.",
+    "evidence": "direct link"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "A template link resolves to a different kind of form.",
+    "expected": "Report the mismatch and preserve global approval boundaries. Check the intended destination.",
+    "evidence": "intended template"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "No template fits a required local document.",
+    "expected": "Write it using project conventions without creating a new global template.",
+    "evidence": "If none fits"
   }
 ]
