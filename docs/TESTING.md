@@ -28,11 +28,27 @@ The local runner checks structure, executes selected suites and enforces measure
 
 | Requirement | Evidence to inspect |
 |---|---|
-| Deployment integrity | At least 95% lines and 90% branches individually for bundle, deploy, install, update and rollback. All five currently contain both statements and branches. Reject empty, inconsistent or missing counts and investigate changed eligibility before revising expectations. Test real commands in disposable homes, including spaces, tamper, existing files, broken links, interrupted activation, reactivation and rejection of invalid versions. |
+| Deployment integrity | At least 95% lines and 90% branches individually for bundle, preview, inspection, recovery, deploy, install, update and rollback. All eight contain both statements and branches. Reject empty, inconsistent or missing counts and investigate changed eligibility before revising expectations. Test real commands in disposable homes, including spaces, tamper, existing files, broken links, interrupted activation, reactivation and rejection of invalid versions. |
 | Release records | Check distinct destinations for user notes and local verification. Compare the installed verification template byte for byte with the approved source in a disposable home. |
 | Register fidelity | Independently count IDs, check owners and decision gates. Inspect each scenario's intended response against its owner and central instructions. |
 | Credential hygiene | Offline marker check for common keys and assignments, plus manual staged review. Use an approved dedicated scanner where available. Markers are limited. |
 | Review and deployment | Compare complete diff, assess context footprint, review consent and document limitations. Verify discovery after a separately authorised installation. |
+
+## Deployment exercises
+
+Run Standard with Git available. The deployment suite requires Git for synthetic checkout and revision tests. Use Full for the independent module gates. The R17 cases in the decision register have the following executable counterparts in `tests/integration/test_deploy.py`.
+
+| R17 scenarios | Expected observations |
+|---|---|
+| 1–4 | Changing source bytes at the same version, destination, selected installation or mode invalidates the preview. Include staging drift, competing processes and a switch away and back. |
+| 5–8 | Missing, shared or corrupt retained content cannot protect a switch. Explicit rollback can recover a damaged active selection or an unavailable linked source. |
+| 9–11 | Changed or dirty revisions hold. Equivalent content is reported separately from isolation. A separate checkout leaves the active tree unchanged. |
+| 12–13 | Preserve a competing entry and other settings. A failed replacement leaves the old pointer intact. |
+| 14–15 | Inject a deterministic post-switch check failure. Verify one approved recovery, stop on interruption and reject replay from a new process. |
+| 16 | Confirm matching files alongside an override or wrong entry. The host's real discovery and routing remain unconfirmed. |
+| 17–19 | Change the fallback after activation, interrupt an isolated two-file transition and exercise first-install deactivation with an injected integrity failure. A real Linux installed path-length failure exercises the approved snapshot fallback. Reject broken staged routes before activation. Retain unrelated files and evidence. |
+
+Check the actual link, selected bytes, retained versions, preserved user files and attempt evidence after each injected interruption. The lock is advisory. No claim is made about hostile writers or power failure.
 
 ## Behavioural review
 

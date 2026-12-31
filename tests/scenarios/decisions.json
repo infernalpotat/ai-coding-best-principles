@@ -1630,5 +1630,119 @@
     "situation": "A small production release already has a suitable local verification record.",
     "expected": "Reuse it, record applicable evidence and keep technical decisions separate from user-facing notes.",
     "evidence": "existing equivalent"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "Payload edited without changing its release number after review",
+    "expected": "Hold application and renew approval against a fresh preview.",
+    "evidence": "fresh preview"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "The supplied destination differs from the reviewed home",
+    "expected": "Reject even if it is another empty home.",
+    "evidence": "destination"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "Another deployment switched away and back after preview",
+    "expected": "Recheck active selection identity and seek approval again.",
+    "evidence": "prior and proposed"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "The operator requests a link after previewing a snapshot",
+    "expected": "Reject the changed installation mode.",
+    "evidence": "installation mode"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A proposed development link would have no recovery copy",
+    "expected": "Withhold the switch.",
+    "evidence": "independent retained copy"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A recovery snapshot is corrupted or shares files",
+    "expected": "Reject it and inspect alternatives without pruning.",
+    "evidence": "last usable copy"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The active installation is damaged but a verified backup exists",
+    "expected": "Allow approved recovery while preserving damaged evidence.",
+    "evidence": "damaged copy"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The directory used by a development link is missing",
+    "expected": "Confirm the former path and select a verified snapshot with approval.",
+    "evidence": "old link path"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "Switching branches would alter a linked standard",
+    "expected": "Require isolation and a separate authorised switch.",
+    "evidence": "indirect effects"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "Proposed branch has exactly equivalent linked payload",
+    "expected": "Confirm path and intermediate effects before proceeding within Git authority.",
+    "evidence": "equivalent tree"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A separate worktree contains a replacement draft",
+    "expected": "Verify isolation before ordinary authorised authoring.",
+    "evidence": "independent worktree"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "A pre-existing unmanaged guide conflicts with bootstrap",
+    "expected": "Preserve it and seek an approved migration.",
+    "evidence": "migration approval"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "Staging fails before the active pointer changes",
+    "expected": "Preserve the old selection and inspect staged state.",
+    "evidence": "old selection"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "A confirmed installed route failure follows a switch",
+    "expected": "Revalidate and attempt only the separately authorised fallback once.",
+    "evidence": "one separately approved attempt"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "The approved recovery fails and the tool restarts",
+    "expected": "Preserve the record and escalate without replay.",
+    "evidence": "never resume automatic recovery"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "Approved files are present but the host did not discover them",
+    "expected": "Report incomplete verification and investigate precedence.",
+    "evidence": "discovery failed"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "The approved fallback changed after activation",
+    "expected": "Hold and escalate even with prior conditional consent.",
+    "evidence": "recovery copy changed"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A two-file development change stops after the first write in isolation",
+    "expected": "Keep the verified active tree fixed and inspect before resuming.",
+    "evidence": "interrupted writes"
+  },
+  {
+    "id": "LIB-003",
+    "situation": "A confirmed first-install failure qualifies for approved deactivation",
+    "expected": "Undo only the proven owned entry and keep the store and user files.",
+    "evidence": "deactivate the owned entry"
   }
 ]
