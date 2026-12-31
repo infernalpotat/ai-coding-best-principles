@@ -3,8 +3,8 @@ import os
 import subprocess
 from pathlib import Path
 
-from bundle import contents, digest, read_bundle
-from preview import SNAPSHOT, STORE, retained, validate_entry
+from bundle import contents, digest, read_bundle, routes_resolve
+from preview import ENTRY, SNAPSHOT, STORE, retained
 
 
 def git(root: Path, *args: str) -> bytes:
@@ -37,7 +37,17 @@ def equivalent(root: Path, files: dict, commit: str) -> bool:
     return True
 
 
-def inspect_home(home: Path, root: Path, ref: str = "") -> dict:
+def evidence(files: str = "passed", selected: bool = True, shadowed: bool = False,
+             accessible: bool = True) -> dict:
+    """Local checks cannot observe the instructions actually used by a session."""
+    return dict(files=files, selection="passed" if selected else "failed",
+                discovery="override present" if shadowed else "unconfirmed",
+                routing="accessible, selection unconfirmed" if accessible else "unconfirmed",
+                behaviour="unobserved", confirmed=False)
+
+
+def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
+                 from_link: Path | None = None) -> dict:
     root = root.resolve()
     source = root / "global"
     store = home / STORE
@@ -45,28 +55,43 @@ def inspect_home(home: Path, root: Path, ref: str = "") -> dict:
         raise ValueError("Cannot establish managed store")
     current = store / "current"
     target = current.readlink()
-    validate_entry(home, target if target.is_absolute() else source, "rollback")
+    if os.readlink(current) != str(target):
+        raise ValueError("Noncanonical active link")
     active = store / target
-    if target.is_absolute():
-        if active.resolve() != active:
-            raise ValueError("Indirect development link. Hold checkout changes")
-        files = read_bundle(active.parent)
-        mode = "development"
-    else:
-        match = SNAPSHOT.fullmatch(target.name)
-        if retained(store, match[1]) != target:
-            raise ValueError("Unexpected snapshot")
-        files = contents(active)
-        mode = "snapshot"
+    match = SNAPSHOT.fullmatch(str(target))
+    if not match and (not target.is_absolute() or target.name != "global"
+                      or target != (from_link or source) or active.resolve() != active):
+        raise ValueError("Confirm the active checkout with --from-link before inspection")
+    mode = "snapshot" if match else "development"
+    entry = home / "AGENTS.md"
+    selected = entry.is_symlink() and os.readlink(entry) == str(ENTRY)
+    shadowed = os.path.lexists(home / "AGENTS.override.md")
+    try:
+        if match:
+            if retained(store, match[1]) != target:
+                raise ValueError("Unexpected snapshot")
+            files = contents(active)
+        else:
+            files = read_bundle(active.parent)
+        accessible = routes_resolve(current, files)
+    except (ValueError, OSError):
+        return dict(mode=mode, target=str(target), checkout="hold",
+                    verification=evidence("failed", selected and entry.is_file(), shadowed, False))
+    selected = selected and entry.read_bytes() == files["AGENTS.md"]
+    actual = digest(files)
+    integrity = "passed" if expected == actual else "mismatch" if expected else "approval comparison pending"
+    checks = evidence(integrity, selected, shadowed, accessible)
     live = active == source
     if not live and (source.resolve() != source or active.is_relative_to(root)
                      or root.is_relative_to(active)):
         raise ValueError("Overlapping or indirect paths. Hold checkout changes")
     if any((active / name).stat().st_nlink != 1 for name in files):
         raise ValueError("Shared files. Hold checkout changes")
-    result = dict(mode=mode, target=str(target), fingerprint=digest(files),
+    result = dict(mode=mode, target=str(target), fingerprint=actual, verification=checks,
                   checkout="live" if live else "independent")
-    if ref:
+    if not selected or shadowed or not accessible or integrity == "mismatch":
+        result["checkout"] = "hold"
+    elif ref:
         commit = git(root, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
         result["revision"] = commit
         result["revision_effect"] = ("isolated" if not live else

@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from bundle import contents, digest, read_bundle
 from preview import ENTRY, STORE, describe, identity, summary
 from recovery import finish
-from inspection import inspect_home
+from inspection import evidence, inspect_home
 
 
 @contextmanager
@@ -115,7 +115,7 @@ def run(action: str, home: Path, root: Path, *, apply: str | None = None,
                 stage(store, plan, read_bundle(root))
             owned = activate(store, target, recheck)
         finish(home, plan, expected, owned, activate, approve_recovery)
-        return plan
+        return dict(plan, verification=evidence())
 
 
 def main(action: str) -> None:
@@ -135,6 +135,7 @@ def main(action: str) -> None:
         parser.add_argument("--version", required=True, help="Retained major.minor.patch")
     if action == "update":
         parser.add_argument("--status", action="store_true", help="Read installation and checkout state")
+        parser.add_argument("--expected-fingerprint", help="Check against a reviewed content SHA-256")
         parser.add_argument("--check-revision", help="Compare a Git revision during status inspection")
         parser.add_argument("--recovery-version", help="Select independent retained recovery")
         parser.add_argument("--dev-link", action="store_true", help="Expose all live source edits")
@@ -145,18 +146,28 @@ def main(action: str) -> None:
     try:
         root = Path(__file__).resolve().parents[1]
         status, ref = args.pop("status", False), args.pop("check_revision", None)
+        expected = args.pop("expected_fingerprint", "")
         if status:
+            old = args.pop("from_link")
             home = args.pop("home")
             if any(args.values()):
                 parser.error("Status is read-only. Remove deployment options")
             with locked_home(home, root / "global"):
-                report = inspect_home(home, root, ref)
+                report = inspect_home(home, root, ref, expected, old)
             print(json.dumps(report, indent=None if structured else 2))
+            if report["checkout"] == "hold" or report.get("revision_effect") == "hold":
+                raise SystemExit(1)
             return
-        if ref:
-            parser.error("--check-revision requires --status")
+        if ref or expected:
+            parser.error("Inspection options require --status")
         message = run(action, root=root, **args)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     outcome = "Applied" if args["apply"] else "Preview"
-    print(json.dumps(dict(message, outcome=outcome)) if structured else outcome + "\n" + summary(message))
+    if structured:
+        print(json.dumps(dict(message, outcome=outcome)))
+    else:
+        print(outcome, summary(message), sep="\n")
+        if "verification" in message:
+            print("Files and selection passed. Discovery and routing need a fresh session.")
+            print("Behaviour unobserved. Full confirmation pending.")

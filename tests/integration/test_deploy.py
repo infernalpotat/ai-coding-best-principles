@@ -736,7 +736,9 @@ class InspectionTests(DeploymentFixture):
         old = self.source.parent
         self.repo = self.repo.parent / "isolated"
         shutil.copytree(old.parent, self.repo)
-        self.assertEqual(self.status()["checkout"], "independent")
+        with self.assertRaises(ValueError):
+            self.status()
+        self.assertEqual(self.status(from_link=old)["checkout"], "independent")
         candidate = self.repo / "global/AGENTS.md"
         candidate.write_bytes(first + b"\nChange one\n")
         self.assertEqual(self.guide.read_bytes(), first)
@@ -809,3 +811,60 @@ class InspectionTests(DeploymentFixture):
         self.assertEqual(self.status(ref="HEAD")["revision_effect"], "isolated")
         self.command("update", dev_link=True)
         self.assertEqual(self.status(ref="HEAD")["revision_effect"], "hold")
+
+    def test_success_never_claims_agent_behaviour(self):
+        applied = self.install()
+        checks = applied["verification"]
+        self.assertEqual(checks["files"], "passed")
+        self.assertEqual(checks["selection"], "passed")
+        self.assertEqual(checks["discovery"], "unconfirmed")
+        self.assertEqual(checks["routing"], "accessible, selection unconfirmed")
+        self.assertEqual(checks["behaviour"], "unobserved")
+        self.assertFalse(checks["confirmed"])
+        self.assertEqual(self.status(expected=applied["fingerprint"])["verification"], checks)
+        self.assertEqual(self.status(expected="0" * 64)["verification"]["files"], "mismatch")
+
+    def test_file_success_with_override_or_wrong_selection(self):
+        plan = self.install()
+        override = self.home / "AGENTS.override.md"
+        override.write_text("keep")
+        checks = self.status(expected=plan["fingerprint"])["verification"]
+        self.assertEqual(checks["files"], "passed")
+        self.assertEqual(checks["selection"], "passed")
+        self.assertIn("override", checks["discovery"])
+        self.assertEqual(override.read_text(), "keep")
+        override.unlink()
+        self.guide.unlink()
+        self.guide.write_text("unmanaged")
+        checks = self.status()["verification"]
+        self.assertEqual(checks["selection"], "failed")
+        self.assertEqual(self.guide.read_text(), "unmanaged")
+
+    def test_damaged_installation_reports_incomplete_evidence(self):
+        self.install()
+        self.guide.resolve().write_text("damaged")
+        report = self.status()
+        self.assertEqual(report["verification"]["files"], "failed")
+        self.assertFalse(report["verification"]["confirmed"])
+        self.assertEqual(report["checkout"], "hold")
+
+    def test_plain_report_and_mismatch_exit(self):
+        path = str(self.repo / "scripts/install.py")
+        args = [path, "--home", str(self.home)]
+        with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()) as output:
+            runpy.run_path(path, run_name="__main__")
+        token = output.getvalue().split("Preview ID ")[1].strip()
+        with patch.object(sys, "argv", args + ["--apply", token]), redirect_stdout(io.StringIO()) as out:
+            runpy.run_path(path, run_name="__main__")
+        self.assertIn("confirmation pending", out.getvalue())
+        args = [str(self.repo / "scripts/update.py"), "--home", str(self.home), "--status",
+                "--expected-fingerprint", "0" * 64]
+        with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as result:
+                runpy.run_path(args[0], run_name="__main__")
+        self.assertEqual(result.exception.code, 1)
+        raw = os.readlink(self.current)
+        self.current.unlink()
+        os.symlink(raw + "/", self.current)
+        with self.assertRaises(ValueError):
+            self.status()
