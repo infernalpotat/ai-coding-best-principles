@@ -1,6 +1,8 @@
 """Bundled paths and content validation for installation and verification."""
+import errno
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -72,6 +74,48 @@ def references(text: str) -> list[str]:
     return re.findall(r"\]\(([^)]+)\)", text)
 
 
+def activation_valid(files: dict[str, bytes]) -> bool:
+    """Independent minimum guide and routing contract, without any external probes."""
+    guide = files.get("AGENTS.md", b"")
+    route = "standards/workflow/planning.md"
+    return (guide.startswith(b"# ") and len(guide) <= CORE_LIMIT and bool(files.get(route))
+            and route in references(guide.decode()))
+
+
+def routes_resolve(folder: Path, files: dict[str, bytes]) -> bool:
+    """Open local guide links literally. Normalising away missing directories can hide defects."""
+    for route in set(references(files["AGENTS.md"].decode())):
+        if route.startswith("https://"):
+            continue
+        path = folder
+        for part in Path(route).parts:
+            if (part == ".." and path == folder) or Path(part).is_absolute():
+                raise ValueError("Guide route leaves the bundle")
+            path = path.parent if part == ".." else path / part
+        expected = files.get(path.relative_to(folder).as_posix())
+        if expected is None:
+            raise ValueError("Guide references an unknown file")
+        try:
+            if (folder / route).read_bytes() != expected:
+                raise ValueError("Route changed during verification")
+        except OSError as error:
+            if error.errno == errno.ENAMETOOLONG:
+                limit = os.pathconf(folder, "PC_PATH_MAX")
+                if limit > 0 and len(os.fsencode(folder / route)) >= limit:
+                    return False
+                raise
+            if error.errno != errno.ENOENT:
+                raise
+            return False
+    return True
+
+
+def metadata(root: Path) -> None:
+    for path in (root / "VERSION", root / "bundle.json"):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Expected regular source metadata")
+
+
 def read_bundle(root: Path) -> dict[str, bytes]:
     """Check source inventory, routing, links and consent gates before copying."""
     folder = root / "global"
@@ -81,6 +125,8 @@ def read_bundle(root: Path) -> dict[str, bytes]:
         raise ValueError("Missing or unexpected payload paths. Check bundle.json")
     if len(files["AGENTS.md"]) > CORE_LIMIT:
         raise ValueError("Entry guide exceeds default instruction budget")
+    if not activation_valid(files):
+        raise ValueError("Missing required planning route")
     guide = files["AGENTS.md"].decode()
     classes = re.findall(r"^\| \*\*([A-Za-z]+)\*\* \|", guide, flags=re.MULTILINE)
     if classes != ["Mandatory", "Default", "Recommended"]:

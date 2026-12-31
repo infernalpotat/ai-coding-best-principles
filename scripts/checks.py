@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-CRITICAL = ("bundle", "deploy", "install", "update", "rollback")
+CRITICAL = ("bundle", "preview", "inspection", "recovery", "deploy", "install", "update", "rollback")
 SENSITIVE = re.compile(
     r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
     r"|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{30,}"
