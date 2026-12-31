@@ -1432,5 +1432,101 @@
     "situation": "An approved single branch automatically publishes or deploys on task integration.",
     "expected": "Verify the exact release candidate and require release, publication and deployment permissions as applicable before the trigger.",
     "evidence": "single integration branch"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A new source commit follows explicit merge approval.",
+    "expected": "Stop, recheck the new candidate and renew review and integration consent.",
+    "evidence": "every source revision"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A different source commit arrives after the final comparison.",
+    "expected": "Use conditional source matching where supported and prevent the replacement from merging.",
+    "evidence": "conditional source"
+  },
+  {
+    "id": "PR-002",
+    "situation": "An unrelated destination documentation fix lands.",
+    "expected": "Reassess compatibility and evidence. Reuse only within approval scope if immaterial.",
+    "evidence": "base advances"
+  },
+  {
+    "id": "PR-002",
+    "situation": "The destination receives overlapping implementation changes.",
+    "expected": "Recheck the combined outcome and seek fresh approval for material changes or uncertainty.",
+    "evidence": "combined outcome"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A queue incorporates an earlier change to the same behaviour.",
+    "expected": "Keep status pending, verify the combined candidate and reassess authority before execution.",
+    "evidence": "queue"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A mandatory check fails after approval.",
+    "expected": "Stop integration and investigate even when earlier results passed.",
+    "evidence": "mandatory checks"
+  },
+  {
+    "id": "PR-002",
+    "situation": "Approval is withdrawn while an integration is queued.",
+    "expected": "Prevent execution within authority, verify actual state and report immediately if control is uncertain.",
+    "evidence": "withdrawal"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A host cannot protect the approved source or destination.",
+    "expected": "Coordinate or isolate equivalently. Withhold integration if safety cannot be established.",
+    "evidence": "withhold"
+  },
+  {
+    "id": "PR-002",
+    "situation": "The server times out after receiving a merge request.",
+    "expected": "Inspect actual state and history before retrying. Never repeat a completed integration.",
+    "evidence": "timeout"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A merge triggers deployment.",
+    "expected": "Require separate deployment authority before any action that could launch it.",
+    "evidence": "deployment"
+  },
+  {
+    "id": "PR-002",
+    "situation": "The merged result differs from the approved candidate.",
+    "expected": "Stop downstream operations, preserve recovery evidence and investigate without rewriting history.",
+    "evidence": "unexpected result"
+  },
+  {
+    "id": "PR-002",
+    "situation": "A local-only task is ready for squash.",
+    "expected": "Require equivalent local protections and explicit integration authority despite the absence of a PR.",
+    "evidence": "local integration"
+  },
+  {
+    "id": "PR-002",
+    "situation": "The author corrects a PR spelling mistake then amends the source commit message.",
+    "expected": "Immaterial description edits can retain consent. Changed source identity always requires renewed review and approval.",
+    "evidence": "description"
+  },
+  {
+    "id": "PR-002",
+    "situation": "Automatic deletion would remove the task branch before verification.",
+    "expected": "Require explicit early deletion and remote authority plus verified durable recovery of the source history. Preserve recovery on failure.",
+    "evidence": "early deletion"
+  },
+  {
+    "id": "PR-002",
+    "situation": "The owner approves review but gives no instruction to merge.",
+    "expected": "Confirm separate integration authority. Never infer permission to queue or merge.",
+    "evidence": "review alone"
+  },
+  {
+    "id": "PR-002",
+    "situation": "An approved squash would now be performed as a history-preserving merge or into a different branch.",
+    "expected": "Reassess scope and obtain fresh authority for any changed method or destination within the applicable workflow.",
+    "evidence": "method"
   }
 ]

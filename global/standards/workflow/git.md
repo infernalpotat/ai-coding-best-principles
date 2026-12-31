@@ -4,11 +4,11 @@ Check HEAD, current branch, target base, index, unstaged and untracked paths, re
 
 ## Protect existing work
 
-For read-only inspection avoid extra file access. Before switching, merging, rebasing, restoring, resetting or cleaning, compare affected paths with staged selections, unstaged work, untracked and ignored paths. A clean status can hide conflicts. Use names and metadata first. Read contents only when necessary and authorised. Check file/directory replacements in both directions, links, case collisions and actual filesystem behaviour.
+Avoid extra reads during inspection. Before switches, merges, rebases, restores, resets or cleanup check affected staged, unstaged, untracked and ignored paths even on clean status. Start with metadata. Read contents only when necessary and authorised. Check file/directory replacements both ways, links and case collisions on the actual filesystem.
 
-Verify worktree destinations before creation. Before removal account for the whole affected tree, including ignored descendants, nested repositories, submodules and other sessions. Treat unknown or inaccessible contents as unresolved. Prefer targeted cleanup of verified disposable task outputs. Normal authorised replacement of clean tracked files needs no extra consent.
+Check worktree destinations before creation and all contents before removal, including ignored descendants, nested repositories, submodules and other sessions. Protect unknown or inaccessible contents. Target only verified disposable outputs for cleanup. Authorised updates to clean tracked files need no extra consent.
 
-- Preserve originals and isolate conflicts. Seek explicit approval for discards, destructive resets, forced checkout or broad cleanup. Never bypass Git protections automatically. Backups require approval or an existing authorised policy covering privacy, consistency and recovery.
+- Preserve originals and isolate conflicts. Ask before forced checkout or broad cleanup. Respect Git protections. Backups require approval or an existing authorised policy covering privacy, consistency and recovery.
 - Recheck immediately before acting. Where writes could race, coordinate, isolate or reliably prevent unexpected replacement or deletion throughout. Otherwise withhold the operation and continue safe work.
 - Verify preservation afterwards. Investigate discrepancies immediately. On suspected loss or corruption stop affected work, notify the owner promptly and preserve recovery evidence.
 
@@ -32,7 +32,7 @@ Exclude local secrets and retain sanitised examples. Ignore rules cannot remove 
 Default to `main` for production and `develop` for integration. Verify local and remote history, policies, protections, automation, actual roles and exact base. Branch names alone prove no role. Past practice grants no authority. Preserve upstream conventions and history. Investigate ambiguity and consult if unresolved. Never silently substitute. Defer decisions needing unavailable remote confirmation.
 
 - For a verified remote-only branch, establish local tracking within authority. Obtain approval for new persistent branches, renames, deletion, migrations or alternative mappings. Default-branch changes, protections and remote publication need separate authority.
-- Record approved mappings locally. They grant no permissions. Reuse while valid and reassess when roles, workflows or protections change. Apply mapped roles throughout these standards.
+- Record approved mappings locally and reuse across these rules while valid. They grant no permissions. Reassess when roles, workflows or protections change.
 - With one branch, compare establishing development from a verified base with an approved single integration branch. Retain task branches and squash review. Define how to verify, approve and tag the exact integrated release revision, preserve history and guard publication and deployment triggers.
 - For bootstrap exclude existing history first. Unknown history blocks initialisation. Agree scope, branches and minimal contents. Obtain approval for initialisation and the first commit. Protect existing work, prepare hygiene and scaffolding, verify scope and secrets, commit on main and confirm the result before creating develop from it.
 
@@ -53,7 +53,7 @@ Ask before discarding or stashing prior work, unstaging others’ edits, alterin
 
 Autonomously commit independently reviewable, verified increments on task branches, following approved boundaries for substantial changes. Include the implementation, tests, related docs, manifests and locks together. Separate unrelated formatting, independent cleanup and preparatory refactoring. Keep incomplete work uncommitted and record progress unless explicitly authorised. A red test belongs with its fix.
 
-Each increment must work under documented prerequisites without later repairs. A supporting component can qualify independently.
+Require each increment to work under documented prerequisites without later repairs.
 
 1. Identify destination branch, intended parents, complete snapshot and required inputs, including unchanged dependencies and configuration. Inspect staged scope, secrets and artifacts. Preserve partial selections. Never add, stash, move or discard unrelated work to pass checks.
 2. Verify the proposed tests and source together under [verification rules](../quality/verification.md). Working-copy results apply only with equivalent inputs. Demonstrably irrelevant differences allow reuse. Otherwise reproduce the candidate in authorised isolation, excluding unstaged fixes, untracked helpers and stale outputs. Check prose and structure proportionately.
@@ -64,7 +64,7 @@ Default to `type(scope): imperative outcome`. Prefer roughly 50 characters, soft
 
 ## Review route
 
-Follow compatible repository requirements and branch protections. Never create or configure remotes, publish or expand Git permissions without owner authority. Local instructions alone cannot grant permissions.
+Follow compatible repository requirements and branch protections. Obtain owner approval for remote setup or publication. Never expand your own Git permissions. Local instructions alone cannot grant permissions.
 
 | Infrastructure | Procedure |
 |---|---|
@@ -75,16 +75,16 @@ Follow compatible repository requirements and branch protections. Never create o
 
 Before pushing verify the owner-approved standing policy or obtain per-push approval. Inspect destination, branch, entire outgoing range, unexpected commits, sensitive content, protections, deployment effects and checks. Verify the result.
 
-## Task integration
+## Integration safeguards
 
-Preserve incremental commits through review. Present source and destination branches and exact revisions, affected files, outcome, significant decisions, debt, risks, verification gaps and results, independent findings, open decisions and proposed squash message. Use the [completion summary](../quality/code-review.md) proportionately.
+Preserve incremental commits through review. Present repository, PR or local ID, branches and exact revisions, method, trigger effects, affected files, exceptions, open decisions, independent findings, [completion evidence](../quality/code-review.md) and proposed task squash message.
 
-1. Require mandatory checks and explicit human approval for integration into the approved integration branch, even locally. Independent review never grants approval.
-2. Immediately before integration verify both revisions. If the source changed, stop and review the new candidate. If the destination advanced, reassess compatibility and rerun affected checks. Implementation or material changes invalidate approval. Resolve uncertainty with the owner.
-3. Squash only at integration. Preserve rationale and applicable plan, ADR and debt references in the commit.
-4. Verify the integrated content and checks before declaring success. Retain the task branch until verified. On failure report the state and preserve recovery options. Apply cleanup rules only after success.
+1. Require explicit human integration authority for this candidate, even locally. Review alone grants none. Immediately before execution recheck consent, protections, mandatory checks and both revisions. Renew review and approval on any changed source commit, destination branch, method or material effect. If the destination advanced, reassess scope and compatibility, verify the combined result and rerun affected checks. Consult on uncertainty.
+2. Enforce expected source matching wherever supported. Prefer also binding the destination revision. Protect both through execution with effective host controls, guarded queues or equivalent coordination or isolation. Otherwise withhold integration. Never bypass protections, checks or reviews. Secure separate permissions before automatic publication or deployment triggers.
+3. Squash tasks only at integration. Preserve rationale and applicable plan, ADR and debt references. Apply [release rules](releases.md) for release integrations.
+4. Confirm actual state before retrying any ambiguous operation. Verify the integrated revision, contents, checks and preserved work. Report outcome, IDs and limitations. On discrepancy suspend downstream actions, preserve recovery evidence and investigate without rewriting history.
 
-Production releases and release integrations require [separate release authority](releases.md). Publication remains independent.
+Retain task branches through verification. Unavoidable earlier automatic deletion requires explicit approval including applicable remote deletion rights and verified, authorised durable recovery of the original revision and history. A commit ID alone is insufficient. Retain recovery through verification and any repair. Otherwise hold integration. Clean up only after verified success and within authority.
 
 ## Related guidance
 

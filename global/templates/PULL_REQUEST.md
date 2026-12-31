@@ -2,7 +2,7 @@
 
 ## Summary
 
-{Outcome, motivation, scope, source and destination revisions. State draft work remaining. Omit irrelevant sections.}
+{Outcome, motivation, scope, repository, branch names, exact source and destination revisions and integration method. State draft work remaining. Omit irrelevant sections.}
 
 ## Behavioural changes
 
@@ -36,7 +36,7 @@
 
 ## Outstanding decisions
 
-{Remaining blockers and specific questions for the owner.}
+{Separate review from explicit integration authority. Identify blockers, trigger permissions, controls for both revisions, queue and withdrawal conditions, early deletion authority and verified recovery if applicable.}
 
 ## Proposed squash commit
 
