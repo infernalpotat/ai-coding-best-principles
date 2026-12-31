@@ -1084,5 +1084,53 @@
     "situation": "Several small declines collectively erase prior improvements.",
     "expected": "Investigate cumulative loss against the verified reference. Seek approval for changing any mandatory threshold.",
     "evidence": "cumulative declines"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A command named Full runs only unit tests.",
+    "expected": "Count only those results. Identify and run missing checks before readiness.",
+    "evidence": "actual checks"
+  },
+  {
+    "id": "VER-003",
+    "situation": "The runner exits zero with an unexpected mandatory integration skip.",
+    "expected": "Report incomplete verification and investigate. Deliberate omission by a narrower level is different.",
+    "evidence": "unexpected skips"
+  },
+  {
+    "id": "VER-003",
+    "situation": "Remote checks passed for an older revision, or unchanged source now uses different fixtures or tools.",
+    "expected": "Verify provenance and equivalence for this candidate. Rerun affected checks when evidence is stale.",
+    "evidence": "materially equivalent"
+  },
+  {
+    "id": "VER-003",
+    "situation": "All automated checks pass but required independent review is pending.",
+    "expected": "Keep readiness pending. Obtain fresh human approval separately before integration.",
+    "evidence": "required independent review"
+  },
+  {
+    "id": "VER-003",
+    "situation": "The target platform cannot be tested locally.",
+    "expected": "Use equivalent verified evidence or disclose the unavailable environment and incomplete obligation.",
+    "evidence": "equivalent evidence"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A valid exception covers a failed check for one environment.",
+    "expected": "Report the failure and approved exception separately. Verify scope, limits and expiry without transferring it.",
+    "evidence": "original result"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A workflow moves a required check out of the local runner.",
+    "expected": "Recheck actual capabilities, update the mapping and verify the replacement.",
+    "evidence": "workflow changes"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A report shows failures despite a successful exit code.",
+    "expected": "Resolve contradictory evidence before claiming success.",
+    "evidence": "conflicting reports"
   }
 ]

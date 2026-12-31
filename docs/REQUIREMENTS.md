@@ -171,7 +171,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 |---|---|
 | VER-001 | Require critical 95% line and 90% branch coverage where applicable, plus all critical behaviours or explicit exception. |
 | VER-002 | Recommend 90% line and 85% branch on changes. Compare separate metrics and components, advance comparable milestone references and preserve historical evidence. Require approval for mandatory threshold changes. Verify empty scope. |
-| VER-003 | Map Focused, Quick, Standard, Full and Extended checks to milestones. Allow drafts after checkpoint and commit checks. Require Full or equivalent verified CI before review readiness. Document Standard automation. Zero warnings on new projects and no new warnings elsewhere. |
+| VER-003 | Map five verification levels to actual checks, reviews, statuses and evidence. Maintain one automated Standard entry for substantial projects. Draft after checkpoint and commit checks. Require Full or equivalent verified CI and applicable independent review for readiness. Keep new projects warning-free and add no warnings elsewhere. |
 | VER-004 | Establish baselines and prohibit gaming. Reuse only attributable, still-valid successes. Rerun affected checks, disclose reused and missing evidence and justify alternatives. |
 
 ## [Self-review and completion](../global/standards/quality/code-review.md)

@@ -4,7 +4,7 @@ Document one automated Standard entry point for substantial projects. Require re
 
 ## Minimum levels
 
-Map to relevant tools without requiring five commands. Honour all applicable minimums.
+Levels define outcomes. Combine all applicable milestone and specialist obligations. Commands can span levels.
 
 | Level | Checks | When |
 |---|---|---|
@@ -15,6 +15,15 @@ Map to relevant tools without requiring five commands. Honour all applicable min
 | Extended | Relevant stress, fuzz, mutation, benchmarks or compatibility matrices | Add to Full for production releases. Critical security or integrity changes require relevant Full and Extended checks. |
 
 For prose-only edits, check affected documentation and structure. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.
+
+## Establish readiness
+
+Map each obligation to actual checks, prerequisites, responsible reviewer and evidence in the local [verification strategy](../../templates/TESTING.md). Inspect and reuse existing mechanisms. Map affected work first, expand for substantial development and update with tool, platform or workflow changes. Prefer concise summaries with accessible diagnostics.
+
+- Separate local, remote, specialised, AI, independent and human methods from status and provenance. Record passed, failed, pending, blocked, unavailable or inconclusive. Justify non-applicability with evidence.
+- Distinguish deliberate scope limits from unexpected skips. Investigate discrepancies, conflicting reports and unreliable automation. A successful command covers only demonstrated outcomes.
+- Seek equivalent evidence for missing checks. Otherwise report incomplete or blocked verification. Show each permitted approved exception separately with original result, authority, scope, conditions and expiry. Never mark unperformed checks passed.
+- Before readiness verify all required outcomes for the candidate, including required independent review. Require fresh human integration approval separately.
 
 ## Evidence reuse
 
