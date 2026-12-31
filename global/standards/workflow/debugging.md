@@ -9,18 +9,27 @@
 
 ## Count failed corrections per defect
 
-Count each proposed fix, replacement fix or compensating behaviour change that fails verification. Exclude reading, research, logs, instrumentation, reproductions and diagnostic probes testing a hypothesis without attempting a fix. Preserve the cumulative count across sessions and reassessments.
+Track one cumulative history per defect across agents, sessions, branches, renames, new hypotheses and reverts. Separate defects only on evidence of independent problems. Before corrective work reconcile missing or conflicting records and verify remaining authority.
+
+| Purpose | Accounting |
+|---|---|
+| Reading, research, logs, instrumentation, reproduction tests and diagnostic probes | No attempt unless trying a correction. Judge intent even when labelled diagnostic. |
+| Fix, replacement, test repair, workaround or corrective rollback | Count each unsuccessful solution once, including regressions. Coordinated edits form one solution. |
+| Undoing failed work or repeating unchanged checks | No additional attempt. Preserve prior failures. |
+| Interrupted check or unrelated environment failure | Keep pending verification distinct from confirmed failure. |
 
 | Trigger | Required action |
 |---|---|
-| Each failure | Inspect results and update the hypothesis. |
+| Each failure | Inspect results. Repeat only with material new evidence, understanding or strategy. |
 | Three failed correction attempts | Stop speculative edits. Reassess assumptions, failed hypotheses, missing evidence and strategy before another fix. |
 | Six failed corrections | Record the count, result and next decision locally, then consult the owner. Until authorised, limit this defect to safe read-only investigation. Continue independent authorised work. |
 | Repetition, stalling, added risk or scope growth | Escalate earlier with evidence and options. Consult before architectural restructuring. |
 | Intermittent or environment-dependent | Preserve seeds and conditions. Seek alternative evidence and disclose gaps. |
 | Workaround or symptom relief only | Disclose uncertainty and trade-offs. Keep the investigation open. Obtain applicable debt approval before containment. |
 
-For complex, unresolved or multi-session work maintain a local [investigation](../../templates/INVESTIGATION.md) with significant failed hypotheses, results, attempt count, decisions, blockers and next action. Never mask defects with arbitrary delays, excessive retries, fallback values, broad suppression or weaker assertions.
+After six failures require explicit approval for a bounded strategy. Default to at most three additional attempts per approved continuation unless an alternative bound is agreed. Charge each start immediately, separately from confirmed failures. Stop corrections at the first limit, invalid strategy, increased risk, lost authority or stalled progress. Reassess and consult again. Finish only still-authorised outstanding verification when starts are exhausted. Never reset totals.
+
+For complex, unresolved or multi-session work maintain a local [investigation](../../templates/INVESTIGATION.md) with significant failed hypotheses, results, attempt count, decisions, blockers and next action. Track Investigating, Correcting, Verifying, Reassessment required, Awaiting owner decision, Blocked, Mitigated or Resolved as appropriate. Require verified correction and regression protection for resolution. Never mask defects with arbitrary delays, excessive retries, fallback values, broad suppression or weaker assertions.
 
 ## Related guidance
 

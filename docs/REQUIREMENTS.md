@@ -194,7 +194,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | BUG-001 | Use competing hypotheses and controlled probes. Require evidence for fixes, confirm non-trivial causes, test related regressions and disclose containment or uncertainty. |
-| BUG-002 | Count failed fixes per defect across sessions. Reassess at three, consult before further fixes after six and escalate earlier for repetition, stalled progress, risk or scope changes. Preserve investigation evidence. |
+| BUG-002 | Count failed solutions across agents and sessions. Reassess at three and consult at six, earlier on stalling or rising risk. Preserve read-only restrictions pending approval. Track continuation starts, limits and outstanding verification separately. |
 
 ## [Documentation](../global/standards/workflow/documentation.md)
 
