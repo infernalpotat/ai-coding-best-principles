@@ -19,6 +19,10 @@
 
 {Public contracts, permitted dependency directions, owner decisions, approved exceptions and IDs. Reference the authority for each.}
 
+## Branch roles
+
+{Link the approved local mapping and decision. Identify integration and production roles, task bases, release selection, history, protections, triggers and reassessment conditions. Mappings grant no permissions.}
+
 ## Git permissions
 
 Per-push approval applies unless the owner explicitly establishes a standing policy. Record its exact remote, branch pattern, limits, origin and expiry here. Never expand these permissions autonomously.

@@ -210,10 +210,10 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 
 | ID | Approved outcome |
 |---|---|
-| GIT-001 | Preserve initial index and worktree. Use separate worktrees for independent concurrent AI edits. |
-| GIT-002 | Allow verified coherent incremental commits. Preserve unfinished work uncommitted unless approved. |
+| GIT-001 | Protect staged, unstaged, untracked and ignored work throughout Git operations. Minimise inspection, check conflicts and nested work, isolate concurrent edits and verify preservation. |
+| GIT-002 | Verify the exact proposed snapshot or establish equivalent inputs. Protect selection and base through creation. Confirm branch, parents, tree and preserved work. Withhold unverified or incomplete commits absent explicit approval. |
 | GIT-003 | Use scoped Conventional Commits, meaningful bodies and direct record references. Follow repository exceptions. |
-| GIT-004 | Preserve main, develop and task branches. Isolate standalone fixes. Review locally or through the available infrastructure. Verify both revisions and obtain human approval before squash integration into develop. Verify the result before cleanup. |
+| GIT-004 | Verify branch roles and history. Default to main and develop. Obtain approval for bootstrap and local alternatives. Isolate fixes. Bind integration consent to exact scope, protect both revisions and verify results before cleanup. Squash tasks only at integration. |
 | GIT-005 | Require authority for remote creation, configuration and publication. Honour approved remote scope or per-push approval. Protect permissions, published history and destructive actions. Defer remote operations during outages. |
 | GIT-006 | Review shared ignore rules at repository setup and when tooling changes. Scope exclusions to actual outputs, preserve tracked work and verify both ignored and visible paths. |
 
@@ -222,14 +222,14 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | PR-001 | Open or update one PR after authorised task pushes. Default substantial work to draft. Mark ready autonomously only after the readiness criteria. Preserve human content and give risk-ordered review guidance. |
-| PR-002 | Assess feedback independently. Return material revisions to draft and renew human approval after implementation changes. Recheck both revisions and checks before squash integration into develop. |
+| PR-002 | Evaluate feedback independently. Return material revisions to draft. Separate review from integration authority. Renew both on every source change. Protect revisions, checks, withdrawal and recovery through execution. Verify outcomes before retry or cleanup. |
 
 ## [Releases](../global/standards/workflow/releases.md)
 
 | ID | Approved outcome |
 |---|---|
 | REL-001 | Assess milestones and recommend releases from cumulative SemVer impact. Obtain approval for preparation and first stability. Verify version consistency, compatibility, artifacts, release notes and recovery. |
-| REL-002 | Preserve ancestry into main. Release approval covers integration and annotated version tag. Separate Git, publication and deployment permissions. Check triggers before acting. Protect published versions and reconcile fixes. |
+| REL-002 | Honour support terms and obtain approval for added lines. Preserve release ancestry and verify authorised corrections per line. Record source, tag, build and distribution evidence locally. Verify before distribution. Separate release, Git, publication and deployment authority. Never reuse distributed versions for changed contents. |
 
 ## [Platform](../global/standards/platforms/linux.md)
 

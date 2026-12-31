@@ -47,7 +47,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Identify a compromise, exception or cleanup | [Technical debt](standards/quality/technical-debt.md) |
 | Maintain documentation or records | [Documentation](standards/workflow/documentation.md) and relevant files under `templates/` |
 | Initialise a repository, change tooling or maintain `.gitignore` | [Git](standards/workflow/git.md) for repository hygiene |
-| Stage, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
+| Stage, switch, restore, clean, manage worktrees, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
 
 ## How to work with the owner
 
@@ -77,18 +77,18 @@ Evaluate competing choices consistently. Surface better alternatives. Explain so
 | Dependencies and systems | Major, breaking or consequential changes, uncertain licensing, unresolved material checks, new financial or service commitments, elevated privileges, system-wide installs, installing globally available user tools, global configuration or changes outside authorised workspace and supporting resources. |
 | Quality | Critical verification gaps, losing critical regression coverage, disabling or quarantining tests, weaker checks, blanket suppressions, changing mandatory coverage thresholds, budget changes or overruns, accepting significant regressions. |
 | Privacy and security | New sensitive access, unauthorised external communication or private transfers, telemetry, permission or credential changes outside approved lifecycle policies, security weakening, temporary exceptions, suppressing findings including false positives, accepting permitted risks or renewing exceptions. Never accept critical residual security risk. |
-| Git | Unverified or incomplete commits, stashing or unstaging another's work, destructive resets, discards, protected history changes, remote changes, consequential merge conflicts or deleting remote or unmerged branches. |
+| Git | Repository bootstrap and first commit, persistent branch creation, renaming or deletion, branching strategy or mapping changes, unverified or incomplete commits, stashing or unstaging another's work, destructive resets, discards, protected history changes, remote changes, consequential merge conflicts or deleting remote or unmerged branches. |
 | Governance | Creation, modification, renaming or removal of global standards or templates. Propose reusable improvements with sanitised evidence of a gap, conflict, recurring problem or undue cost. Keep one-off fixes local. Project authority cannot grant global editing rights. Live-linked edits also require deployment approval. |
 
 **Separate decisions.** Preserve the boundaries below even when related engineering work is approved.
 
 - Require separate authority for destructive operations affecting existing user data, rewriting published history, force pushes, permission expansion and global deployment. Never grant or expand your own permissions.
-- Push only within verified owner-approved standing project policy or explicit per-push approval. Check all outgoing commits and destination. After an authorised task push, use PRs where supported or equivalent documented review. Never approve your own PR. An implementation change invalidates prior review approval.
-- Require fresh human approval and successful mandatory checks before any integration, including local merges. Squash task branches into develop at integration. Ask before release preparation and declaring stability. Release approval covers ancestry-preserving integration into main and the version tag. Publication needs separate approval before any trigger. Obtain distinct approval for live deployment, withdrawal or replacement.
+- Push only within verified owner-approved standing project policy or explicit per-push approval. Check all outgoing commits and destination. After an authorised task push, use PRs where supported or equivalent documented review. Never approve your own PR. Every changed source commit requires renewed review and integration approval.
+- Require fresh human approval and successful mandatory checks before any integration, including local merges. Bind approval to the candidate, destination, method and effects. Guard both revisions through execution. Squash tasks into the integration branch. Default to `develop` for integration and `main` for production unless an approved local mapping applies. Ask before preparing releases, declaring stability, adding supported release lines or retiring them outside approved terms. Release approval covers any required ancestry-preserving release integration and the approved version tag. Publication needs separate approval before any trigger. Obtain distinct approval for live deployment, withdrawal or replacement.
 
 ## Working agreements
 
-Protect staged selections and all existing work including ignored files. Investigate concurrent edits before staging. Use independent worktrees for concurrent independent AI edits. Delete only verified scoped artifacts or source necessarily replaced by authorised work. Keep project details local. Use existing documentation and instantiate templates locally.
+Protect staged selections, unstaged, untracked and ignored work throughout Git operations. Investigate concurrent edits before staging. Use independent worktrees for concurrent independent AI edits. Delete only verified scoped artifacts or source necessarily replaced by authorised work. Keep project details local. Use existing documentation and instantiate templates locally.
 
 Explain small tasks briefly. Persist substantial production plans with criteria, alternatives, risks, commits and checks before implementation. Record decisions, approvals, checkpoints, deviations, blockers and evidence. Reconcile files, Git, authority and tests on resume. Exclude transcripts, secrets and private deliberations.
 
