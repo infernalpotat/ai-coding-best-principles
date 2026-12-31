@@ -40,4 +40,4 @@
 
 ## Proposed squash commit
 
-{For a task, supply subject, rationale, consequences and direct plan, ADR and debt references. For a release, replace this section with the ancestry-preserving integration plan, proposed tag and publication effects.}
+{For a task, supply subject, rationale, consequences and direct plan, ADR and debt references. For a release, identify the verified target and ancestry-preserving method or exact single-branch revision, proposed tag, final build checks and distribution triggers.}

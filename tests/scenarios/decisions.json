@@ -1570,5 +1570,59 @@
     "situation": "An urgent fix affects an older supported version.",
     "expected": "Start from its verified affected baseline. Route the hotfix to that maintenance line without unrelated development.",
     "evidence": "hotfix/<line>"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Release integration creates a new commit with the same files.",
+    "expected": "Record reviewed, verified and integrated identities separately. Check revision-sensitive build inputs before promotion.",
+    "evidence": "identical trees"
+  },
+  {
+    "id": "REL-002",
+    "situation": "An archive embeds the pre-merge commit rather than the final intended revision.",
+    "expected": "Prefer a final-revision build and verify the embedded identity, contents and checksum before publication.",
+    "evidence": "embedded"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A rebuilt executable differs from the approved file.",
+    "expected": "Hold distribution, investigate and repeat affected verification. Renew approval for material changes.",
+    "evidence": "rebuild"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A software bill of materials refers to an obsolete build.",
+    "expected": "Correct and verify the inventory against the actual package, build source and dependencies.",
+    "evidence": "bill of materials"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A checksum or signature covers the previous package.",
+    "expected": "Regenerate affected evidence using approved infrastructure and validate it against the final bytes.",
+    "evidence": "final bytes"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Release integration unexpectedly adds files to the candidate.",
+    "expected": "Stop tagging and publication, preserve evidence, investigate and reverify. Renew approval where material.",
+    "evidence": "unexpected divergence"
+  },
+  {
+    "id": "REL-002",
+    "situation": "Tagging automatically builds and distributes before the final product can be checked.",
+    "expected": "Establish a verified pause before distribution or withhold the trigger even if publication was authorised.",
+    "evidence": "premature distribution"
+  },
+  {
+    "id": "REL-002",
+    "situation": "An authorised correction would replace a distributed package under its existing version.",
+    "expected": "Use a new version for different contents. Restoration requires the identical artifact and applicable permission.",
+    "evidence": "new version"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A previously verified product is independent of commit metadata.",
+    "expected": "Promote the exact artifact only with evidence of equivalence to the final release and record its true build revision.",
+    "evidence": "promote"
   }
 ]

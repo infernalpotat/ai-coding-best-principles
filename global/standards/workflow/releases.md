@@ -44,11 +44,23 @@ Assess every correction across development and all supported lines, including st
 
 Keep [narrow corrective interventions](../engineering/security.md) separate from ordinary delivery. Never treat partial containment as release clearance. Block on failed mandatory checks, critical defects, unacceptable security or integrity risks, missing approvals, unapproved debt, unverified consequential migrations, version mismatch, untraceable artifacts or unresolved automation effects. Disclose other limitations for assessment and required acceptance.
 
-## Separate decisions
+## Release identity and approvals
 
-1. Present exact candidate and target revisions, evidence, risks, recovery and proposed tag. Renew approval after material changes. With fresh release approval, use the exact approved single-branch revision or integrate into the verified production or maintenance target by fast-forward or ancestry-preserving merge. Verify the integrated tree against the approved candidate before applying its annotated v-prefixed tag. Stop on divergence. Never squash release history.
-2. Publication requires separate explicit approval for each intended destination, including hosted releases, packages and binaries. Obtain it **before the trigger**, even a merge, tag or push. Deployment requires its own approval. Credentials never grant permission.
-3. Build from the exact reviewed revision and prefer promoting the same verified artifacts. Reverify any rebuild from the approved revision. Check published version, contents and checksums at each destination. Report integration, tag, publication and deployment separately.
+Trace each distributed file to its actual inputs. Record reviewed, verified, integrated, tagged and build revisions separately, plus artifact identity by checksum. Identical trees can yield different archives when commit metadata changes.
+
+1. Present candidate and target revisions, checks, limitations, risks, recovery, build strategy and tag. Obtain fresh release approval for integration and annotated tagging. Apply Git safeguards including renewed review and approval for every changed source revision.
+2. Verify the exact approved single-branch revision or integrate into the approved production or maintenance target by fast-forward or ancestry-preserving merge. Never squash release history. Confirm ancestry, integrated revision and contents against the approved outcome.
+3. Establish the final files using the table below. On unexpected divergence suspend tagging and publication, preserve recovery evidence, investigate and repeat affected checks. Renew approval for material changes to sources, products, consequences or risks. Never silently substitute a rebuild.
+4. Apply and verify the annotated v-prefixed version tag against the approved final commit. If building requires the tag, justify the sequence change and enforce verification before distribution.
+5. Publication requires separate explicit approval for each intended destination, including hosted releases, packages and binaries. Obtain it **before the trigger**, even a merge, tag or push. Deployment requires its own approval. If automation cannot prevent premature distribution, withhold the trigger and propose a safe alternative. Credentials grant no authority.
+6. Confirm published version, files and checksums at each destination. Report integration, tag, publication and deployment separately. Reconcile fixes across affected lines.
+
+| Decision | Evidence required |
+|---|---|
+| Build | Prefer the final release revision for revision-sensitive archives, executables and images. Check embedded identity and revision-specific links. |
+| Promote unchanged files | Prove equivalence of approved source, dependency versions and integrity, toolchain, settings, generated inputs, metadata, behaviour, packaging and applicable security and licence evidence. Record the real build revision. If uncertain rebuild and verify or hold. |
+| Verify final distribution | Test actual packages including layout, permissions, versions, installation, upgrades, compatibility, preservation and recovery as applicable. Verify checksums and applicable signatures against final bytes. Match the software bill of materials to the product, build revision and dependencies. |
+| Rebuild or change inputs | Invalidate affected evidence. Explain differences, repeat affected checks and refresh checksums, signatures and inventories as needed before distribution. |
 
 ## Failure and recovery
 
@@ -57,7 +69,7 @@ Keep [narrow corrective interventions](../engineering/security.md) separate from
 | Preparation or verification fails | Hold release, correct within scope, repeat affected checks and reassess approval. |
 | Integration succeeds but tagging fails | Inspect actual branch and tag state. Resume safely without repeating integration. |
 | Tag exists, upload failed or partial publication | Verify tag, artifact identities and each destination before retrying only missing authorised steps. |
-| Published defect or wrong tag | Assess impact and consult. Never silently move a published tag, replace contents or withdraw a release. Never reuse a distributed version for different content. Prefer a corrective version. |
+| Published defect or wrong tag | Assess impact and consult. Never silently move a published tag, replace contents or withdraw a release. Never reuse a distributed version for different content. Changed contents require a new version. Restore only verified identical files under explicit authority. |
 | Data loss risk or incompatible rollback | Escalate immediately, recommend containment, preserve originals and establish a safe recovery path before acting. |
 
 ## Related guidance
