@@ -27,11 +27,20 @@ Test representative ignored and visible paths with `git check-ignore -v --no-ind
 
 Exclude local secrets and retain sanitised examples. Ignore rules cannot remove secrets from history. On suspected exposure stop affected work and follow [security guidance](../engineering/security.md).
 
+## Branch roles and bootstrap
+
+Default to `main` for production and `develop` for integration. Verify local and remote history, policies, protections, automation, actual roles and exact base. Branch names alone prove no role. Past practice grants no authority. Preserve upstream conventions and history. Investigate ambiguity and consult if unresolved. Never silently substitute. Defer decisions needing unavailable remote confirmation.
+
+- For a verified remote-only branch, establish local tracking within authority. Obtain approval for new persistent branches, renames, deletion, migrations or alternative mappings. Default-branch changes, protections and remote publication need separate authority.
+- Record approved mappings locally. They grant no permissions. Reuse while valid and reassess when roles, workflows or protections change. Apply mapped roles throughout these standards.
+- With one branch, compare establishing development from a verified base with an approved single integration branch. Retain task branches and squash review. Define how to verify, approve and tag the exact integrated release revision, preserve history and guard publication and deployment triggers.
+- For bootstrap exclude existing history first. Unknown history blocks initialisation. Agree scope, branches and minimal contents. Obtain approval for initialisation and the first commit. Protect existing work, prepare hygiene and scaffolding, verify scope and secrets, commit on main and confirm the result before creating develop from it.
+
 ## Authority and branch choices
 
 | Situation | Action |
 |---|---|
-| Approved ordinary change | Branch from develop. See [release exceptions](releases.md) for stabilisation and production hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
+| Approved ordinary change | Branch from the verified integration revision. See [release exceptions](releases.md) for stabilisation and production hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
 | Related feature correction | Keep with the feature. Standalone defects use fix/ and equivalent review. |
 | Independent concurrent AI development | Require separate branches and worktrees. Prefer isolation for interrupts and experiments. |
 | Unrelated dirty edits | Preserve content and index. Isolate paths or verified hunks. Ask on ambiguous overlap. |
@@ -70,12 +79,12 @@ Before pushing verify the owner-approved standing policy or obtain per-push appr
 
 Preserve incremental commits through review. Present source and destination branches and exact revisions, affected files, outcome, significant decisions, debt, risks, verification gaps and results, independent findings, open decisions and proposed squash message. Use the [completion summary](../quality/code-review.md) proportionately.
 
-1. Require mandatory checks and explicit human approval for integration into develop, even locally. Independent review never grants approval.
+1. Require mandatory checks and explicit human approval for integration into the approved integration branch, even locally. Independent review never grants approval.
 2. Immediately before integration verify both revisions. If the source changed, stop and review the new candidate. If the destination advanced, reassess compatibility and rerun affected checks. Implementation or material changes invalidate approval. Resolve uncertainty with the owner.
 3. Squash only at integration. Preserve rationale and applicable plan, ADR and debt references in the commit.
 4. Verify the integrated content and checks before declaring success. Retain the task branch until verified. On failure report the state and preserve recovery options. Apply cleanup rules only after success.
 
-Integration into main and release operations require [separate release authority](releases.md). Publication remains independent.
+Production releases and release integrations require [separate release authority](releases.md). Publication remains independent.
 
 ## Related guidance
 

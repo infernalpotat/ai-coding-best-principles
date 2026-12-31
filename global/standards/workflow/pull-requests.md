@@ -1,6 +1,6 @@
 # Pull request workflow
 
-After an authorised task-branch push, open or update one PR against develop within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for release PRs into main, including their merge strategy.
+After an authorised task-branch push, open or update one PR against the verified integration branch within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for release PRs into the approved production target, including their merge strategy.
 
 Keep one coherent objective and retain incremental commits through review. Recommend splitting independent changes when risk or review effort warrants it. Avoid arbitrary size limits.
 
@@ -35,7 +35,7 @@ Use the [PR template](../../templates/PULL_REQUEST.md) proportionately. Lead wit
 | Significant change, conflict, expansion or new debt | Consult with alternatives before proceeding. |
 | Candidate approved | Recheck head, destination and mandatory checks immediately before integration. Reassess an advanced base and renew approval if the reviewed result changes. |
 
-Never approve your own PR. Squash a task into develop only with current explicit human approval. Verify the integrated result before reporting success or eligible cleanup.
+Never approve your own PR. Squash a task into the integration branch only with current explicit human approval. Verify the integrated result before reporting success or eligible cleanup.
 
 ## Related guidance
 

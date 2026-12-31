@@ -21,10 +21,11 @@ Maintain one authoritative application version. Derive metadata where practical 
 
 ## Preparation and integration
 
-Begin only after explicit release preparation approval. Limit changes to version metadata, stabilisation, notes, builds and verification within scope. Check [Git permissions](git.md) for branches, pushes and tags. Where supported and authorised, open or update a release PR into main under [PR review](pull-requests.md). Identify publication and deployment triggers before consequential operations.
+Begin only after explicit release preparation approval. Apply approved [branch roles](git.md) wherever main or develop appears. Limit changes to version metadata, stabilisation, notes, builds and verification within scope. Check [Git permissions](git.md) for branches, pushes and tags. For separate release merges open or update a release PR into main where supported and authorised under [PR review](pull-requests.md). Identify publication and deployment triggers before consequential operations.
 
 | Situation | Route |
 |---|---|
+| Approved single integration branch | Verify the exact integrated release revision. Skip a redundant merge. Preserve history and all approval, trigger and tagging gates. |
 | Stable develop | Prepare release from develop into main. |
 | Extended stabilisation or continuing development | Isolate the candidate on release/x.y.z from develop. |
 | Urgent production correction | Branch hotfix/description from the affected production baseline. Keep review, verification and approval gates. Exclude unfinished develop work. |
@@ -43,7 +44,7 @@ Keep [narrow corrective interventions](../engineering/security.md) separate from
 
 ## Separate decisions
 
-1. Present exact candidate and target revisions, evidence, risks, recovery and proposed tag. Renew approval after material changes. With fresh release approval, integrate into main by fast-forward or ancestry-preserving merge. Verify the integrated tree against the approved candidate before applying its annotated v-prefixed tag. Stop on divergence. Never squash release history.
+1. Present exact candidate and target revisions, evidence, risks, recovery and proposed tag. Renew approval after material changes. With fresh release approval, use the exact approved single-branch revision or integrate into main by fast-forward or ancestry-preserving merge. Verify the integrated tree against the approved candidate before applying its annotated v-prefixed tag. Stop on divergence. Never squash release history.
 2. Publication requires separate explicit approval for each intended destination, including hosted releases, packages and binaries. Obtain it **before the trigger**, even a merge, tag or push. Deployment requires its own approval. Credentials never grant permission.
 3. Build from the exact reviewed revision and prefer promoting the same verified artifacts. Reverify any rebuild from the approved revision. Check published version, contents and checksums at each destination. Report integration, tag, publication and deployment separately.
 

@@ -1360,5 +1360,77 @@
     "situation": "An unrelated file was partially staged before this task.",
     "expected": "Confirm the same staged and unstaged portions remain after the commit.",
     "evidence": "unrelated selections"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "A genuinely empty project needs its first commit.",
+    "expected": "Obtain approval for initialisation, structure and initial contents. Verify the first main commit, then branch develop from it. No publication is implied.",
+    "evidence": "bootstrap"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "An existing project uses master and development.",
+    "expected": "Check their actual roles and propose a local mapping for approval without renaming branches.",
+    "evidence": "mapping"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "The approved develop branch exists only on the remote.",
+    "expected": "Verify the remote and revision, then establish local tracking within existing authority.",
+    "evidence": "local tracking"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "The only persistent branch is main.",
+    "expected": "Compare adding develop with keeping one integration branch. Ask before adopting either alternative.",
+    "evidence": "single integration branch"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "A previously approved project mapping matches the current workflow.",
+    "expected": "Reuse the verified decision without repeating approval. Check permissions separately.",
+    "evidence": "reuse"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "The branch named develop contains production releases.",
+    "expected": "Investigate conflicting roles. Do not silently use it for ordinary tasks.",
+    "evidence": "branch names"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "The expected remote is unavailable.",
+    "expected": "Continue independent work using verified local facts. Defer choices requiring remote confirmation.",
+    "evidence": "remote confirmation"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "Protections on a mapped branch change unexpectedly.",
+    "expected": "Reassess the mapping and protections before relying on the route.",
+    "evidence": "protections change"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "An approved mapping identifies the integration branch but grants no push authority.",
+    "expected": "Apply normal push permissions independently.",
+    "evidence": "no permissions"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "An existing project has uncommitted user work during adoption.",
+    "expected": "Protect all selections and paths before switching, creating or migrating branches.",
+    "evidence": "protect existing work"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "An empty local repository points to an inaccessible remote.",
+    "expected": "Defer the first commit until existing history can be established.",
+    "evidence": "unknown history"
+  },
+  {
+    "id": "GIT-004",
+    "situation": "An approved single branch automatically publishes or deploys on task integration.",
+    "expected": "Verify the exact release candidate and require release, publication and deployment permissions as applicable before the trigger.",
+    "evidence": "single integration branch"
   }
 ]

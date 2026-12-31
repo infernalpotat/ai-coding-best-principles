@@ -14,4 +14,4 @@
 
 ## Contributions
 
-{Base branch, issue naming, commit requirements, PR checks, change review and compatibility process. Describe permissions through local instructions.}
+{Verified branch roles and starting revisions, approved bootstrap or migration steps if applicable, issue naming, commit requirements, PR checks, change review and compatibility process. Describe permissions through local instructions.}
