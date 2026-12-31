@@ -38,6 +38,6 @@
 
 {Separate review from explicit integration authority. Identify blockers, trigger permissions, controls for both revisions, queue and withdrawal conditions, early deletion authority and verified recovery if applicable.}
 
-## Proposed squash commit
+## Proposed integration
 
-{For a task, supply subject, rationale, consequences and direct plan, ADR and debt references. For a release, identify the verified target and ancestry-preserving method or exact single-branch revision, proposed tag, final build checks and distribution triggers.}
+{For a task, supply the squash subject and body with rationale, consequences and direct plan, ADR and debt references. For a release, identify the verified target and ancestry-preserving method or exact single-branch revision, proposed tag, final build checks and distribution triggers.}

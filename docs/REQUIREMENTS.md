@@ -229,7 +229,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | REL-001 | Assess milestones and recommend releases from cumulative SemVer impact. Obtain approval for preparation and first stability. Verify version consistency, compatibility, artifacts, release notes and recovery. |
-| REL-002 | Honour existing commitments and obtain approval for added support. Preserve release ancestry and verify each authorised correction per line. Trace source, tag, build and distributed files. Verify before distribution. Separate release, Git, publication and deployment authority. Never reuse distributed versions for changed contents. |
+| REL-002 | Honour support terms and obtain approval for added lines. Preserve release ancestry and verify authorised corrections per line. Record source, tag, build and distribution evidence locally. Verify before distribution. Separate release, Git, publication and deployment authority. Never reuse distributed versions for changed contents. |
 
 ## [Platform](../global/standards/platforms/linux.md)
 

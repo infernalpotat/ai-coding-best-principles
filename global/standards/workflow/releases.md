@@ -37,6 +37,8 @@ Assess every correction across development and all supported lines, including st
 
 ## Candidate evidence
 
+For production releases maintain proportionate local [release verification](../../templates/RELEASE_VERIFICATION.md) evidence. Reuse an existing equivalent, including a concise section in a small project. Update it through reconciliation. Keep sensitive material restricted.
+
 - Compare scope to acceptance criteria and production eligibility. Run [Full and relevant Extended checks](../quality/verification.md). Review findings, reassess debt, audit documentation, diagnostics, dependencies, licences and security. Generate required software bills of materials.
 - Verify applicable platforms, performance budgets, compatibility, packaging, clean install, upgrade, migrations, preservation and recovery on isolated targets. Test the actual distributable.
 - Prefer reproducible, controlled builds with lockfiles. Record source revision, environment, build steps and artifact identities. Inspect contents for unintended files and secrets. Generate checksums for distribution. Use approved signing infrastructure. Never create signing identities or expand access independently.

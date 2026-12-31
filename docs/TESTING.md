@@ -29,6 +29,7 @@ The local runner checks structure, executes selected suites and enforces measure
 | Requirement | Evidence to inspect |
 |---|---|
 | Deployment integrity | At least 95% lines and 90% branches individually for bundle, deploy, install, update and rollback. All five currently contain both statements and branches. Reject empty, inconsistent or missing counts and investigate changed eligibility before revising expectations. Test real commands in disposable homes, including spaces, tamper, existing files, broken links, interrupted activation, reactivation and rejection of invalid versions. |
+| Release records | Check distinct destinations for user notes and local verification. Compare the installed verification template byte for byte with the approved source in a disposable home. |
 | Register fidelity | Independently count IDs, check owners and decision gates. Inspect each scenario's intended response against its owner and central instructions. |
 | Credential hygiene | Offline marker check for common keys and assignments, plus manual staged review. Use an approved dedicated scanner where available. Markers are limited. |
 | Review and deployment | Compare complete diff, assess context footprint, review consent and document limitations. Verify discovery after a separately authorised installation. |

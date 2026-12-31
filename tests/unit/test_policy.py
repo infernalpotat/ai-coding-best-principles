@@ -41,7 +41,8 @@ class PolicyTests(unittest.TestCase):
 
     def test_approved_inventory(self):
         files = read_bundle(self.root)
-        self.assertEqual(len(files), 49)
+        self.assertEqual(len(files), 50)
+        self.assertEqual(sum(name.startswith("templates/") for name in files), 24)
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
         self.assertEqual(audit(self.root)[0], 106)
@@ -66,13 +67,30 @@ class PolicyTests(unittest.TestCase):
         for topic, template, heading in (
             ("pull-requests", "PULL_REQUEST", "## Suggested review order"),
             ("releases", "RELEASE_NOTES", "## Migration"),
+            ("releases", "RELEASE_VERIFICATION", "## Source and build history"),
         ):
             with self.subTest(topic=topic):
                 path = f"templates/{template}.md"
                 guide = files[f"standards/workflow/{topic}.md"].decode()
                 self.assertIn(f"](../../{path})", guide)
                 self.assertIn(heading, files[path].decode())
+        proposal = files["templates/PULL_REQUEST.md"].decode()
+        self.assertIn("## Proposed integration", proposal)
+        self.assertIn("squash subject and body", proposal)
+        self.assertIn("ancestry-preserving", proposal)
         self.assertNotIn("templates/CHANGELOG.md", files)
+
+    def test_release_evidence_is_separate_from_public_notes(self):
+        files = read_bundle(self.root)
+        guide = files["standards/workflow/releases.md"].decode()
+        self.assertIn("[release notes](../../templates/RELEASE_NOTES.md)", guide)
+        self.assertIn("[release verification](../../templates/RELEASE_VERIFICATION.md)", guide)
+        notes = files["templates/RELEASE_NOTES.md"].decode()
+        evidence = files["templates/RELEASE_VERIFICATION.md"].decode()
+        for heading in ("## Decisions and permissions", "## Artifact inventory",
+                        "## Recovery", "## Publication and reconciliation"):
+            self.assertIn(heading, evidence)
+            self.assertNotIn(heading, notes)
 
     def test_template_routes_match_their_purposes(self):
         files = read_bundle(self.root)

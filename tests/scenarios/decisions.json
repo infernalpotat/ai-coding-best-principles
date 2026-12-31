@@ -1624,5 +1624,11 @@
     "situation": "A previously verified product is independent of commit metadata.",
     "expected": "Promote the exact artifact only with evidence of equivalence to the final release and record its true build revision.",
     "evidence": "promote"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A small production release already has a suitable local verification record.",
+    "expected": "Reuse it, record applicable evidence and keep technical decisions separate from user-facing notes.",
+    "evidence": "existing equivalent"
   }
 ]
