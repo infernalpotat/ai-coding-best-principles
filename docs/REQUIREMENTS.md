@@ -211,7 +211,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | GIT-001 | Protect staged, unstaged, untracked and ignored work throughout Git operations. Minimise inspection, check conflicts and nested work, isolate concurrent edits and verify preservation. |
-| GIT-002 | Allow verified coherent incremental commits. Preserve unfinished work uncommitted unless approved. |
+| GIT-002 | Verify the exact proposed snapshot or establish equivalent inputs. Protect selection and base through creation. Confirm branch, parents, tree and preserved work. Withhold unverified or incomplete commits absent explicit approval. |
 | GIT-003 | Use scoped Conventional Commits, meaningful bodies and direct record references. Follow repository exceptions. |
 | GIT-004 | Preserve main, develop and task branches. Isolate standalone fixes. Review locally or through the available infrastructure. Verify both revisions and obtain human approval before squash integration into develop. Verify the result before cleanup. |
 | GIT-005 | Require authority for remote creation, configuration and publication. Honour approved remote scope or per-push approval. Protect permissions, published history and destructive actions. Defer remote operations during outages. |

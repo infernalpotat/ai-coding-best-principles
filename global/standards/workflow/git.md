@@ -44,7 +44,12 @@ Ask before discarding or stashing prior work, unstaging others’ edits, alterin
 
 Autonomously commit independently reviewable, verified increments on task branches, following approved boundaries for substantial changes. Include the implementation, tests, related docs, manifests and locks together. Separate unrelated formatting, independent cleanup and preparatory refactoring. Keep incomplete work uncommitted and record progress unless explicitly authorised. A red test belongs with its fix.
 
-Inspect the staged diff, protect prior selections, check secrets and artifacts, run applicable checks, confirm resulting commit and tree and report IDs. Ensure the increment works without later repairs.
+Each increment must work under documented prerequisites without later repairs. A supporting component can qualify independently.
+
+1. Identify destination branch, intended parents, complete snapshot and required inputs, including unchanged dependencies and configuration. Inspect staged scope, secrets and artifacts. Preserve partial selections. Never add, stash, move or discard unrelated work to pass checks.
+2. Verify the proposed tests and source together under [verification rules](../quality/verification.md). Working-copy results apply only with equivalent inputs. Demonstrably irrelevant differences allow reuse. Otherwise reproduce the candidate in authorised isolation, excluding unstaged fixes, untracked helpers and stale outputs. Check prose and structure proportionately.
+3. Reconcile evidence, selection and base immediately before committing. Respect hooks. Where concurrent changes are credible, coordinate or isolate through commit creation to protect both selection and base. Withhold autonomous commitment if verification or protection is uncertain.
+4. Confirm actual branch, parents, tree, resulting index and preservation of unrelated selections and unstaged work. Report IDs, evidence and gaps. Investigate drift including hook changes and repeat affected checks. On mismatch suspend downstream use and disclose it. Never automatically reset, unstage or rewrite history to repair it.
 
 Default to `type(scope): imperative outcome`. Prefer roughly 50 characters, soft cap 72 including prefix, no trailing period or padding. Use feat, fix, refactor, perf, test, docs, style, build, ci, chore or revert. Scope by domain. For nontrivial work include rationale and relevant consequences in the body. Mark breaks with ! and an explicit breaking change footer. Reference all directly relevant ADR, plan and debt IDs. Automate where practical.
 
