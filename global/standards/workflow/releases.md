@@ -19,19 +19,21 @@ Use the highest applicable increment. During 0.y.z development prefer 0.1.0 init
 
 Maintain one authoritative application version. Derive metadata where practical and verify packages, binaries and tags agree. Version APIs, configuration and storage schemas independently when their compatibility cycles differ.
 
-## Preparation and integration
+## Support and preparation
 
-Begin only after explicit release preparation approval. Apply approved [branch roles](git.md) wherever main or develop appears. Limit changes to version metadata, stabilisation, notes, builds and verification within scope. Check [Git permissions](git.md) for branches, pushes and tags. For separate release merges open or update a release PR into main where supported and authorised under [PR review](pull-requests.md). Identify publication and deployment triggers before consequential operations.
+Default to current production. Honour existing commitments until approved expiry or explicitly authorised retirement. Obtain approval for additional supported lines and record scope and duration locally. For unsupported versions recommend an upgrade or seek a support exception.
 
-| Situation | Route |
+Begin preparation only after explicit approval. Limit changes to version metadata, stabilisation, notes, builds and verification within scope. Apply [Git roles and safeguards](git.md) including branch, push and tag permissions. Confirm exact baseline, destination, protections and publication or deployment triggers before acting. Use approved mappings for main and develop. Open or update a [release PR](pull-requests.md) to the applicable target for separate merges where supported and authorised.
+
+| Situation | Verified source and destination |
 |---|---|
-| Approved single integration branch | Verify the exact integrated release revision. Skip a redundant merge. Preserve history and all approval, trigger and tagging gates. |
-| Stable develop | Prepare release from develop into main. |
-| Extended stabilisation or continuing development | Isolate the candidate on release/x.y.z from develop. |
-| Urgent production correction | Branch hotfix/description from the affected production baseline. Keep review, verification and approval gates. Exclude unfinished develop work. |
-| Older supported line | Use an explicitly approved maintenance branch for that line. |
+| Ordinary production | Select a production-ready revision of develop for main. Never assume the tip qualifies. |
+| Continued development or extended stabilisation | Isolate on `release/<version>` from the verified baseline into the intended release target. |
+| Urgent production correction | Start `hotfix/<description>` from affected production for main. Exclude unfinished development. |
+| Older supported line | Use an approved maintenance target, created on demand from the verified historical release or another explicitly approved baseline. Prefer `maintenance/<major>.x` or `maintenance/<major>.<minor>`. Route `fix/<line>/<description>` or urgent `hotfix/<line>/<description>` from the affected baseline to that line. |
+| Approved single integration branch | Verify and tag the exact approved integrated revision. Skip a redundant merge. Preserve all release and trigger gates. |
 
-Reconcile stabilisation and hotfix changes into develop under normal review and integration permissions. Verify the fix remains effective there.
+Assess every correction across development and all supported lines, including stabilisation and hotfix changes. Investigate uncertainty. Verify and record existing protection where already fixed. Transfer or adapt only applicable corrections. Never merge an entire historical line solely to transfer a fix. Consult before breaking compatibility. Obtain separate integration authority and independently review and verify each affected line, including develop.
 
 ## Candidate evidence
 
@@ -44,7 +46,7 @@ Keep [narrow corrective interventions](../engineering/security.md) separate from
 
 ## Separate decisions
 
-1. Present exact candidate and target revisions, evidence, risks, recovery and proposed tag. Renew approval after material changes. With fresh release approval, use the exact approved single-branch revision or integrate into main by fast-forward or ancestry-preserving merge. Verify the integrated tree against the approved candidate before applying its annotated v-prefixed tag. Stop on divergence. Never squash release history.
+1. Present exact candidate and target revisions, evidence, risks, recovery and proposed tag. Renew approval after material changes. With fresh release approval, use the exact approved single-branch revision or integrate into the verified production or maintenance target by fast-forward or ancestry-preserving merge. Verify the integrated tree against the approved candidate before applying its annotated v-prefixed tag. Stop on divergence. Never squash release history.
 2. Publication requires separate explicit approval for each intended destination, including hosted releases, packages and binaries. Obtain it **before the trigger**, even a merge, tag or push. Deployment requires its own approval. Credentials never grant permission.
 3. Build from the exact reviewed revision and prefer promoting the same verified artifacts. Reverify any rebuild from the approved revision. Check published version, contents and checksums at each destination. Report integration, tag, publication and deployment separately.
 

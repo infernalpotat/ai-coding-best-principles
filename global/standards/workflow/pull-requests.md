@@ -1,6 +1,6 @@
 # Pull request workflow
 
-After an authorised task-branch push, open or update one PR against the verified integration branch within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for release PRs into the approved production target, including their merge strategy.
+After an authorised task-branch push, open or update one PR against the verified integration branch within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for maintenance, hotfix and release targets and their merge strategies.
 
 Keep one coherent objective and retain incremental commits through review. Recommend splitting independent changes when risk or review effort warrants it. Avoid arbitrary size limits.
 

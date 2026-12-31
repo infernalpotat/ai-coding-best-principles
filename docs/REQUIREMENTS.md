@@ -213,7 +213,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | GIT-001 | Protect staged, unstaged, untracked and ignored work throughout Git operations. Minimise inspection, check conflicts and nested work, isolate concurrent edits and verify preservation. |
 | GIT-002 | Verify the exact proposed snapshot or establish equivalent inputs. Protect selection and base through creation. Confirm branch, parents, tree and preserved work. Withhold unverified or incomplete commits absent explicit approval. |
 | GIT-003 | Use scoped Conventional Commits, meaningful bodies and direct record references. Follow repository exceptions. |
-| GIT-004 | Verify branch roles and history. Default to main and develop. Approve bootstrap and local alternatives. Isolate fixes. Bind integration consent to exact scope, protect both revisions and verify results before cleanup. Squash tasks only at integration. |
+| GIT-004 | Verify branch roles and history. Default to main and develop. Obtain approval for bootstrap and local alternatives. Isolate fixes. Bind integration consent to exact scope, protect both revisions and verify results before cleanup. Squash tasks only at integration. |
 | GIT-005 | Require authority for remote creation, configuration and publication. Honour approved remote scope or per-push approval. Protect permissions, published history and destructive actions. Defer remote operations during outages. |
 | GIT-006 | Review shared ignore rules at repository setup and when tooling changes. Scope exclusions to actual outputs, preserve tracked work and verify both ignored and visible paths. |
 
@@ -229,7 +229,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | REL-001 | Assess milestones and recommend releases from cumulative SemVer impact. Obtain approval for preparation and first stability. Verify version consistency, compatibility, artifacts, release notes and recovery. |
-| REL-002 | Preserve ancestry into main. Release approval covers integration and annotated version tag. Separate Git, publication and deployment permissions. Check triggers before acting. Protect published versions and reconcile fixes. |
+| REL-002 | Honour existing support and obtain explicit approval for new lines. Preserve ancestry on verified production and maintenance targets. Authorise and verify each applicable correction independently. Keep integration and annotated tag approval separate from Git, publication and deployment permissions. |
 
 ## [Platform](../global/standards/platforms/linux.md)
 

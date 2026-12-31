@@ -1528,5 +1528,47 @@
     "situation": "An approved squash would now be performed as a history-preserving merge or into a different branch.",
     "expected": "Reassess scope and obtain fresh authority for any changed method or destination within the applicable workflow.",
     "evidence": "method"
+  },
+  {
+    "id": "REL-002",
+    "situation": "An older supported line needs a patch after current production has moved on.",
+    "expected": "Select an approved historical baseline, verify the maintenance destination and preserve release ancestry there.",
+    "evidence": "maintenance/"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A defect affects an unsupported historical release.",
+    "expected": "Recommend upgrading or seek an explicit support exception. Do not infer support from an old tag.",
+    "evidence": "unsupported"
+  },
+  {
+    "id": "REL-002",
+    "situation": "The same correction applies to two supported lines and development.",
+    "expected": "Assess each separately, confirm any existing protection and independently authorise and verify each required transfer.",
+    "evidence": "each affected line"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A maintenance correction is incompatible with the current architecture.",
+    "expected": "Adapt the correction alone. Never merge the entire older line just to transfer it.",
+    "evidence": "adapt"
+  },
+  {
+    "id": "REL-002",
+    "situation": "The approved workflow has a single integration branch.",
+    "expected": "Identify, verify and tag the exact approved integrated revision without an unnecessary merge or skipped gates.",
+    "evidence": "single integration branch"
+  },
+  {
+    "id": "REL-002",
+    "situation": "A project already promises security fixes for an older series.",
+    "expected": "Preserve that commitment until its approved expiry or explicitly authorised retirement. Require scope and duration for new support.",
+    "evidence": "honour existing"
+  },
+  {
+    "id": "REL-002",
+    "situation": "An urgent fix affects an older supported version.",
+    "expected": "Start from its verified affected baseline. Route the hotfix to that maintenance line without unrelated development.",
+    "evidence": "hotfix/<line>"
   }
 ]

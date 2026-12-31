@@ -40,7 +40,7 @@ Default to `main` for production and `develop` for integration. Verify local and
 
 | Situation | Action |
 |---|---|
-| Approved ordinary change | Branch from the verified integration revision. See [release exceptions](releases.md) for stabilisation and production hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
+| Approved ordinary change | Branch from the verified integration revision. Follow [release routes](releases.md) for maintenance, stabilisation and hotfixes. Use feat/, fix/, refactor/, perf/, docs/, test/, build/ or experiment/ and a descriptive slug, subject to repository rules. |
 | Related feature correction | Keep with the feature. Standalone defects use fix/ and equivalent review. |
 | Independent concurrent AI development | Require separate branches and worktrees. Prefer isolation for interrupts and experiments. |
 | Unrelated dirty edits | Preserve content and index. Isolate paths or verified hunks. Ask on ambiguous overlap. |
