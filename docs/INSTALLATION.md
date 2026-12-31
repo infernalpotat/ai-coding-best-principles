@@ -34,7 +34,13 @@ Set `target` to the explicitly chosen directory. Existing installations need no 
 | Restore a retained version, here 0.1.0 | `python3 -B scripts/rollback.py --home "$target" --version 0.1.0` |
 | Opt into immediate changes from this checkout | `python3 -B scripts/update.py --home "$target" --dev-link` |
 
-Use numeric major.minor.patch for these tools. Create an initial snapshot before linking. Development mode points at the absolute source global directory. Every edit there becomes live, including uncommitted changes. Obtain both authoring and deployment permission for such edits. Switch back to a retained snapshot **before moving or removing the checkout**. If moved, restore the trusted original path before rollback. A different checkout's path will be refused.
+Use numeric major.minor.patch for these tools. Create an initial snapshot before linking. Development mode points at the absolute source global directory. Every edit there becomes live, including uncommitted changes. Obtain both authoring and deployment permission for such edits. Switch back to a retained snapshot **before moving or removing the checkout**. If already moved or missing, use a trusted checkout and confirm the exact former absolute global directory with `--from-link` on a rollback preview. Preserve the broken checkout for investigation.
+
+## Check live links before writes
+
+Run `python3 -B scripts/update.py --home "$target" --status` from the checkout under consideration. Use `--check-revision REF` with status for a proposed Git switch. Confirm the exact commit, live bytes, index, pending changes and operation effects. An equivalent tree alone cannot rule out hooks, filters or intermediate writes. Stop on unknown paths or mixed results. A status check cannot intercept external Git or editor operations.
+
+Keep the active source fixed. Prefer a snapshot or a separate, independent worktree. Prepare and verify the complete replacement there. To select a different development checkout from there, preview with `--dev-link --from-link /absolute/old/global` and specify `--recovery-version X.Y.Z` if needed. Obtain both approvals and switch once. Do not move or remove an active checkout. Recheck after interruptions, path changes and on resume. When authority ends, stop writes, report the still-active selection and propose restoring a snapshot. Never switch automatically.
 
 ## Verification and interruption
 

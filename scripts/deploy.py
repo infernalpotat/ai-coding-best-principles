@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from bundle import contents, digest, read_bundle
 from preview import ENTRY, STORE, describe, identity, summary
 from recovery import finish
+from inspection import inspect_home
 
 
 @contextmanager
@@ -133,6 +134,8 @@ def main(action: str) -> None:
     if action == "rollback":
         parser.add_argument("--version", required=True, help="Retained major.minor.patch")
     if action == "update":
+        parser.add_argument("--status", action="store_true", help="Read installation and checkout state")
+        parser.add_argument("--check-revision", help="Compare a Git revision during status inspection")
         parser.add_argument("--recovery-version", help="Select independent retained recovery")
         parser.add_argument("--dev-link", action="store_true", help="Expose all live source edits")
     args = vars(parser.parse_args())
@@ -140,7 +143,19 @@ def main(action: str) -> None:
         parser.error("Run without --apply first. Review the preview, then pass --apply PREVIEW_ID")
     structured = args.pop("json")
     try:
-        message = run(action, root=Path(__file__).resolve().parents[1], **args)
+        root = Path(__file__).resolve().parents[1]
+        status, ref = args.pop("status", False), args.pop("check_revision", None)
+        if status:
+            home = args.pop("home")
+            if any(args.values()):
+                parser.error("Status is read-only. Remove deployment options")
+            with locked_home(home, root / "global"):
+                report = inspect_home(home, root, ref)
+            print(json.dumps(report, indent=None if structured else 2))
+            return
+        if ref:
+            parser.error("--check-revision requires --status")
+        message = run(action, root=root, **args)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     outcome = "Applied" if args["apply"] else "Preview"

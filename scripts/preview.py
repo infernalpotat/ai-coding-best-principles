@@ -154,7 +154,11 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
         commit = revision(root)
         version = (root / "VERSION").read_text().strip()
         parsed = parse_version(version)
-        fingerprint = digest(read_bundle(root))
+        files = read_bundle(root)
+        if dev_link and (prior.get("target") == str(source)
+                         or any((source / name).stat().st_nlink != 1 for name in files)):
+            raise ValueError("Use an isolated development checkout")
+        fingerprint = digest(files)
         target = Path(f"{version}--{fingerprint}")
         if dev_link:
             target, effect = source, "expose this checkout and future edits"

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from deploy import run
 
 
-class DeploymentTests(unittest.TestCase):
+class DeploymentFixture(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -55,6 +55,8 @@ class DeploymentTests(unittest.TestCase):
         self.source.write_text(self.source.read_text() + "\nNew version.\n")
         self.command("update")
 
+
+class DeploymentTests(DeploymentFixture):
     def test_install_update_rollback_preserve_config(self):
         config = self.home / "config.toml"
         config.write_text("keep me")
@@ -501,6 +503,8 @@ class DeploymentTests(unittest.TestCase):
         self.command("update")
         self.assertIn("0.2.0", self.current.readlink().name)
 
+
+class RecoveryTests(DeploymentFixture):
     def prepare_fallback(self, action="update", fallback=INITIAL_VERSION):
         if action == "update":
             self.install()
@@ -696,3 +700,112 @@ class DeploymentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "uncertain"):
                 run("install", self.home, self.repo, **opts)
         self.assertEqual(self.guide.read_text(), "user content")
+
+
+class InspectionTests(DeploymentFixture):
+    def status(self, **kwargs):
+        from inspection import inspect_home
+        return inspect_home(self.home, self.repo, **kwargs)
+
+    def git(self, *args):
+        env = dict(HOME=str(self.repo.parent), PATH=os.environ["PATH"], GIT_CONFIG_NOSYSTEM="1")
+        cmd = ["git", "-C", str(self.repo), "-c", "user.name=Fixture",
+               "-c", "user.email=fixture@example.invalid", *args]
+        return subprocess.check_output(cmd, env=env, text=True).strip()
+
+    def test_check_exact_revision_for_live_worktree(self):
+        self.git("init", "-q", "--template=")
+        self.git("add", "global")
+        self.git("commit", "-qm", "initial")
+        self.install()
+        self.assertEqual(self.status()["checkout"], "independent")
+        self.command("update", dev_link=True)
+        self.assertEqual(self.status()["checkout"], "live")
+        self.assertEqual(self.status(ref="HEAD")["revision_effect"], "equivalent")
+        self.source.write_text(self.source.read_text() + "\nNew draft\n")
+        self.assertEqual(self.status(ref="HEAD")["revision_effect"], "hold")
+        self.git("commit", "-qam", "changed")
+        self.assertEqual(self.status(ref="HEAD~1")["revision_effect"], "hold")
+        with self.assertRaises(ValueError):
+            self.status(ref="missing")
+
+    def test_interrupted_development_update_never_exposes_mixed_files(self):
+        self.install()
+        self.command("update", dev_link=True)
+        first = self.guide.read_bytes()
+        old = self.source.parent
+        self.repo = self.repo.parent / "isolated"
+        shutil.copytree(old.parent, self.repo)
+        self.assertEqual(self.status()["checkout"], "independent")
+        candidate = self.repo / "global/AGENTS.md"
+        candidate.write_bytes(first + b"\nChange one\n")
+        self.assertEqual(self.guide.read_bytes(), first)
+        opts = dict(dev_link=True, from_link=old)
+        plan = run("update", self.home, self.repo, **opts)
+        route = self.repo / "global/standards/workflow/planning.md"
+        route.write_bytes(route.read_bytes() + b"\nChange two\n")
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, apply=plan["preview_id"], **opts)
+        with patch("deploy.os.replace", side_effect=OSError()), self.assertRaises(OSError):
+            self.command("update", **opts)
+        self.assertEqual(self.guide.read_bytes(), first)
+        self.command("update", **opts)
+        self.assertEqual(self.guide.resolve(), candidate)
+        self.assertEqual((self.current / route.relative_to(candidate.parent)).read_bytes(),
+                         route.read_bytes())
+
+    def test_status_never_applies(self):
+        self.install()
+        before = self.current.lstat()
+        args = [sys.executable, self.repo / "scripts/update.py", "--status", "--home", self.home]
+        result = subprocess.check_output([*args, "--json"], text=True)
+        self.assertEqual(json.loads(result)["checkout"], "independent")
+        for flags in (["--apply", "abc"], ["--dev-link"], ["--approve-recovery"]):
+            self.assertNotEqual(subprocess.run([*args, *flags], capture_output=True).returncode, 0)
+        self.assertEqual(self.current.lstat(), before)
+
+    def test_read_only_entrypoint_and_invalid_combinations(self):
+        path = str(self.repo / "scripts/update.py")
+        args = [path, "--home", str(self.home)]
+        with self.assertRaises(ValueError):
+            self.status()
+        self.install()
+        with patch.object(sys, "argv", args + ["--status"]), redirect_stdout(io.StringIO()) as out:
+            runpy.run_path(path, run_name="__main__")
+        self.assertEqual(json.loads(out.getvalue())["mode"], "snapshot")
+        for opts in (["--status", "--apply", "a"], ["--check-revision", "HEAD"], ["--apply"]):
+            with patch.object(sys, "argv", args + opts), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    runpy.run_path(path, run_name="__main__")
+
+    def test_shared_or_already_live_checkout_held(self):
+        self.install()
+        duplicate = self.home / "linked"
+        os.link(self.source, duplicate)
+        with self.assertRaises(ValueError):
+            self.command("update", dev_link=True)
+        duplicate.unlink()
+        self.command("update", dev_link=True)
+        with self.assertRaises(ValueError):
+            self.command("update", dev_link=True)
+        os.link(self.source, duplicate)
+        with self.assertRaises(ValueError):
+            self.status()
+        duplicate.unlink()
+        original = self.source.parent
+        moved = original.rename(self.repo / "moved")
+        original.symlink_to(moved)
+        with self.assertRaises(ValueError):
+            self.status()
+
+    def test_revision_with_extra_assets_is_held(self):
+        self.git("init", "-q", "--template=")
+        extra = self.source.parent / "extra.md"
+        extra.write_text("unexpected")
+        self.git("add", "global")
+        self.git("commit", "-qm", "extra")
+        extra.unlink()
+        self.install()
+        self.assertEqual(self.status(ref="HEAD")["revision_effect"], "isolated")
+        self.command("update", dev_link=True)
+        self.assertEqual(self.status(ref="HEAD")["revision_effect"], "hold")
