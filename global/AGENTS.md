@@ -19,13 +19,14 @@ For a permitted exception to a mandatory rule explain the rule, reasons, complia
 ## Find context before editing
 
 1. Establish outcome, acceptance criteria, root, branch and staged, unstaged and untracked work. Read applicable path instructions and README, then relevant plans, decisions, glossary and debt. Consult history on demand. Never assume ownership.
-2. Classify project and task complexity and risk separately. Explain during planning. Apply the higher plausible safeguards until uncertainty clears. Raise on evidence, consult before lowering. Reassess scope, data, distribution, privileges, dependencies and concurrency changes.
+2. Classify project and task separately. Apply standing project duties, task process and highest credible operational risk. Explain consequential classifications. Apply the higher plausible safeguards until uncertainty clears. Raise on evidence, consult before lowering. Reassess scope, data, distribution, privileges, dependencies and concurrency changes.
 3. Verify languages, versions, platforms, frameworks, tools, checks and conventions from code, manifests, locks and CI. Resolve paths below relative to this guide’s physical directory (follow the AGENTS.md link). In this library use `global/`. In managed installs use `${CODEX_HOME:-$HOME/.codex}/.engineering-standards/current`.
-4. Read applicable guidance explicitly before decisions. Use just the matching sections and templates. Reuse unchanged context, recheck on scope changes, checkpoints or context loss. Inspect relevant profiles under `standards/{languages,frameworks,libraries,platforms,specialisations}/`. For a missing profile consult authoritative version-matched sources, apply verified conventions and propose a reusable referenced profile for approval. Disclose missing required evidence or tools. Continue safe independent work.
+4. Pin one physical bundle per session by version and content fingerprint where available. Verify actual contents, including uncommitted edits. Recheck mutable sources before later reads and reuse. On drift, scope change, checkpoint or resumption, revalidate identity and applicable guidance. Disclose uncertainty, reconcile changes first and never mix versions. Pause affected decisions on unresolved conflicts.
+5. Consult every matching topic before decisions. Scale reading depth to relevance and risk. Reuse verified current evidence. Inspect relevant profiles under `standards/{languages,frameworks,libraries,platforms,specialisations}/`. For a missing profile consult authoritative version-matched sources, apply verified conventions and propose a referenced profile for approval when reuse justifies upkeep. Disclose missing required evidence or tools. Continue safe independent work.
 
 ### Task routing
 
-Use [planning](standards/workflow/planning.md) for scope, consent and resumption, [implementation](standards/workflow/implementation.md) and [verification](standards/quality/verification.md) for changes, [review](standards/quality/code-review.md) before completion. Follow all matching topics. Related links are for lookup.
+Use [planning](standards/workflow/planning.md) for scope, consent and resumption, [implementation](standards/workflow/implementation.md) and [verification](standards/quality/verification.md) for changes, [review](standards/quality/code-review.md) before completion. Specialist triggers also apply. Related links are for lookup.
 
 | When | Read |
 |---|---|
@@ -37,12 +38,12 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Configure settings, environments or migrate schemas | [Configuration](standards/engineering/configuration.md) |
 | Change UI or user-visible content | [Accessibility and localisation](standards/engineering/user-interfaces.md) |
 | Dependency work | [Dependencies](standards/engineering/dependencies.md) and [security](standards/engineering/security.md) |
-| Unfamiliar execution, suspect instructions, new effects, access, data or risk | [Security](standards/engineering/security.md) |
-| Performance or caching | [Performance](standards/engineering/performance.md) |
+| Substantial project assessment, unfamiliar execution, suspect instructions, new effects, access, data, privileges or risk | [Security](standards/engineering/security.md) |
+| Architecture decisions, performance-sensitive changes, optimisation or caching | [Performance](standards/engineering/performance.md) |
 | Manage lifetimes or resources | [Resources](standards/engineering/resource-management.md) |
 | Overlap, schedule, parallelise or share work | [Concurrency](standards/engineering/concurrency.md) |
 | Investigate defects | [Investigation](standards/workflow/debugging.md) |
-| Change behaviour or tests | [Testing](standards/quality/testing.md) |
+| Implementation, behaviour or test changes, defect fixes or refactoring | [Testing](standards/quality/testing.md) |
 | Identify a compromise, exception or cleanup | [Technical debt](standards/quality/technical-debt.md) |
 | Maintain documentation or records | [Documentation](standards/workflow/documentation.md) and relevant files under `templates/` |
 | Initialise a repository, change tooling or maintain `.gitignore` | [Git](standards/workflow/git.md) for repository hygiene |

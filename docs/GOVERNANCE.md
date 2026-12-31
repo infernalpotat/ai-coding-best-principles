@@ -37,7 +37,7 @@ Obtain explicit approval before creating, editing, moving, renaming or retiring 
 | Authority | Identify affected permissions, consequences and retained protections explicitly. |
 | Retirement | Identify consumers, replacements and affected links, routes and checks. |
 
-Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
+Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Check specialist triggers against entry routes in both directions. Exercise representative cases and measure reading cost. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
 
 ## Reading cost
 

@@ -13,7 +13,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | GOV-003 | Require explicit approval to create, change, rename or remove global standards and templates. Separate deployment approval. |
 | GOV-004 | Verify local persistent, scope-bound, operation-specific and temporary consent on resume. Bundle only named decisions, renew on material change and respect expiry and revocation. |
 | GOV-005 | Protect independent permission, publication, data destruction, integration and history boundaries. |
-| GOV-006 | Route by trigger and version. Research missing guidance and propose additions without installing them. |
+| GOV-006 | Match specialist triggers and scale reading depth. Recheck physical source and content identity. Reuse current evidence, research missing guidance and propose reusable profiles proportionately. |
 | GOV-007 | Keep project information local. Propose sanitised cross-project improvements only. |
 | GOV-008 | Investigate before asking. Distinguish questions, requests, informed decisions and unresolved product choices. |
 | GOV-009 | Exercise independent judgment. Challenge decisions consistently and reopen only with material evidence. |
@@ -32,7 +32,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 
 | ID | Approved outcome |
 |---|---|
-| PLAN-001 | Apply the complexity and risk matrix independently to project and task. Take the higher plausible level and consult before lowering either. Preserve risk safeguards in exploration. |
+| PLAN-001 | Combine standing project duties, cumulative task process, highest credible operational risk and independent gates. Explain consequential classifications. Consult before lowering. Preserve risk safeguards in exploration. |
 | PLAN-002 | Obtain approval of substantial production plans including criteria, options, risks and commit boundaries. Enhance for higher risk. Compare rewrite and refactor and approve a transition plan before promoting experiments. |
 | PLAN-003 | Record checkpoints, deviations, review findings and results. Approve significant deviations before proceeding. |
 | PLAN-004 | Separate necessary support, proportionate low-risk component cleanup and independent proposals. Isolate meaningful cleanup commits where practical. Escalate unrelated critical defects immediately. |
