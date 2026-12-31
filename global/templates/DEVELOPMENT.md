@@ -6,7 +6,7 @@
 
 ## Local workflow
 
-{How to build, run, format, verify and clean only owned artifacts. Distinguish test, development and production resources. Link to test authority.}
+{How to build, run, format, verify and clean only owned artifacts. Distinguish test, development and production resources. Link to test authority. Identify protected local paths, disposable outputs, active writers and safe cleanup conditions without including sensitive data.}
 
 ## Contributions
 

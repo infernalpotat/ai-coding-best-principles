@@ -47,7 +47,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 | Identify a compromise, exception or cleanup | [Technical debt](standards/quality/technical-debt.md) |
 | Maintain documentation or records | [Documentation](standards/workflow/documentation.md) and relevant files under `templates/` |
 | Initialise a repository, change tooling or maintain `.gitignore` | [Git](standards/workflow/git.md) for repository hygiene |
-| Stage, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
+| Stage, switch, restore, clean, manage worktrees, branch, commit, integrate or publish work | [Git](standards/workflow/git.md), [pull requests](standards/workflow/pull-requests.md), [releases](standards/workflow/releases.md) as applicable |
 
 ## How to work with the owner
 
@@ -88,7 +88,7 @@ Evaluate competing choices consistently. Surface better alternatives. Explain so
 
 ## Working agreements
 
-Protect staged selections and all existing work including ignored files. Investigate concurrent edits before staging. Use independent worktrees for concurrent independent AI edits. Delete only verified scoped artifacts or source necessarily replaced by authorised work. Keep project details local. Use existing documentation and instantiate templates locally.
+Protect staged selections, unstaged, untracked and ignored work throughout Git operations. Investigate concurrent edits before staging. Use independent worktrees for concurrent independent AI edits. Delete only verified scoped artifacts or source necessarily replaced by authorised work. Keep project details local. Use existing documentation and instantiate templates locally.
 
 Explain small tasks briefly. Persist substantial production plans with criteria, alternatives, risks, commits and checks before implementation. Record decisions, approvals, checkpoints, deviations, blockers and evidence. Reconcile files, Git, authority and tests on resume. Exclude transcripts, secrets and private deliberations.
 

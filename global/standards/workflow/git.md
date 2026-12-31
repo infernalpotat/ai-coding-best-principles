@@ -2,6 +2,16 @@
 
 Check HEAD, current branch, target base, index, unstaged and untracked paths, related worktrees and conflicts before changes. Treat outstanding edits as intentional. Verify ownership again before staging.
 
+## Protect existing work
+
+For read-only inspection avoid extra file access. Before switching, merging, rebasing, restoring, resetting or cleaning, compare affected paths with staged selections, unstaged work, untracked and ignored paths. A clean status can hide conflicts. Use names and metadata first. Read contents only when necessary and authorised. Check file/directory replacements in both directions, links, case collisions and actual filesystem behaviour.
+
+Verify worktree destinations before creation. Before removal account for the whole affected tree, including ignored descendants, nested repositories, submodules and other sessions. Treat unknown or inaccessible contents as unresolved. Prefer targeted cleanup of verified disposable task outputs. Normal authorised replacement of clean tracked files needs no extra consent.
+
+- Preserve originals and isolate conflicts. Seek explicit approval for discards, destructive resets, forced checkout or broad cleanup. Never bypass Git protections automatically. Backups require approval or an existing authorised policy covering privacy, consistency and recovery.
+- Recheck immediately before acting. Where writes could race, coordinate, isolate or reliably prevent unexpected replacement or deletion throughout. Otherwise withhold the operation and continue safe work.
+- Verify preservation afterwards. Investigate discrepancies immediately. On suspected loss or corruption stop affected work, notify the owner promptly and preserve recovery evidence.
+
 ## Repository hygiene
 
 When initialising a repository or changing tooling, inspect actual outputs, existing exclusions and tracking decisions. Create or update shared `.gitignore` rules where needed. Prefer the repository root for project-wide rules and nested files for subtree-specific conventions.
