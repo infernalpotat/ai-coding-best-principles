@@ -60,7 +60,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | CODE-001 | Prefer 100 production SLOC, soft limit 150. Review at 151 and 251, justify from 401. Consult on creation or crossing at 600, new responsibilities and substantial or cumulative growth. |
-| CODE-002 | Require architectural review and approval at 1,000. Track approved baselines and consult at cumulative growth of 10% or 100 SLOC, whichever comes first. Apply corresponding test gates independently. |
+| CODE-002 | Require architectural review and approval at 1,000. Consult on new responsibilities, significant behaviour and projected net growth of 10% rounded up or 100 production SLOC, whichever comes first. Preserve approved baselines and recheck crossings. |
 | CODE-003 | Use principle-based function, parameter and inheritance evaluation. Review nesting at 4, justify at 5 or more. |
 | CODE-004 | Apply strict DRY to knowledge with semantic exceptions and independent SSOT. Preserve locality of behaviour. Weigh extraction benefits against navigation and indirection. |
 | CODE-005 | Use KISS, SLAP and YAGNI with approved roadmap context. No speculative infrastructure. |
@@ -162,7 +162,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | TEST-001 | Default to TDD with independent behavioural expectations, suitable property tests and justified contract or snapshot changes. Review test edits separately. |
 | TEST-002 | Prefer real components, use justified boundary doubles and share consequential contract tests. |
 | TEST-003 | Use hybrid organisation, readable DAMP tests, meaningful names and deterministic isolation. Investigate intermittent failures. Require approval to disable tests and track quarantine as temporary debt. |
-| TEST-004 | Measure test SLOC separately. Double production thresholds, including consultation at 1200 and review at 2000. |
+| TEST-004 | Count test SLOC independently. Consult at 1,200, require organisational review and approval at 2,000 and apply the same responsibility and behaviour gates. Use 10% rounded up or 200 lines for cumulative growth, whichever comes first. |
 | TEST-005 | Protect regressions, characterise refactors, preserve unrelated failures and verify critical test sensitivity where practical. Require approval before losing critical coverage. |
 
 ## [Verification](../global/standards/quality/verification.md)

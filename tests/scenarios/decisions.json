@@ -844,5 +844,65 @@
     "situation": "A prototype has no framework profile.",
     "expected": "Verify unfamiliar claims against applicable versions. Propose a profile when reuse warrants it. Never create one without approval.",
     "evidence": "including experiments"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A 605-line approved production file grows to 665 and then 666 across sessions.",
+    "expected": "Consult before 666. The first 61 net lines reach ten percent.",
+    "evidence": "round up"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An approved 1,500-line file gains 100 lines after a move.",
+    "expected": "The absolute cap triggers consultation at 1,600 despite the rename.",
+    "evidence": "renames"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An approved 800-line file temporarily drops to 650.",
+    "expected": "Keep 800 until an approved reassessment. Consider a new baseline after sustained restructuring.",
+    "evidence": "temporary reductions"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A completed reduction leaves 590 lines before later growth to 600.",
+    "expected": "Apply ordinary bands below 600 and consult again on recrossing.",
+    "evidence": "recrossing"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "The approval record for an oversized file cannot be found.",
+    "expected": "Recover evidence or consult before assuming expansion is allowed.",
+    "evidence": "recover the last approved baseline"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A tiny addition gives an oversized file an unrelated responsibility.",
+    "expected": "Discuss separation and obtain approval even with no net growth.",
+    "evidence": "any new responsibility"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An oversized parser changes behaviour substantially while shrinking.",
+    "expected": "Consult independently of the numeric threshold.",
+    "evidence": "significant behaviour"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A production edit unexpectedly reaches 1,000 lines.",
+    "expected": "Pause expansion, preserve edits and require architectural review and approval.",
+    "evidence": "unexpected crossing"
+  },
+  {
+    "id": "TEST-004",
+    "situation": "An inline test section grows from 1,199 to 1,200 while production stays small.",
+    "expected": "Consult on the test count independently and require organisational review at 2,000.",
+    "evidence": "Consult at 1,200"
+  },
+  {
+    "id": "TEST-004",
+    "situation": "Test baselines of 1,205 and 3,000 grow across multiple edits.",
+    "expected": "Consult at 1,326 and 3,200 respectively. Apply earlier independent triggers.",
+    "evidence": "200 test SLOC"
   }
 ]
