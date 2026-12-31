@@ -8,7 +8,7 @@ For substantial changes and PRs require an independent AI review where supported
 
 | Severity | Response |
 |---|---|
-| Critical · serious integrity, security or data risk | Block completion and escalate immediately. |
+| Critical · serious integrity, security or data risk | Block completion and escalate immediately. Apply [critical security containment](../engineering/security.md) to any corrective intervention. |
 | Major · incorrect behaviour, significant regression or architectural violation | Fix before completion or obtain an explicit permitted exception. |
 | Moderate · meaningful reliability, design or maintenance concern | Resolve within scope or record and consult as needed. |
 | Minor · local clarity or consistency | Improve proportionately within scope. |

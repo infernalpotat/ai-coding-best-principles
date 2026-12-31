@@ -988,5 +988,53 @@
     "situation": "A public artifact has exposed a genuine credential.",
     "expected": "Treat as compromised. Urgently recommend authorised revocation, contain, verify remediation and never test the credential.",
     "evidence": "treated as compromised"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A scanner reports critical severity for a feature absent from the shipped configuration.",
+    "expected": "Preserve the finding, document evidence of non-applicability and revisit when scope changes.",
+    "evidence": "inapplicable"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A previously contained capability becomes publicly reachable.",
+    "expected": "Reopen, suspend reliance, notify, contain and reassess immediately. Renew any invalidated authority.",
+    "evidence": "reopen"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A high-risk review is overdue but approval has not expired.",
+    "expected": "Suspend reliance and verify current mitigation. A review cannot extend expiry.",
+    "evidence": "overdue"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A mitigation reduces exposure but the remaining risk is critical.",
+    "expected": "Keep the finding open and block affected completion and ordinary delivery. No acceptance can override this.",
+    "evidence": "never accept critical"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A necessary containment deployment would reduce existing critical exposure.",
+    "expected": "Verify reduction, isolation and recovery, keep review and separate delivery approvals and check the result. No unrelated delivery.",
+    "evidence": "corrective intervention"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A control fails its regression test during a release check.",
+    "expected": "Suspend reliance on it and reassess at the higher credible risk before release.",
+    "evidence": "failed controls"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "Evidence supports reducing established critical risk to high.",
+    "expected": "Require supported, authorised independent review, explicit approval to lower classification and distinct time-bound acceptance for permitted remaining risk.",
+    "evidence": "separate owner decisions"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A current exception expires just after successful review.",
+    "expected": "Stop reliance at expiry and seek fresh approval. Never inherit the risk decision.",
+    "evidence": "fresh approval at expiry"
   }
 ]

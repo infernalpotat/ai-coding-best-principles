@@ -38,7 +38,7 @@ Measure each critical component. Verify critical behaviours, invariants and fail
 
 ## Controls
 
-Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Weakening controls, broad suppression, security exceptions or changing mandatory thresholds needs approval. Record commands, environment, counts, comparisons and unverified scope in the plan.
+Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Weakening controls, broad suppression, security exceptions or changing mandatory thresholds needs approval. Verify [security mitigations](../engineering/security.md) and any exception’s continued validity. Record commands, environment, counts, comparisons and unverified scope in the plan.
 
 ## Related guidance
 

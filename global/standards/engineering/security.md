@@ -41,19 +41,26 @@ Expected use within authorised storage alone is no incident. Classify suspected,
 1. On credible suspicion immediately stop affected publication and all other direct or indirect propagation, including local commands, commits, automation and handoffs. Alert the owner immediately with safe location, uncertainty, impact and next steps. Never repeat, authenticate with or test the value.
 2. Preserve work and minimal sanitised evidence. Within authority trace sources, Git history, logs, generated artifacts, agent context and external destinations. Keep sensitive values out of prompts, reviews and records. Continue safe independent work, safe investigation and specifically authorised containment or remediation.
 3. External or public exposure must be treated as compromised. Escalate urgently and recommend immediate authorised revocation or rotation. Preserve independent gates for credential changes, destructive cleanup and published history changes.
-4. Resume affected actions only after independent evidence such as fixture provenance confirms a false positive, or verify remediation, remaining exposure and safe conditions first. Check lifecycle evidence, replacement configuration and affected channels without using the credential. Deletion alone cannot clear prior exposure. Block affected distribution while history remains unsafe. Obvious synthetic examples need no incident report. Suppression still requires approval.
+4. Resume affected actions only after independent evidence such as fixture provenance confirms a false positive, or after verifying remediation, remaining exposure and safe conditions. Check lifecycle evidence, replacement configuration and affected channels without using the credential. Deletion alone cannot clear prior exposure. Block affected distribution while history remains unsafe. Obvious synthetic examples need no incident report. Suppression still requires approval.
 
 ## Finding decisions
 
-| Finding | Mandatory response |
+Preserve original findings and severity. Assess actual applicability, exposure, likelihood, impact and safeguards. While investigating use the higher credible risk. Distinguish a proven false positive from a genuine but inapplicable finding. Verify fixes, isolation for containment and mitigation effectiveness with regression checks. Containment or mitigation alone does not close the finding.
+
+| Remaining risk | Mandatory response |
 |---|---|
-| Newly introduced applicable high or critical finding | Block completion until resolved or explicitly accepted. |
-| Existing critical risk | Notify immediately. Block release until resolved or explicitly accepted. |
-| Other findings | Assess applicability and impact, plan remediation for high risks, preserve useful evidence. |
-| Suspected false positive | Confirm with evidence. Even narrow security suppressions require approval. |
+| Critical, existing or new | Escalate immediately, contain and never accept critical residual risk. Block unsafe use, affected completion and ordinary integration, release and deployment. Verify isolation before treating work as unaffected. |
+| High | Report and plan remediation. Block new applicable high findings until resolved or explicitly accepted within permitted scope. |
+| Moderate or low | Assess, prioritise and track proportionately. Existing findings grant no expansion rights. |
 | Missing mandatory scanner | Report unverified scope and seek appropriate alternative evidence. |
 
-Any weakening, development exception or acceptance requires prior approval. Record affected scope, rationale, alternatives, mitigation, authority, closure criteria and a review date locally. Require renewed approval on expiry. Reassess on material change. Do not publish sensitive records.
+**Corrective intervention only.** Allow authorised investigation and remediation. While critical risk persists, limit any affected integration or necessary deployment to verified reduction of existing exposure without introducing or increasing critical risk. Establish recovery first. Retain mandatory checks, independent review and separate integration, publication and deployment approvals. Verify the result. Keep residual critical risks open and affected unsafe functions suspended.
+
+## Exceptions and reassessment
+
+Obtain separate owner decisions for lowering established risk on evidence and accepting permitted residual risk. For consequential reductions also require independent review where supported and authorised. Require prior informed approval for weakening, suppression, development exceptions or acceptance. Keep a restricted local decision or debt record with ID, finding, versions, environment, exposure, mitigation evidence, remaining consequences, alternatives, rationale, authority, limits, review date, expiry, triggers, remedy and closure criteria. Share only safe references.
+
+Default maximum review intervals are 30 days for high, 90 for moderate and 180 for low risk. Longer intervals need justification and explicit owner approval. Reassess earlier before release, on changed dependencies, platforms, scope, exposure, new evidence, available fixes or failed controls. On material change reopen, suspend reliance, notify, contain and reverify. Suspend reliance on overdue, revoked or challenged exceptions and throughout required reassessment. Verify current safeguards and authority before reuse. Review never extends approval. Require fresh approval at expiry or on invalidation. Never transfer acceptance.
 
 ## Related guidance
 
