@@ -204,14 +204,14 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, 2)
 
     def test_existing_user_file_appears_before_bootstrap_commits(self):
-        original = Path.symlink_to
+        original = os.link
 
-        def collide(path, target):
+        def collide(source, path, **kwargs):
             if path == self.guide:
                 path.write_text("keep")
-            original(path, target)
+            original(source, path, **kwargs)
 
-        with patch.object(Path, "symlink_to", collide), self.assertRaises(FileExistsError):
+        with patch("deploy.os.link", collide), self.assertRaises(FileExistsError):
             self.install()
         self.assertEqual(self.guide.read_text(), "keep")
         self.assertFalse(self.store.exists())
@@ -500,3 +500,199 @@ class DeploymentTests(unittest.TestCase):
         (self.repo / "VERSION").write_text("0.2.0")
         self.command("update")
         self.assertIn("0.2.0", self.current.readlink().name)
+
+    def prepare_fallback(self, action="update", fallback=INITIAL_VERSION):
+        if action == "update":
+            self.install()
+            (self.repo / "VERSION").write_text("0.2.0")
+        plan = run(action, self.home, self.repo, fallback=fallback)
+        self.assertEqual(plan["recovery"]["attempts"], 1)
+        return dict(apply=plan["preview_id"], fallback=fallback, approve_recovery=True)
+
+    def test_recovery_requires_preview_and_separate_confirmation(self):
+        options = self.prepare_fallback()
+        for args in (dict(approve_recovery=True), dict(apply=options["apply"]),
+                     dict(apply=options["apply"], fallback=INITIAL_VERSION),
+                     dict(fallback="deactivate")):
+            with self.assertRaises(ValueError):
+                run("update", self.home, self.repo, **args)
+        self.assertEqual(list(self.store.glob("0.2.0--*")), [])
+        run("update", self.home, self.repo, **options)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+
+    def test_confirmed_failure_recovers_once(self):
+        options = self.prepare_fallback()
+        old = self.current.readlink()
+        with patch("recovery.activation_valid", return_value=False):
+            with self.assertRaisesRegex(ValueError, "recovered"):
+                run("update", self.home, self.repo, **options)
+        self.assertEqual(self.current.readlink(), old)
+        self.assertEqual(len(list(self.store.glob("recovery-*.attempt"))), 1)
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, **options)
+
+    def test_first_install_can_only_deactivate_owned_entry(self):
+        config = self.home / "config.toml"
+        config.write_text("keep")
+        options = self.prepare_fallback("install", "deactivate")
+        with patch("recovery.activation_valid", return_value=False):
+            with self.assertRaisesRegex(ValueError, "recovered"):
+                run("install", self.home, self.repo, **options)
+        self.assertFalse(os.path.lexists(self.guide))
+        self.assertTrue(self.current.is_dir())
+        self.assertEqual(config.read_text(), "keep")
+
+    def test_fallback_interference_suspends_recovery(self):
+        options = self.prepare_fallback()
+        old = self.guide.resolve()
+        def fail(_files):
+            old.write_text("modified")
+            return False
+        with patch("recovery.activation_valid", fail), self.assertRaises(ValueError):
+            run("update", self.home, self.repo, **options)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+        self.assertEqual(old.read_text(), "modified")
+
+    def test_failed_recovery_does_not_retry_after_restart(self):
+        options = self.prepare_fallback()
+        original = os.replace
+        def interrupt(path, current):
+            if path.readlink().name.startswith(INITIAL_VERSION + "--"):
+                raise OSError("interrupted")
+            original(path, current)
+        with patch("recovery.activation_valid", return_value=False), patch("deploy.os.replace", interrupt):
+            with self.assertRaisesRegex(ValueError, "inspect"):
+                run("update", self.home, self.repo, **options)
+        self.assertEqual(len(list(self.store.glob("recovery-*.attempt"))), 1)
+        result = subprocess.run([sys.executable, self.repo / "scripts/update.py", "--home", self.home,
+                                 "--apply", options["apply"], "--fallback", INITIAL_VERSION,
+                                 "--approve-recovery"], capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+
+    def test_conditional_limits_and_summary(self):
+        from preview import summary
+        with self.assertRaises(ValueError):
+            run("install", self.home, self.repo, fallback=INITIAL_VERSION)
+        self.install()
+        self.upgrade()
+        for opts in (dict(fallback=INITIAL_VERSION), dict(fallback="0.2.0", recovery_version="0.1.0")):
+            with self.assertRaises(ValueError):
+                run("rollback", self.home, self.repo, version=INITIAL_VERSION, **opts)
+        plan = run("rollback", self.home, self.repo, version=INITIAL_VERSION, fallback="0.2.0")
+        self.assertIn("one attempt", summary(plan))
+        self.assertIn(self.current.readlink().name, summary(plan))
+
+    def test_unapproved_failure_stops_without_recovery(self):
+        with patch("recovery.activation_valid", return_value=False):
+            with self.assertRaisesRegex(ValueError, "manual review"):
+                self.install()
+        self.assertTrue(self.guide.exists())
+        self.assertFalse(list(self.store.glob("*.attempt")))
+
+    def test_revocation_and_existing_record_block_attempt(self):
+        opts = self.prepare_fallback()
+        (self.store / "stop-recovery").touch()
+        with patch("recovery.activation_valid", return_value=False), self.assertRaises(ValueError):
+            run("update", self.home, self.repo, **opts)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+        self.rollback()
+        (self.store / "stop-recovery").unlink()
+        opts["apply"] = run("update", self.home, self.repo, fallback=INITIAL_VERSION)["preview_id"]
+        marker = self.store / ("recovery-" + opts["apply"] + ".attempt")
+        marker.write_text("prior attempt")
+        with patch("recovery.activation_valid", return_value=False), self.assertRaises(ValueError):
+            run("update", self.home, self.repo, **opts)
+        self.assertEqual(marker.read_text(), "prior attempt")
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+
+    def test_replaced_recovery_directory_is_not_approved(self):
+        options = self.prepare_fallback()
+        original = self.current.resolve()
+        def interfere(_files):
+            moved = original.rename(self.home / "backup")
+            shutil.copytree(moved, original)
+            return False
+        with patch("recovery.activation_valid", interfere), self.assertRaises(ValueError):
+            run("update", self.home, self.repo, **options)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+
+    def test_first_install_recovery_preserves_replacement(self):
+        options = self.prepare_fallback("install", "deactivate")
+        def interfere(_files):
+            self.guide.rename(self.home / "old")
+            self.guide.write_text("keep me")
+            return False
+        with patch("recovery.activation_valid", interfere), self.assertRaises(ValueError):
+            run("install", self.home, self.repo, **options)
+        self.assertEqual(self.guide.read_text(), "keep me")
+
+    def test_installed_route_failure_deactivates_owned_entry_without_mocking(self):
+        # A path that works in the checkout depends on a directory absent in the copy.
+        (self.source.parent / "empty").mkdir()
+        route = "standards/workflow/planning.md"
+        self.source.write_text(self.source.read_text() + f"\n[Plan](empty/../{route})\n")
+        self.assertTrue((self.source.parent / "empty" / ".." / route).is_file())
+        opts = self.prepare_fallback("install", "deactivate")
+        with self.assertRaisesRegex(ValueError, "recovered once"):
+            run("install", self.home, self.repo, **opts)
+        self.assertFalse(os.path.lexists(self.guide))
+        self.assertEqual(len(list(self.store.glob("recovery-*.attempt"))), 1)
+
+    def test_invalid_raw_entry_link_is_not_accepted(self):
+        self.install()
+        raw = os.readlink(self.guide) + "/"
+        self.guide.unlink()
+        os.symlink(raw, self.guide)
+        with self.assertRaises(ValueError):
+            self.upgrade()
+        self.assertEqual(os.readlink(self.guide), raw)
+
+    def test_candidate_cannot_be_its_own_recovery(self):
+        self.install()
+        self.upgrade()
+        self.rollback()
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, recovery_version="0.2.0")
+
+    def test_uncertain_route_failure_never_activates_fallback(self):
+        options = self.prepare_fallback()
+        with patch("recovery.routes_resolve", return_value=False), self.assertRaisesRegex(
+                ValueError, "uncertain origin"):
+            run("update", self.home, self.repo, **options)
+        self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+        self.assertFalse(list(self.store.glob("*.attempt")))
+
+    def test_retained_route_validation(self):
+        from bundle import routes_resolve
+        for invalid in ("../outside", "/absolute", "missing.md"):
+            with self.assertRaises(ValueError):
+                routes_resolve(self.repo, {"AGENTS.md": f"[route]({invalid})".encode()})
+        self.install()
+        prior = self.current.readlink()
+        (self.repo / "VERSION").write_text("0.2.0")
+        (self.source.parent / "empty").mkdir()
+        self.source.write_text(self.source.read_text() + "\n[Plan](empty/../standards/workflow/planning.md)\n")
+        with self.assertRaisesRegex(ValueError, "Retained guide route"):
+            self.command("update")
+        self.assertEqual(self.current.readlink(), prior)
+
+    def test_noncanonical_pointer_is_refused(self):
+        self.install()
+        raw = os.readlink(self.current)
+        self.current.unlink()
+        os.symlink(raw + "/", self.current)
+        with self.assertRaises(ValueError):
+            self.upgrade()
+
+    def test_replaced_guide_during_recovery_is_preserved(self):
+        opts = self.prepare_fallback("install", "deactivate")
+        original = Path.unlink
+        def replace(path, *args, **kwargs):
+            original(path, *args, **kwargs)
+            if path == self.guide:
+                path.write_text("user content")
+        with patch("recovery.activation_valid", return_value=False), patch.object(Path, "unlink", replace):
+            with self.assertRaisesRegex(ValueError, "uncertain"):
+                run("install", self.home, self.repo, **opts)
+        self.assertEqual(self.guide.read_text(), "user content")

@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from bundle import VERSION_PATTERN, contents, digest, parse_version, read_bundle
+from bundle import VERSION_PATTERN, activation_valid, contents, digest, parse_version, read_bundle, routes_resolve
 
 STORE = ".engineering-standards"
 ENTRY = Path(STORE) / "current/AGENTS.md"
@@ -22,7 +22,7 @@ def validate_entry(home: Path, source: Path, action: str) -> str | None:
         if any(os.path.lexists(path) for path in (guide, store)):
             raise ValueError("Existing entry or store, refusing to replace it")
         return None
-    if not guide.is_symlink() or guide.readlink() != ENTRY:
+    if not guide.is_symlink() or os.readlink(guide) != str(ENTRY):
         raise ValueError("Missing or unmanaged AGENTS.md")
     if store.is_symlink() or not store.is_dir() or store.stat().st_uid != os.geteuid():
         raise ValueError("Unexpected deployment store")
@@ -30,6 +30,8 @@ def validate_entry(home: Path, source: Path, action: str) -> str | None:
     if not current.is_symlink():
         raise ValueError("No managed active pointer")
     target = current.readlink()
+    if os.readlink(current) != str(target):
+        raise ValueError("Noncanonical active link")
     if target == source and target.is_absolute() and target.name == "global":
         return None  # Explicit development link, possibly no longer available.
     match = SNAPSHOT.fullmatch(str(target))
@@ -50,9 +52,11 @@ def retained(store: Path, version: str) -> Path:
     path = candidates[0]
     match = SNAPSHOT.fullmatch(path.name)
     files = contents(path)
-    if (not match or not files.get("AGENTS.md") or digest(files) != match[2]
+    if (not match or not activation_valid(files) or digest(files) != match[2]
             or any((path / name).stat().st_nlink != 1 for name in files)):
         raise ValueError("Retained snapshot failed integrity check")
+    if not routes_resolve(path, files):
+        raise ValueError("Retained guide route unavailable")
     return Path(path.name)
 
 
@@ -72,6 +76,8 @@ def recovery_copy(store: Path, action: str, prior: dict, selected: str, target: 
                 raise ValueError("Inspect retained copies and specify --recovery-version")
             selected = candidates[0]
         copy = retained(store, selected)
+    if action == "update" and copy == target:
+        raise ValueError("Recovery must be independent of the update")
     return dict(mode="manual", target=copy.name, fingerprint=copy.name.split("--")[1],
                 identity=identity(store / copy))
 
@@ -121,7 +127,7 @@ def prior_state(home: Path, action: str, source: Path) -> dict:
 
 def describe(action: str, home: Path, root: Path, *, version: str = "",
              dev_link: bool = False, recovery_version: str = "",
-             from_link: Path | None = None) -> dict:
+             from_link: Path | None = None, fallback: str = "") -> dict:
     if action not in {"install", "update", "rollback"} or (dev_link and action != "update"):
         raise ValueError("Invalid deployment mode")
     root = root.resolve()
@@ -162,7 +168,26 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
                 if retained(store, version) != target:
                     raise ValueError("Version already used for different content")
                 effect = "select retained snapshot"
-    recovery = recovery_copy(store, action, prior, recovery_version, target)
+    if fallback and recovery_version and fallback != recovery_version:
+        raise ValueError("Choose one approved recovery version")
+    selection = fallback if action == "update" and fallback else recovery_version
+    recovery = recovery_copy(store, action, prior, selection, target)
+    if fallback:
+        if action == "install":
+            if fallback != "deactivate":
+                raise ValueError("First installation permits only deactivation")
+            effect_on_failure = "unlink only the newly created entry"
+        else:
+            backup = retained(store, fallback)
+            if backup == target:
+                raise ValueError("Fallback must differ from proposed selection")
+            effect_on_failure = "restore " + backup.name
+            recovery = dict(target=backup.name, identity=identity(store / backup),
+                            fingerprint=backup.name.split("--")[1])
+        recovery.update(mode="conditional", attempts=1, effect=effect_on_failure,
+                        condition="Confirmed guide or route defect in unchanged selected bytes",
+                        stop="Hold on interference, revocation, interruption or uncertainty",
+                        evidence="Retain an exclusive attempt record in the private store")
     proposed = dict(mode="development" if dev_link else "snapshot", target=str(target))
     plan = dict(schema=1, action=action, destination=str(home), home=identity(home),
                 source=str(source), version=version, revision=commit, fingerprint=fingerprint,
@@ -176,6 +201,13 @@ def display(value: str) -> str:
     return json.dumps(value)
 
 
+def recovery_summary(recovery: dict) -> str:
+    if recovery["mode"] == "manual":
+        return f'Manual recovery {recovery["target"] or "first install"}'
+    return "\n".join(["Separate approval required for one attempt to " + recovery["effect"],
+                      recovery["condition"], recovery["stop"], recovery["evidence"]])
+
+
 def summary(plan: dict) -> str:
     old = plan["prior"]
     return "\n".join([
@@ -184,6 +216,6 @@ def summary(plan: dict) -> str:
         f'Content SHA-256 {plan["fingerprint"]}',
         f'Current {old["mode"]} {display(old.get("target", ""))} {old.get("health", "")}'.rstrip(),
         f'Proposed {plan["proposed"]["mode"]} {display(plan["proposed"]["target"])}',
-        plan["effect"], plan["preserve"], f'Manual recovery {plan["recovery"]["target"] or "first install"}',
+        plan["effect"], plan["preserve"], recovery_summary(plan["recovery"]),
         f'Preview ID {plan["preview_id"]}',
     ])

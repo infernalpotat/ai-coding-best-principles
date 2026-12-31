@@ -23,7 +23,7 @@ class CheckTests(unittest.TestCase):
         valid = {"num_statements": 10, "covered_lines": 10,
                  "num_branches": 2, "covered_branches": 2}
         entries = {f"scripts/{name}.py": {"summary": valid}
-                   for name in ("bundle", "preview", "deploy", "install", "update", "rollback")}
+                   for name in ("bundle", "preview", "recovery", "deploy", "install", "update", "rollback")}
         for counts in ({"num_branches": 0, "covered_branches": 0},
                        {"num_statements": 0, "covered_lines": 0},
                        {"covered_lines": 11}, {"covered_branches": 3},
@@ -39,7 +39,7 @@ class CheckTests(unittest.TestCase):
         summary = {"num_statements": 100, "covered_lines": 95,
                    "num_branches": 10, "covered_branches": 9}
         entries = {f"scripts/{name}.py": {"summary": summary}
-                   for name in ("bundle", "preview", "deploy", "install", "update", "rollback")}
+                   for name in ("bundle", "preview", "recovery", "deploy", "install", "update", "rollback")}
         check_coverage(entries)
         for metric in ("covered_lines", "covered_branches"):
             entries["scripts/deploy.py"] = {"summary": {**summary, metric: summary[metric] - 1}}

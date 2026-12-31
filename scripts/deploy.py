@@ -8,7 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from bundle import contents, digest, read_bundle
-from preview import ENTRY, STORE, describe, identity, summary, validate_entry
+from preview import ENTRY, STORE, describe, identity, summary
+from recovery import finish
 
 
 @contextmanager
@@ -54,7 +55,7 @@ def activate(store: Path, target: Path, check) -> list[int]:
         return owned
 
 
-def bootstrap(home: Path, plan: dict, files: dict, check) -> list[int]:
+def bootstrap(home: Path, plan: dict, files: dict, check) -> tuple[list[int], dict]:
     with TemporaryDirectory(dir=home) as tmp:
         staged = Path(tmp) / STORE
         staged.mkdir(mode=0o700)
@@ -62,38 +63,34 @@ def bootstrap(home: Path, plan: dict, files: dict, check) -> list[int]:
         owned = activate(staged, target, check)
         dest = home / STORE
         check()
+        entry = Path(tmp) / "entry"
+        entry.symlink_to(ENTRY)
+        created = dict(entry=identity(entry), store=identity(staged))
         staged.rename(dest)
         try:
-            (home / "AGENTS.md").symlink_to(ENTRY)
+            os.link(entry, home / "AGENTS.md", follow_symlinks=False)
         except OSError:
             dest.rename(staged)
             raise
-        return owned
-
-
-def verify_switch(home: Path, root: Path, plan: dict, owned: list[int]) -> None:
-    validate_entry(home, root / "global", "rollback")
-    current = home / STORE / "current"
-    target = Path(plan["proposed"]["target"])
-    if identity(current) != owned or current.readlink() != target:
-        raise ValueError("Selection changed unexpectedly. Inspect installation")
-    if digest(contents(current.parent / target)) != plan["fingerprint"]:
-        raise ValueError("Active content changed. Inspect installation")
+        return owned, created
 
 
 def run(action: str, home: Path, root: Path, *, apply: str | None = None,
         version: str = "", dev_link: bool = False, recovery_version: str = "",
-        from_link: Path | None = None) -> dict:
+        from_link: Path | None = None, fallback: str = "",
+        approve_recovery: bool = False) -> dict:
     """Recompute the entire preview while locked, including just before switching."""
     root = root.resolve()
     store = home / STORE
 
     def preview():
         return describe(action, home, root, version=version, dev_link=dev_link,
-                        recovery_version=recovery_version, from_link=from_link)
+                        recovery_version=recovery_version, from_link=from_link, fallback=fallback)
 
     with locked_home(home, root / "global"):
         plan = preview()
+        if approve_recovery != bool(fallback and apply):
+            raise ValueError("Use --approve-recovery only with a separately approved fallback on apply")
         if apply is None:
             return plan
         if apply != plan["preview_id"]:
@@ -109,13 +106,14 @@ def run(action: str, home: Path, root: Path, *, apply: str | None = None,
                 raise ValueError("Conditions changed. Preview again and renew approval")
 
         if action == "install":
-            owned = bootstrap(home, plan, read_bundle(root), recheck)
+            owned, expected = bootstrap(home, plan, read_bundle(root), recheck)
         else:
+            expected = plan["prior"]
             target = Path(plan["proposed"]["target"])
             if copying:
                 stage(store, plan, read_bundle(root))
             owned = activate(store, target, recheck)
-        verify_switch(home, root, plan, owned)
+        finish(home, plan, expected, owned, activate, approve_recovery)
         return plan
 
 
@@ -128,6 +126,8 @@ def main(action: str) -> None:
     parser.add_argument("--apply", metavar="PREVIEW_ID", nargs="?", const="",
                         help="Pass the separately approved preview ID")
     parser.add_argument("--json", action="store_true", help="Print the complete operation as JSON")
+    parser.add_argument("--fallback", default="", help="Preview one recovery version or deactivate")
+    parser.add_argument("--approve-recovery", action="store_true", help="Confirm separate approval")
     if action != "install":
         parser.add_argument("--from-link", type=Path, help="Confirm an existing absolute global path")
     if action == "rollback":
@@ -144,4 +144,4 @@ def main(action: str) -> None:
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     outcome = "Applied" if args["apply"] else "Preview"
-    print(json.dumps(dict(message, outcome=outcome)) if structured else outcome + "\\n" + summary(message))
+    print(json.dumps(dict(message, outcome=outcome)) if structured else outcome + "\n" + summary(message))
