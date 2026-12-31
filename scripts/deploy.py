@@ -82,13 +82,15 @@ def verify_switch(home: Path, root: Path, plan: dict, owned: list[int]) -> None:
 
 
 def run(action: str, home: Path, root: Path, *, apply: str | None = None,
-        version: str = "", dev_link: bool = False) -> dict:
+        version: str = "", dev_link: bool = False, recovery_version: str = "",
+        from_link: Path | None = None) -> dict:
     """Recompute the entire preview while locked, including just before switching."""
     root = root.resolve()
     store = home / STORE
 
     def preview():
-        return describe(action, home, root, version=version, dev_link=dev_link)
+        return describe(action, home, root, version=version, dev_link=dev_link,
+                        recovery_version=recovery_version, from_link=from_link)
 
     with locked_home(home, root / "global"):
         plan = preview()
@@ -126,9 +128,12 @@ def main(action: str) -> None:
     parser.add_argument("--apply", metavar="PREVIEW_ID", nargs="?", const="",
                         help="Pass the separately approved preview ID")
     parser.add_argument("--json", action="store_true", help="Print the complete operation as JSON")
+    if action != "install":
+        parser.add_argument("--from-link", type=Path, help="Confirm an existing absolute global path")
     if action == "rollback":
         parser.add_argument("--version", required=True, help="Retained major.minor.patch")
     if action == "update":
+        parser.add_argument("--recovery-version", help="Select independent retained recovery")
         parser.add_argument("--dev-link", action="store_true", help="Expose all live source edits")
     args = vars(parser.parse_args())
     if args["apply"] == "":

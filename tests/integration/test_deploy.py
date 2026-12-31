@@ -441,3 +441,62 @@ class DeploymentTests(unittest.TestCase):
         with patch("deploy.read_bundle", return_value={}), self.assertRaises(ValueError):
             self.install()
         self.assertFalse(list(self.home.iterdir()))
+
+    def test_recovery_requires_independent_files(self):
+        self.install()
+        os.link(self.guide.resolve(), self.home / "shared")
+        with self.assertRaises(ValueError):
+            self.command("update", dev_link=True)
+        self.assertEqual(self.guide.read_text(), self.source.read_text())
+
+    def test_linked_update_selects_verified_recovery(self):
+        self.install()
+        first = self.current.resolve()
+        self.upgrade()
+        second = self.current.resolve()
+        self.command("update", dev_link=True)
+        (self.repo / "VERSION").write_text("0.3.0")
+        with self.assertRaisesRegex(ValueError, "recovery-version"):
+            run("update", self.home, self.repo)
+        plan = run("update", self.home, self.repo, recovery_version=INITIAL_VERSION)
+        self.assertEqual(plan["recovery"]["target"], first.name)
+        (first / "AGENTS.md").write_text("corrupted")
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, recovery_version=INITIAL_VERSION,
+                apply=plan["preview_id"])
+        self.assertEqual(self.guide.resolve(), self.source)
+        self.command("update", recovery_version="0.2.0")
+        self.assertTrue(second.exists())
+
+    def test_link_with_no_independent_recovery_is_held(self):
+        self.install()
+        retained = self.current.resolve()
+        self.command("update", dev_link=True)
+        retained.rename(self.home / "removed")
+        (self.repo / "VERSION").write_text("0.2.0")
+        with self.assertRaises(ValueError):
+            self.command("update")
+
+    def test_broken_link_recovery_from_new_checkout(self):
+        self.install()
+        self.command("update", dev_link=True)
+        old = self.source.parent
+        self.repo = self.repo.rename(self.repo.parent / "moved")
+        with self.assertRaises(ValueError):
+            self.rollback()
+        self.command("rollback", version=INITIAL_VERSION, from_link=old)
+        self.assertTrue(self.guide.is_file())
+        self.assertFalse(old.exists())
+
+    def test_recovery_selection_and_old_path_limits(self):
+        for options in (dict(from_link=self.source.parent), dict(recovery_version="0.2.0")):
+            with self.assertRaises(ValueError):
+                run("install", self.home, self.repo, **options)
+        self.install()
+        for path in (Path("global"), self.source.parent):
+            with self.assertRaises(ValueError):
+                run("rollback", self.home, self.repo, version=INITIAL_VERSION, from_link=path)
+        self.command("update", dev_link=True)
+        (self.repo / "VERSION").write_text("0.2.0")
+        self.command("update")
+        self.assertIn("0.2.0", self.current.readlink().name)

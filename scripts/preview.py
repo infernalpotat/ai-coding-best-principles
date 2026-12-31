@@ -30,7 +30,7 @@ def validate_entry(home: Path, source: Path, action: str) -> str | None:
     if not current.is_symlink():
         raise ValueError("No managed active pointer")
     target = current.readlink()
-    if target == source:
+    if target == source and target.is_absolute() and target.name == "global":
         return None  # Explicit development link, possibly no longer available.
     match = SNAPSHOT.fullmatch(str(target))
     if not match:
@@ -49,9 +49,31 @@ def retained(store: Path, version: str) -> Path:
         raise ValueError("Expected exactly one retained copy of that version")
     path = candidates[0]
     match = SNAPSHOT.fullmatch(path.name)
-    if not match or digest(contents(path)) != match[2]:
+    files = contents(path)
+    if (not match or not files.get("AGENTS.md") or digest(files) != match[2]
+            or any((path / name).stat().st_nlink != 1 for name in files)):
         raise ValueError("Retained snapshot failed integrity check")
     return Path(path.name)
+
+
+def recovery_copy(store: Path, action: str, prior: dict, selected: str, target: Path) -> dict:
+    """A link cannot serve as its own recovery copy. Rollback verifies its destination."""
+    if action == "install":
+        return {"mode": "manual", "target": None}
+    if action == "rollback":
+        copy = target
+    elif prior["version"]:
+        copy = retained(store, selected or prior["version"])
+    else:
+        if not selected:
+            candidates = [m[1] for p in store.iterdir() if p.name != str(target)
+                          and (m := SNAPSHOT.fullmatch(p.name))]
+            if len(candidates) != 1:
+                raise ValueError("Inspect retained copies and specify --recovery-version")
+            selected = candidates[0]
+        copy = retained(store, selected)
+    return dict(mode="manual", target=copy.name, fingerprint=copy.name.split("--")[1],
+                identity=identity(store / copy))
 
 
 def revision(root: Path) -> str | None:
@@ -98,12 +120,22 @@ def prior_state(home: Path, action: str, source: Path) -> dict:
 
 
 def describe(action: str, home: Path, root: Path, *, version: str = "",
-             dev_link: bool = False) -> dict:
+             dev_link: bool = False, recovery_version: str = "",
+             from_link: Path | None = None) -> dict:
     if action not in {"install", "update", "rollback"} or (dev_link and action != "update"):
         raise ValueError("Invalid deployment mode")
     root = root.resolve()
     source, store = root / "global", home / STORE
-    prior = prior_state(home, action, source)
+    if recovery_version and action != "update":
+        raise ValueError("Recovery selection requires an update")
+    if from_link is not None:
+        if action == "install":
+            raise ValueError("Specify the exact existing development link")
+        if not from_link.is_absolute() or from_link.name != "global" or from_link.resolve() != from_link:
+            raise ValueError("Expected a direct absolute development path")
+    prior = prior_state(home, action, from_link or source)
+    if from_link and prior["mode"] != "development":
+        raise ValueError("Expected an active development link")
     if action == "rollback":
         target = retained(store, version)
         source = store / target
@@ -130,10 +162,11 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
                 if retained(store, version) != target:
                     raise ValueError("Version already used for different content")
                 effect = "select retained snapshot"
+    recovery = recovery_copy(store, action, prior, recovery_version, target)
     proposed = dict(mode="development" if dev_link else "snapshot", target=str(target))
     plan = dict(schema=1, action=action, destination=str(home), home=identity(home),
                 source=str(source), version=version, revision=commit, fingerprint=fingerprint,
-                prior=prior, proposed=proposed, effect=effect, recovery="manual",
+                prior=prior, proposed=proposed, effect=effect, recovery=recovery,
                 preserve="Keep configuration, unrelated files and retained snapshots")
     canonical = json.dumps(plan, sort_keys=True, separators=(",", ":"))
     return {**plan, "preview_id": hashlib.sha256(canonical.encode()).hexdigest()}
@@ -151,6 +184,6 @@ def summary(plan: dict) -> str:
         f'Content SHA-256 {plan["fingerprint"]}',
         f'Current {old["mode"]} {display(old.get("target", ""))} {old.get("health", "")}'.rstrip(),
         f'Proposed {plan["proposed"]["mode"]} {display(plan["proposed"]["target"])}',
-        plan["effect"], plan["preserve"], f'Recovery {plan["recovery"]}',
+        plan["effect"], plan["preserve"], f'Manual recovery {plan["recovery"]["target"] or "first install"}',
         f'Preview ID {plan["preview_id"]}',
     ])
