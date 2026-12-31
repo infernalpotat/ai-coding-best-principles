@@ -4,7 +4,7 @@ Before completion, handoff or integration, review the complete candidate diff in
 
 ## Independent review
 
-For substantial changes and PRs require an independent AI review where supported and authorised. Complete required independent review before review readiness. Disclose limitations. Provide original requirements, acceptance criteria, applicable standards and access to relevant changes and tests. Inspect independently of the implementer’s account. Reviewers cannot grant human approval. Keep review read-only unless edits are separately authorised. Never infer scope expansion or permission to transmit private data.
+Before handoff or review readiness require independent AI review for substantial changes and PRs where supported and authorised. Disclose limitations. Provide original requirements, acceptance criteria, applicable standards and access to relevant changes and tests. Inspect independently of the implementer’s account. Reviewers cannot grant human approval. Keep review read-only unless edits are separately authorised. Never infer scope expansion or permission to transmit private data.
 
 | Severity | Response |
 |---|---|

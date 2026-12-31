@@ -18,16 +18,15 @@ For prose-only edits, check affected documentation and structure. Verify behavio
 
 ## Establish readiness
 
-Map each obligation to actual checks, prerequisites, responsible reviewer and evidence in the local [verification strategy](../../templates/TESTING.md). Inspect and reuse existing mechanisms. Map affected work first, expand for substantial development and update with tool, platform or workflow changes. Prefer concise summaries with accessible diagnostics.
+Map obligations to actual checks, prerequisites, reviewers and evidence in the local [verification strategy](../../templates/TESTING.md). Inspect and reuse suitable checks. Expand beyond affected work for substantial development. Recheck at milestones and releases, on discrepancies and after changes to checks, architecture, critical components, dependencies, platforms, tools or workflows. Prefer concise summaries with accessible diagnostics.
 
-- Separate local, remote, specialised, AI, independent and human methods from status and provenance. Record passed, failed, pending, blocked, unavailable or inconclusive. Justify non-applicability with evidence.
-- Distinguish deliberate scope limits from unexpected skips. Investigate discrepancies, conflicting reports and unreliable automation. A successful command covers only demonstrated outcomes.
-- Seek equivalent evidence for missing checks. Otherwise report incomplete or blocked verification. Show each permitted approved exception separately with original result, authority, scope, conditions and expiry. Never mark unperformed checks passed.
-- Before readiness verify all required outcomes for the candidate, including required independent review. Require fresh human integration approval separately.
+- Separate method (local, remote, specialised, AI, independent, human) and provenance from result (passed, failed, pending, blocked, unavailable, inconclusive). Evidence must justify non-applicability.
+- Distinguish planned exclusions from unexpected skips. Investigate skips and resolve conflicting reports. Command success alone cannot establish readiness. Meet candidate obligations including required independent review. Human integration approval remains separate.
+- Seek equivalent evidence for missing checks. Otherwise report incomplete or blocked verification. Show approved exceptions beside the original result with authority, scope, conditions and expiry. Never pass unperformed checks.
 
 ## Evidence reuse
 
-Cite reused evidence by successful run and verified inputs. Require materially equivalent source, tests, fixtures, commands, flags, tools, CI workflows, dependencies, configuration, build inputs and environment. Reject unknown provenance. On relevant changes or contrary evidence invalidate and rerun affected checks. Distinguish reuse from reruns and local from CI results. Disclose skipped, incomplete and unavailable checks and seek alternatives.
+Cite successful runs. Verify provenance and materially equivalent source revisions, tests, fixtures, commands, flags, tools, workflows, dependencies, configuration, build inputs and environment. Rerun affected checks on uncertainty, change or contrary evidence. Identify fresh, reused, local and CI results and disclose all gaps.
 
 Record baselines before substantial edits. Keep new projects warning-free and introduce no warnings elsewhere. Investigate intermittent and environmental failures. Fix related issues and substantiate unrelated findings.
 
@@ -47,10 +46,10 @@ Measure each critical component. Verify critical behaviours, invariants and fail
 
 ## Coverage baselines
 
-- Establish verified references on adoption where practical. Compare each metric separately across components, existing and changed code, and overall. Recommended targets guide improvement. Mandatory floors bind independently. Obtain approval before changing any mandatory threshold or weakening exclusions or controls.
-- Keep experimental results separate and feature gains provisional. At verified integration milestones autonomously advance comparable improved references. Retain release measurements. Never reset from failed, incomplete, manipulated or unexplained results.
-- Investigate individual and cumulative declines, even with aggregate gains. Check newly exposed paths and verify behaviour even when percentages hold. Restore lost protection or seek permitted exceptions. For obsolete code removal verify authority and retained regressions. Document reasons for declines.
-- After refactoring or tool changes verify comparability. Preserve history and explain corrections. Start a distinct series if necessary. Never lower a reference merely to pass.
+- Establish verified references on adoption where practical. Compare each metric separately by component and overall. Assess changed code against targets. Compare only equivalent scopes. Obtain approval before changing mandatory thresholds or weakening controls, including exclusions.
+- Keep experiments separate and feature results provisional. Advance improved references autonomously at verified comparable integrations. Retain release measurements. Reject incomplete, failed, manipulated or unexplained inputs.
+- Investigate individual and cumulative declines despite other gains. Check behaviour even at unchanged coverage. Verify authority and retained protection for obsolete code removal. Restore losses or seek permitted exceptions.
+- Verify comparability after refactoring or tool changes. Start a distinct series if needed. Preserve history, explain declines and corrections and consult before adopting a consequential or uncertain lower reference.
 
 ## Controls
 

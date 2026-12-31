@@ -10,7 +10,7 @@
 |---|---|---|---|
 | {milestone, specialist duty} | {command or procedure, prerequisites, scope} | {local, CI, platform, independent or human} | {revision, inputs, fresh or reused results, gaps} |
 
-{Map applicable Focused, Quick, Standard, Full and Extended outcomes. Identify the automated Standard entry point. Recheck mappings on tool, environment and workflow changes. Distinguish intentional exclusions, unexpected skips and conflicting evidence. Keep underlying results separate from justified non-applicability, exceptions and overall readiness.}
+{Map applicable Focused, Quick, Standard, Full and Extended outcomes. Identify the automated Standard entry point. Recheck mappings at milestones, releases, discrepancies and changes to checks, architecture, critical components, dependencies, tools, environments or workflows. Distinguish intentional exclusions, unexpected skips and conflicting evidence. Keep underlying results separate from justified non-applicability, exceptions and overall readiness.}
 
 ## Risk and coverage
 

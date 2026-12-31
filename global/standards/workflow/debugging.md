@@ -16,7 +16,7 @@ Track one cumulative history per defect across agents, sessions, branches, renam
 | Reading, research, logs, instrumentation, reproduction tests and diagnostic probes | No attempt unless trying a correction. Judge intent even when labelled diagnostic. |
 | Fix, replacement, test repair, workaround or corrective rollback | Count each unsuccessful solution once, including regressions. Coordinated edits form one solution. |
 | Undoing failed work or repeating unchanged checks | No additional attempt. Preserve prior failures. |
-| Interrupted check or unrelated environment failure | Keep pending verification distinct from confirmed failure. |
+| Interrupted check or unrelated environment failure | Keep pending verification distinct from confirmed failure. Resolve it before replacing the solution or consult if blocked, even with starts left. |
 
 | Trigger | Required action |
 |---|---|

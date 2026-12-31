@@ -1125,7 +1125,7 @@
     "id": "VER-003",
     "situation": "A workflow moves a required check out of the local runner.",
     "expected": "Recheck actual capabilities, update the mapping and verify the replacement.",
-    "evidence": "workflow changes"
+    "evidence": "changes to checks"
   },
   {
     "id": "VER-003",
@@ -1210,5 +1210,23 @@
     "situation": "No template fits a required local document.",
     "expected": "Write it using project conventions without creating a new global template.",
     "evidence": "If none fits"
+  },
+  {
+    "id": "VER-002",
+    "situation": "An instrument change suggests a lower reference and the effect on protection is uncertain.",
+    "expected": "Document the evidence and consult before adopting the lower baseline. Do not alter mandatory floors.",
+    "evidence": "lower reference"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A release adds a critical subsystem without changing the runner.",
+    "expected": "Recheck the map and cover its independent obligations before claiming readiness.",
+    "evidence": "critical components"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Verification stalls on the first of three approved extra solutions.",
+    "expected": "Record one start, two remaining, no new confirmed failure. Resolve pending evidence before replacing the solution or consult if blocked.",
+    "evidence": "before replacing"
   }
 ]

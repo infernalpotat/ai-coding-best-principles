@@ -170,7 +170,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | VER-001 | Require critical 95% line and 90% branch coverage where applicable, plus all critical behaviours or explicit exception. |
-| VER-002 | Recommend 90% line and 85% branch on changes. Compare separate metrics and components, advance comparable milestone references and preserve historical evidence. Require approval for mandatory threshold changes. Verify empty scope. |
+| VER-002 | Recommend 90% line and 85% branch on changes. Advance comparable milestone references independently. Preserve history. Consult on consequential or uncertain reductions and obtain approval for mandatory threshold changes. Verify empty scope. |
 | VER-003 | Map five verification levels to actual checks, reviews, statuses and evidence. Maintain one automated Standard entry for substantial projects. Draft after checkpoint and commit checks. Require Full or equivalent verified CI and applicable independent review for readiness. Keep new projects warning-free and add no warnings elsewhere. |
 | VER-004 | Establish baselines and prohibit gaming. Reuse only attributable, still-valid successes. Rerun affected checks, disclose reused and missing evidence and justify alternatives. |
 
@@ -194,7 +194,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | BUG-001 | Use competing hypotheses and controlled probes. Require evidence for fixes, confirm non-trivial causes, test related regressions and disclose containment or uncertainty. |
-| BUG-002 | Count failed solutions across agents and sessions. Reassess at three and consult at six, earlier on stalling or rising risk. Preserve read-only restrictions pending approval. Track continuation starts, limits and outstanding verification separately. |
+| BUG-002 | Count failed solutions across agents and sessions. Reassess at three and consult at six, earlier on stalling or rising risk. Preserve read-only restrictions pending approval. Track bounded starts separately. Resolve pending results before replacing fixes or consult if blocked. |
 
 ## [Documentation](../global/standards/workflow/documentation.md)
 
@@ -235,7 +235,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 
 | ID | Approved outcome |
 |---|---|
-| LIN-001 | Default to Linux. Respect XDG discovery, secure runtime requirements, explicit storage choices and justified exceptions. Isolate tools and approve global user installs. Scope portability, packaging and native verification to targets. |
+| LIN-001 | Default to Linux. Respect XDG discovery, secure runtime requirements, explicit storage choices and justified exceptions. Isolate tools and obtain approval for global user installs. Scope portability, packaging and native verification to targets. |
 
 ## [Library governance](../docs/GOVERNANCE.md)
 
