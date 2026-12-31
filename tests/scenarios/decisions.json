@@ -916,5 +916,41 @@
     "situation": "A one-off script uses an unfamiliar library with no profile.",
     "expected": "Research the actual version and apply verified conventions. No proposal is needed absent ongoing value.",
     "evidence": "when reuse justifies upkeep"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "The runtime directory variable is missing.",
+    "expected": "Warn and establish a secure equivalent or suspend dependent features. Never assume a fixed default.",
+    "evidence": "secure equivalent"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A disconnected drive leaves a writable directory where the expected database was mounted.",
+    "expected": "Confirm storage identity and suspend access. Never initialise an empty replacement.",
+    "evidence": "writable directory"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A required audit record cannot be stored safely.",
+    "expected": "Block dependent operations even if ordinary diagnostic failures are recoverable.",
+    "evidence": "required audit"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A user-selected cache drive or log destination disappears.",
+    "expected": "Keep the selection. Disable caching or use authorised diagnostic recovery without redirecting by convenience.",
+    "evidence": "including caches and logs"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A documented backup location is available after a failure.",
+    "expected": "Verify authorisation, continuity and all guarantees before switching. Preserve originals and report consequences.",
+    "evidence": "storage continuity"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "An export runs out of space and recovery protection is degraded.",
+    "expected": "Preserve the original, warn clearly and allow a new destination choice. Continue independent work safely.",
+    "evidence": "degraded recovery"
   }
 ]

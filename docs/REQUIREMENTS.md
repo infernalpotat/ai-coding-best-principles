@@ -104,7 +104,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | CONF-001 | Coordinate resolution centrally with domain-owned schemas. Separate preferences, state and derived data. Restrict mutable globals. Prefer immutable snapshots. Validate combinations and apply changes atomically, keeping valid state on failure. |
-| CONF-002 | Approve new user-facing settings and architecturally significant hot reload. Distinguish absence, disablement and invalid overrides. Reject consequential errors. Allow only documented safe fallbacks, show effective values and sources with secrets redacted, isolate environments and keep overrides transient. |
+| CONF-002 | Approve new user-facing options and significant hot reload. Distinguish absence, disablement and invalid overrides. Reject consequential errors. Preserve explicit destinations and storage continuity. Require authorised safe fallback, isolated environments, transient overrides and redacted effective settings and origins. |
 | CONF-003 | Version evolving persistent schemas independently. Incrementally validate lossless migrations, preserve originals and unknown fields, approve retirement. |
 
 ## [Dependency lifecycle](../global/standards/engineering/dependencies.md)
@@ -235,7 +235,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 
 | ID | Approved outcome |
 |---|---|
-| LIN-001 | Default to Linux. Respect XDG with justified exceptions, isolate tools and obtain approval for global user installs. Scope portability, packaging and native verification to project targets. |
+| LIN-001 | Default to Linux. Respect XDG discovery, secure runtime requirements, explicit storage choices and justified exceptions. Isolate tools and approve global user installs. Scope portability, packaging and native verification to targets. |
 
 ## [Library governance](../docs/GOVERNANCE.md)
 

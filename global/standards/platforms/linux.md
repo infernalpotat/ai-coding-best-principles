@@ -26,7 +26,7 @@ Prefer, in order, compatible project tooling, project-local dependencies and iso
 
 ## Storage and recovery
 
-Follow the [XDG specification](https://specifications.freedesktop.org/basedir/latest/) for applicable applications. Honour configured absolute locations. Ignore relative values. Use defaults for missing or empty settings where defined. Document justified exceptions for portable or sandboxed applications, framework constraints or explicit user choices.
+Follow the [XDG specification](https://specifications.freedesktop.org/basedir/latest/) for applicable applications. Honour configured absolute locations. Ignore relative values with appropriate diagnostics. Use defined defaults for absent or empty settings without routine warnings. These discovery rules do not override [explicit storage choices](../engineering/configuration.md). Document justified exceptions for portable or sandboxed applications, framework constraints or explicit user choices.
 
 | Contents | Location | Default |
 |---|---|---|
@@ -34,7 +34,7 @@ Follow the [XDG specification](https://specifications.freedesktop.org/basedir/la
 | Persistent application data | XDG_DATA_HOME | ~/.local/share |
 | Logs, history and session state | XDG_STATE_HOME | ~/.local/state |
 | Regenerable cache only | XDG_CACHE_HOME | ~/.cache |
-| Sockets and runtime locks | XDG_RUNTIME_DIR | Environment-provided. Handle absence safely. |
+| Sockets and runtime locks | XDG_RUNTIME_DIR | No fixed default. If absent, warn and establish a secure equivalent with required ownership, access and lifetime guarantees or suspend dependent features. |
 | User executables | Approved user location | ~/.local/bin |
 | User documents | User-selected destination | Preserve the user's choice. |
 
