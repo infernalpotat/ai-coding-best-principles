@@ -4,7 +4,7 @@ Document one automated Standard entry point for substantial projects. Require re
 
 ## Minimum levels
 
-Map to relevant tools without requiring five commands. Honour all applicable minimums.
+Levels define outcomes. Combine all applicable milestone and specialist obligations. Commands can span levels.
 
 | Level | Checks | When |
 |---|---|---|
@@ -16,9 +16,17 @@ Map to relevant tools without requiring five commands. Honour all applicable min
 
 For prose-only edits, check affected documentation and structure. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.
 
+## Establish readiness
+
+Map obligations to actual checks, prerequisites, reviewers and evidence in the local [verification strategy](../../templates/TESTING.md). Inspect and reuse suitable checks. Expand beyond affected work for substantial development. Recheck at milestones and releases, on discrepancies and after changes to checks, architecture, critical components, dependencies, platforms, tools or workflows. Prefer concise summaries with accessible diagnostics.
+
+- Separate method (local, remote, specialised, AI, independent, human) and provenance from result (passed, failed, pending, blocked, unavailable, inconclusive). Evidence must justify non-applicability.
+- Distinguish planned exclusions from unexpected skips. Investigate skips and resolve conflicting reports. Command success alone cannot establish readiness. Meet candidate obligations including required independent review. Human integration approval remains separate.
+- Seek equivalent evidence for missing checks. Otherwise report incomplete or blocked verification. Show approved exceptions beside the original result with authority, scope, conditions and expiry. Never pass unperformed checks.
+
 ## Evidence reuse
 
-Cite reused evidence by successful run and verified inputs. Require materially equivalent source, tests, fixtures, commands, flags, tools, CI workflows, dependencies, configuration, build inputs and environment. Reject unknown provenance. On relevant changes or contrary evidence invalidate and rerun affected checks. Distinguish reuse from reruns and local from CI results. Disclose skipped, incomplete and unavailable checks and seek alternatives.
+Cite successful runs. Verify provenance and materially equivalent source revisions, tests, fixtures, commands, flags, tools, workflows, dependencies, configuration, build inputs and environment. Rerun affected checks on uncertainty, change or contrary evidence. Identify fresh, reused, local and CI results and disclose all gaps.
 
 Record baselines before substantial edits. Keep new projects warning-free and introduce no warnings elsewhere. Investigate intermittent and environmental failures. Fix related issues and substantiate unrelated findings.
 
@@ -34,11 +42,18 @@ Record baselines before substantial edits. Keep new projects warning-free and in
 | Changed code | ≥90% | ≥85% | Recommended |
 | Presentation | Contextual | Contextual | Demonstrate behaviour and appearance |
 
-Measure each critical component. Verify critical behaviours, invariants and failures, prioritising persistence, recovery, destructive paths, migrations, sensitive boundaries and compatibility. Use alternative evidence for hardware or unmeasurable behaviour. Obtain approval and track debt before leaving critical gaps. Justify any legacy baseline decline including obsolete code removal.
+Measure each critical component. Verify critical behaviours, invariants and failures, prioritising persistence, recovery, destructive paths, migrations, sensitive boundaries and compatibility. Use alternative evidence for hardware or unmeasurable behaviour. Obtain approval and track debt before leaving critical gaps. Automate reliable measurement, comparison and enforcement. Only verified empty eligible scope is inapplicable. Never score it as 100%. Investigate unexpected emptiness. Missing or unavailable measurements remain unverified.
+
+## Coverage baselines
+
+- Establish verified references on adoption where practical. Compare each metric separately by component and overall. Assess changed code against targets. Compare only equivalent scopes. Obtain approval before changing mandatory thresholds or weakening controls, including exclusions.
+- Keep experiments separate and feature results provisional. Advance improved references autonomously at verified comparable integrations. Retain release measurements. Reject incomplete, failed, manipulated or unexplained inputs.
+- Investigate individual and cumulative declines despite other gains. Check behaviour even at unchanged coverage. Verify authority and retained protection for obsolete code removal. Restore losses or seek permitted exceptions.
+- Verify comparability after refactoring or tool changes. Start a distinct series if needed. Preserve history, explain declines and corrections and consult before adopting a consequential or uncertain lower reference.
 
 ## Controls
 
-Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Weakening controls, broad suppression, security exceptions or changing mandatory thresholds needs approval. Record commands, environment, counts, comparisons and unverified scope in the plan.
+Enforce approved profile thresholds, visibility, cycles, SLOC and complexity checks where reliable. Never manipulate denominators, split files arbitrarily, hide tests, expose private details, inflate assertions or bypass hooks. Disclose narrow justified ordinary exceptions. Obtain approval for broad suppression and security exceptions. Verify [security mitigations](../engineering/security.md) and any exception’s continued validity. Record commands, environment, counts, comparisons and unverified scope in the plan.
 
 ## Related guidance
 

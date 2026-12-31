@@ -39,7 +39,7 @@ Reconcile stabilisation and hotfix changes into develop under normal review and 
 - Prefer reproducible, controlled builds with lockfiles. Record source revision, environment, build steps and artifact identities. Inspect contents for unintended files and secrets. Generate checksums for distribution. Use approved signing infrastructure. Never create signing identities or expand access independently.
 - Prepare [release notes](../../templates/RELEASE_NOTES.md) from verified Git history, actual changes and local records. Explain user consequences and required actions. Omit irrelevant or sensitive details. Keep history in Git without a separate changelog.
 
-Block on failed mandatory checks, critical defects, unacceptable security or integrity risks, missing approvals, unapproved debt, unverified consequential migrations, version mismatch, untraceable artifacts or unresolved automation effects. Disclose other limitations for assessment and required acceptance.
+Keep [narrow corrective interventions](../engineering/security.md) separate from ordinary delivery. Never treat partial containment as release clearance. Block on failed mandatory checks, critical defects, unacceptable security or integrity risks, missing approvals, unapproved debt, unverified consequential migrations, version mismatch, untraceable artifacts or unresolved automation effects. Disclose other limitations for assessment and required acceptance.
 
 ## Separate decisions
 

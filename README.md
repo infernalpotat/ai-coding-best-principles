@@ -7,7 +7,7 @@ The [communication guide](global/standards/workflow/communication.md) helps agen
 ## Review the implementation
 
 1. Start with the [requirements index](docs/REQUIREMENTS.md). Each group of decisions links to its detailed rule. Use the IDs to follow a decision through review.
-2. Read the [implementation plan](docs/plans/PLAN-0001.md) for the six checkpoints, evidence and remaining limits.
+2. For council changes, read the relevant phase of [PLAN-0002](docs/plans/PLAN-0002.md). Consult [PLAN-0001](docs/plans/PLAN-0001.md) only for historical evidence.
 3. Check the approval table in the [global guide](global/AGENTS.md). For example, follow `DEBT-001` to the [technical debt standard](global/standards/quality/technical-debt.md) and the [project record template](global/templates/TECH_DEBT.md). Accepting one compromise gives no permission to expand it.
 
 ## What belongs where

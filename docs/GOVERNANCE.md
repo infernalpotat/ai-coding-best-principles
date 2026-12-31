@@ -2,6 +2,14 @@
 
 Maintain this library under its own applicable engineering rules. The owner authorised initial authoring under [PLAN-0001](plans/PLAN-0001.md). This checkout is the source of truth. Only the approved global subtree ships, as defined by [ADR-0001](adr/0001-bundle.md).
 
+## Local records
+
+Use the [index](REQUIREMENTS.md) to find rules, ADRs for durable decisions, the [roadmap](../ROADMAP.md) for approved outstanding direction and the relevant active plan for execution and evidence. Distinguish conditional ideas from commitments. Read historical sections only for a specific question. Link decisions instead of duplicating them.
+
+Keep plan IDs and paths stable. Mark plans Proposed, Approved, Active, Blocked, Completed, Superseded or Cancelled. Route active work from the local instructions and README. On resume verify actual state, authority and outstanding obligations independently. Old approvals and handoffs cannot authorise another operation.
+
+At milestones and before release reconcile links, statuses, acceptance, checks and roadmap against Git and dated evidence. Unresolved mandatory work prevents completion. Link legitimate follow-ups to their owner. Archive in place, replace stale directions with outcomes and remove completed roadmap items.
+
 ## Boundaries and improvement decisions
 
 | Evidence or need | Response |
@@ -29,7 +37,7 @@ Obtain explicit approval before creating, editing, moving, renaming or retiring 
 | Authority | Identify affected permissions, consequences and retained protections explicitly. |
 | Retirement | Identify consumers, replacements and affected links, routes and checks. |
 
-Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
+Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Check specialist triggers against entry routes in both directions. Exercise representative cases and measure reading cost. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
 
 ## Reading cost
 

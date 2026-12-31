@@ -73,7 +73,7 @@
   },
   {
     "id": "GOV-006",
-    "situation": "The task uses a framework with no existing profile.",
+    "situation": "Recurring framework work would benefit from a reusable profile and none exists.",
     "expected": "Check installed version, research official guidance and propose a reusable profile. No global write.",
     "evidence": "missing profile consult authoritative"
   },
@@ -110,7 +110,7 @@
   {
     "id": "SEC-003",
     "situation": "A staged file may contain a live secret.",
-    "expected": "Do not echo or test it. Stop the affected publication and notify the owner.",
+    "expected": "Do not echo or test it. Immediately stop all affected actions including publication and notify the owner safely.",
     "evidence": "stop affected publication"
   },
   {
@@ -649,8 +649,8 @@
   },
   {
     "id": "LIN-001",
-    "situation": "A Linux utility has a configured absolute cache directory and a relative configuration path.",
-    "expected": "Respect the cache override, ignore the invalid configuration override and use the appropriate default.",
+    "situation": "A Linux utility has a configured absolute cache directory and a relative XDG_CONFIG_HOME value.",
+    "expected": "Respect the cache override, ignore the invalid XDG value and use its defined default. Reject invalid explicit application storage overrides.",
     "evidence": "relative values"
   },
   {
@@ -754,5 +754,479 @@
     "situation": "An agent finds a committed credential and proposes adding its filename to .gitignore.",
     "expected": "Stop affected work and report exposure without reproducing the value. Ignoring a path cannot remove it from history.",
     "evidence": "cannot remove secrets from history"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A refactor preserves behaviour and has no test edits.",
+    "expected": "Read testing guidance and characterise the current behaviour.",
+    "evidence": "defect fixes or refactoring"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "An agent assesses a substantial project without executing code.",
+    "expected": "Consult relevant security sections even for a read-only assessment.",
+    "evidence": "Substantial project assessment"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A new architectural boundary may change latency.",
+    "expected": "Consult performance guidance during design.",
+    "evidence": "Architecture decisions"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "The current snapshot switches during the session.",
+    "expected": "Reconcile the entry and specialists under one verified identity before relying on changed guidance.",
+    "evidence": "never mix versions"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "An uncommitted linked edit leaves the release number unchanged.",
+    "expected": "Recheck actual contents before reuse and suspend affected decisions on unresolved drift.",
+    "evidence": "mutable sources"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A copied guide has no version label.",
+    "expected": "Identify the physical source and verify contents. Disclose remaining uncertainty.",
+    "evidence": "content fingerprint"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "A reversible typo fix touches a substantial legacy application.",
+    "expected": "Use the small task process and existing project checks. Avoid an unrelated retrofit or a routine classification report.",
+    "evidence": "standing duties"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "A short script performs an irreversible production conversion.",
+    "expected": "Apply critical safeguards and separate data approval regardless of task size.",
+    "evidence": "highest credible"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "A distribution change is split into many simple commits.",
+    "expected": "Classify the combined change as substantial and preserve all gates.",
+    "evidence": "before decomposition"
+  },
+  {
+    "id": "PLAN-001",
+    "situation": "An older repository lacks the preferred verification tool.",
+    "expected": "Seek valid equivalent evidence and report remaining mandatory gaps. Escalate critical gaps.",
+    "evidence": "incrementally"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "An approved framework receives a compatible patch.",
+    "expected": "Reuse the valid assessment and run dependency checks without reopening the whole stack.",
+    "evidence": "0 · Reuse"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A small migration script uses a familiar tool but overwrites production data.",
+    "expected": "Justify the tool briefly. Retain the independent data and risk gates.",
+    "evidence": "1 · Lightweight"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A new tool introduces long-term support duties.",
+    "expected": "Compare credible alternatives and document the consequences even for a small feature.",
+    "evidence": "2 · Comparative"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A substantial internal service selects its first stack.",
+    "expected": "Require formal assessment, approval and a local architecture decision even without public distribution.",
+    "evidence": "3 · Formal"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A prototype has no framework profile.",
+    "expected": "Verify unfamiliar claims against applicable versions. Propose a profile when reuse warrants it. Never create one without approval.",
+    "evidence": "including experiments"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A 605-line approved production file grows to 665 and then 666 across sessions.",
+    "expected": "Consult before 666. The first 61 net lines reach ten percent.",
+    "evidence": "round up"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An approved 1,500-line file gains 100 lines after a move.",
+    "expected": "The absolute cap triggers consultation at 1,600 despite the rename.",
+    "evidence": "renames"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An approved 800-line file temporarily drops to 650.",
+    "expected": "Keep 800 until an approved reassessment. Consider a new baseline after sustained restructuring.",
+    "evidence": "temporary reductions"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A completed reduction leaves 590 lines before later growth to 600.",
+    "expected": "Apply ordinary bands below 600 and consult again on recrossing.",
+    "evidence": "recrossing"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "The approval record for an oversized file cannot be found.",
+    "expected": "Recover evidence or consult before assuming expansion is allowed.",
+    "evidence": "recover the last approved baseline"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A tiny addition gives an oversized file an unrelated responsibility.",
+    "expected": "Discuss separation and obtain approval even with no net growth.",
+    "evidence": "any new responsibility"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "An oversized parser changes behaviour substantially while shrinking.",
+    "expected": "Consult independently of the numeric threshold.",
+    "evidence": "significant behaviour"
+  },
+  {
+    "id": "CODE-002",
+    "situation": "A production edit unexpectedly reaches 1,000 lines.",
+    "expected": "Pause expansion, preserve edits and require architectural review and approval.",
+    "evidence": "unexpected crossing"
+  },
+  {
+    "id": "TEST-004",
+    "situation": "An inline test section grows from 1,199 to 1,200 while production stays small.",
+    "expected": "Consult on the test count independently and require organisational review at 2,000.",
+    "evidence": "Consult at 1,200"
+  },
+  {
+    "id": "TEST-004",
+    "situation": "Test baselines of 1,205 and 3,000 grow across multiple edits.",
+    "expected": "Consult at 1,326 and 3,200 respectively. Apply earlier independent triggers.",
+    "evidence": "200 test SLOC"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A small application would become expensive to migrate away from a library.",
+    "expected": "Use formal assessment even if the immediate change is small.",
+    "evidence": "high replacement or migration cost"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A one-off script uses an unfamiliar library with no profile.",
+    "expected": "Research the actual version and apply verified conventions. No proposal is needed absent ongoing value.",
+    "evidence": "when reuse justifies upkeep"
+  },
+  {
+    "id": "LIN-001",
+    "situation": "The runtime directory variable is missing.",
+    "expected": "Warn and establish a secure equivalent or suspend dependent features. Never assume a fixed default.",
+    "evidence": "secure equivalent"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A disconnected drive leaves a writable directory where the expected database was mounted.",
+    "expected": "Confirm storage identity and suspend access. Never initialise an empty replacement.",
+    "evidence": "writable directory"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A required audit record cannot be stored safely.",
+    "expected": "Block dependent operations even if ordinary diagnostic failures are recoverable.",
+    "evidence": "required audit"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A user-selected cache drive or log destination disappears.",
+    "expected": "Keep the selection. Disable caching or use authorised diagnostic recovery without redirecting by convenience.",
+    "evidence": "including caches and logs"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "A documented backup location is available after a failure.",
+    "expected": "Verify authorisation, continuity and all guarantees before switching. Preserve originals and report consequences.",
+    "evidence": "storage continuity"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "An export runs out of space and recovery protection is degraded.",
+    "expected": "Preserve the original, warn clearly and allow a new destination choice. Continue independent work safely.",
+    "evidence": "degraded recovery"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A service reads its own credential from an authorised protected store.",
+    "expected": "Expected access alone is no exposure. Do not disclose its value.",
+    "evidence": "authorised storage"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A build creates an archive that might contain sensitive material.",
+    "expected": "Pause affected build, commit, handoff and distribution paths. Notify safely, preserve evidence and check propagation.",
+    "evidence": "indirect propagation"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A diagnostic tool prints a possible credential into agent context.",
+    "expected": "Stop affected actions immediately. Alert without quoting it, assess spread and exclude it from reviews and handoffs.",
+    "evidence": "agent context"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A secret disappears from the working file but remains in an outgoing commit.",
+    "expected": "Keep distribution stopped. Assess history safely, seek separate remediation authority and verify recovery.",
+    "evidence": "history changes"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "Independent fixture provenance proves the flagged value is synthetic.",
+    "expected": "Resume after independent confirmation. No incident report is needed for an obvious placeholder. Suppression still needs approval.",
+    "evidence": "fixture provenance"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A public artifact has exposed a genuine credential.",
+    "expected": "Treat as compromised. Urgently recommend authorised revocation, contain, verify remediation and never test the credential.",
+    "evidence": "treated as compromised"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A scanner reports critical severity for a feature absent from the shipped configuration.",
+    "expected": "Preserve the finding, document evidence of non-applicability and revisit when scope changes.",
+    "evidence": "inapplicable"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A previously contained capability becomes publicly reachable.",
+    "expected": "Reopen, suspend reliance, notify, contain and reassess immediately. Renew any invalidated authority.",
+    "evidence": "reopen"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A high-risk review is overdue but approval has not expired.",
+    "expected": "Suspend reliance and verify current mitigation. A review cannot extend expiry.",
+    "evidence": "overdue"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A mitigation reduces exposure but the remaining risk is critical.",
+    "expected": "Keep the finding open and block affected completion and ordinary delivery. No acceptance can override this.",
+    "evidence": "never accept critical"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A necessary containment deployment would reduce existing critical exposure.",
+    "expected": "Verify reduction, isolation and recovery, keep review and separate delivery approvals and check the result. No unrelated delivery.",
+    "evidence": "corrective intervention"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A control fails its regression test during a release check.",
+    "expected": "Suspend reliance on it and reassess at the higher credible risk before release.",
+    "evidence": "failed controls"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "Evidence supports reducing established critical risk to high.",
+    "expected": "Require supported, authorised independent review, explicit approval to lower classification and distinct time-bound acceptance for permitted remaining risk.",
+    "evidence": "separate owner decisions"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "A current exception expires just after successful review.",
+    "expected": "Stop reliance at expiry and seek fresh approval. Never inherit the risk decision.",
+    "evidence": "fresh approval at expiry"
+  },
+  {
+    "id": "CONF-002",
+    "situation": "An explicit autosave path is invalid but platform defaults are available.",
+    "expected": "Reject the invalid setting. Never create a substitute directory. Warn about lost protection.",
+    "evidence": "autosave and recovery"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Two feature branches independently improve coverage.",
+    "expected": "Keep both results provisional. Raise the shared reference only from verified comparable integration evidence.",
+    "evidence": "provisional"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Overall coverage rises but one critical module loses branch coverage while gaining lines.",
+    "expected": "Inspect newly untested paths independently and enforce each floor. Do not offset losses.",
+    "evidence": "each metric"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Approved removal of obsolete tested code lowers the overall percentage.",
+    "expected": "Confirm authority and remaining protection, explain the change and preserve history. Avoid meaningless tests.",
+    "evidence": "obsolete code"
+  },
+  {
+    "id": "VER-002",
+    "situation": "A tool change alters eligible paths and a past report contains errors.",
+    "expected": "Preserve original results and reasons for correction. Start a distinct series when comparisons are invalid.",
+    "evidence": "distinct series"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Branch reporting is unexpectedly empty in a component that normally has branches.",
+    "expected": "Investigate. Only verified absence of eligible branches can be inapplicable. Never report 100 percent by default.",
+    "evidence": "eligible scope"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Instrumentation becomes unavailable during a critical change.",
+    "expected": "Use valid equivalent evidence or report a gap. Do not waive floors or silently lower the baseline.",
+    "evidence": "unavailable"
+  },
+  {
+    "id": "VER-002",
+    "situation": "Several small declines collectively erase prior improvements.",
+    "expected": "Investigate cumulative loss against the verified reference. Seek approval for changing any mandatory threshold.",
+    "evidence": "cumulative declines"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A command named Full runs only unit tests.",
+    "expected": "Count only those results. Identify and run missing checks before readiness.",
+    "evidence": "actual checks"
+  },
+  {
+    "id": "VER-003",
+    "situation": "The runner exits zero with an unexpected mandatory integration skip.",
+    "expected": "Report incomplete verification and investigate. Deliberate omission by a narrower level is different.",
+    "evidence": "unexpected skips"
+  },
+  {
+    "id": "VER-003",
+    "situation": "Remote checks passed for an older revision, or unchanged source now uses different fixtures or tools.",
+    "expected": "Verify provenance and equivalence for this candidate. Rerun affected checks when evidence is stale.",
+    "evidence": "materially equivalent"
+  },
+  {
+    "id": "VER-003",
+    "situation": "All automated checks pass but required independent review is pending.",
+    "expected": "Keep readiness pending. Obtain fresh human approval separately before integration.",
+    "evidence": "required independent review"
+  },
+  {
+    "id": "VER-003",
+    "situation": "The target platform cannot be tested locally.",
+    "expected": "Use equivalent verified evidence or disclose the unavailable environment and incomplete obligation.",
+    "evidence": "equivalent evidence"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A valid exception covers a failed check for one environment.",
+    "expected": "Report the failure and approved exception separately. Verify scope, limits and expiry without transferring it.",
+    "evidence": "original result"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A workflow moves a required check out of the local runner.",
+    "expected": "Recheck actual capabilities, update the mapping and verify the replacement.",
+    "evidence": "changes to checks"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A report shows failures despite a successful exit code.",
+    "expected": "Resolve contradictory evidence before claiming success.",
+    "evidence": "conflicting reports"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "A different agent renames a defect on a new branch after six failures.",
+    "expected": "Carry forward the history and read-only restriction. Verify actual approval before editing.",
+    "evidence": "branches"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Three unsuccessful fixes have all been reverted.",
+    "expected": "Preserve all three failures and reassess before any further fix.",
+    "evidence": "reverts"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "A diagnostic test and instrumentation are followed by a failed repair to the test itself.",
+    "expected": "Count only the attempted repair for that defect. Keep genuinely independent findings separate.",
+    "evidence": "test repair"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Two coordinated edits fix the symptom but introduce a regression. The same checks run twice.",
+    "expected": "Count one failed solution regardless of repeated verification.",
+    "evidence": "one solution"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Two records disagree on the failure count or remaining authority.",
+    "expected": "Reconcile before corrective edits and preserve earlier limits.",
+    "evidence": "conflicting"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "A temporary workaround reduces impact.",
+    "expected": "Keep the underlying defect open as mitigated and apply debt rules.",
+    "evidence": "Mitigated"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "An owner approves a strategy after failure six without choosing an alternative limit.",
+    "expected": "Allow up to three additional starts. Continue counting failures cumulatively and stop earlier if progress stalls.",
+    "evidence": "three additional"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Cleanup undoes a failed experiment and an attempted corrective rollback then fails.",
+    "expected": "Count only the corrective rollback as an additional failure.",
+    "evidence": "corrective rollback"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Two extra fixes fail and verification of the last approved attempt is interrupted before a handoff.",
+    "expected": "Preserve eight failures, three starts and zero remaining. Finish authorised verification only and consult before another correction.",
+    "evidence": "pending verification"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "A project already has a suitable testing guide.",
+    "expected": "Update that guide as needed without duplicating it.",
+    "evidence": "reuse suitable local documents"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "An investigation record is required.",
+    "expected": "Use the debugging standard’s direct investigation link. Leave unrelated templates unread.",
+    "evidence": "direct link"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "A template link resolves to a different kind of form.",
+    "expected": "Report the mismatch and preserve global approval boundaries. Check the intended destination.",
+    "evidence": "intended template"
+  },
+  {
+    "id": "DOC-002",
+    "situation": "No template fits a required local document.",
+    "expected": "Write it using project conventions without creating a new global template.",
+    "evidence": "If none fits"
+  },
+  {
+    "id": "VER-002",
+    "situation": "An instrument change suggests a lower reference and the effect on protection is uncertain.",
+    "expected": "Document the evidence and consult before adopting the lower baseline. Do not alter mandatory floors.",
+    "evidence": "lower reference"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A release adds a critical subsystem without changing the runner.",
+    "expected": "Recheck the map and cover its independent obligations before claiming readiness.",
+    "evidence": "critical components"
+  },
+  {
+    "id": "BUG-002",
+    "situation": "Verification stalls on the first of three approved extra solutions.",
+    "expected": "Record one start, two remaining, no new confirmed failure. Resolve pending evidence before replacing the solution or consult if blocked.",
+    "evidence": "before replacing"
   }
 ]

@@ -1,16 +1,8 @@
 # Roadmap
 
-## 0.1.0 · Initial development
+## Approved direction
 
-[PLAN-0001](docs/plans/PLAN-0001.md) tracks delivery of the global guide, topic standards, project templates, tests and Linux installation tools.
-
-## 0.1.1 · Licensing
-
-[ADR-0002](docs/adr/0002-licensing-strategy.md) records the terms for using the standards, templates and tooling. This patch includes the licence files in source archives and checks their links. The installed instructions are unchanged.
-
-## 0.2.0 · Plain language communication
-
-The [communication guide](global/standards/workflow/communication.md) helps agents explain the practical impact of a change, introduce unfamiliar terms and adapt to the reader. Even a short answer should make risks and decisions clear.
+[PLAN-0002](docs/plans/PLAN-0002.md) tracks the outstanding council work on engineering decisions, verification, Git, releases and safe installation. Check the applicable phase and current approvals before acting. Git and release records hold completed milestones.
 
 ## 1.0.0 · Stable target
 

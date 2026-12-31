@@ -1,6 +1,10 @@
 # Project documentation
 
-Assess impact on every implementation. Update affected records with the code before completion. Follow an established local system and keep one authority per fact. Use [templates](../../templates/README.md) to fill real gaps. Avoid empty boilerplate. Maintain history in Git, without a separate changelog.
+Assess impact on every implementation. Update affected records with the code before completion. Keep one authority per fact and history in Git without a separate changelog.
+
+Follow established project conventions and reuse suitable local documents. For missing documentation, prefer a direct link from the relevant specialist standard. Otherwise, select by purpose from `templates/` beside the resolved global `AGENTS.md`. Adapt a suitable template locally. If none fits, write the needed documentation using project conventions. Omit irrelevant sections and avoid empty boilerplate.
+
+Read only relevant templates. Their presence creates no documentation duty. When changing templates or links, verify each destination is the intended template. Report mismatches and obtain approval before editing global originals.
 
 ## Progressive disclosure
 
