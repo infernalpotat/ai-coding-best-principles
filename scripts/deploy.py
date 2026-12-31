@@ -2,16 +2,12 @@
 import argparse
 import fcntl
 import os
-import re
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from bundle import VERSION_PATTERN, contents, digest, parse_version, read_bundle
-
-STORE = ".engineering-standards"
-ENTRY = Path(STORE) / "current/AGENTS.md"
-SNAPSHOT = re.compile(f"({VERSION_PATTERN})--([0-9a-f]{{64}})")
+from bundle import contents, digest, parse_version, read_bundle
+from preview import ENTRY, STORE, retained, validate_entry
 
 
 @contextmanager
@@ -27,47 +23,6 @@ def locked_home(home: Path, source: Path):
         yield
     finally:
         os.close(fd)
-
-
-def validate_entry(home: Path, source: Path, action: str) -> str | None:
-    """Check ownership markers and return the current snapshot version, if any."""
-    guide, store = home / "AGENTS.md", home / STORE
-    if os.path.lexists(home / "AGENTS.override.md"):
-        raise ValueError("An override could shadow the managed guide")
-    if action == "install":
-        if any(os.path.lexists(path) for path in (guide, store)):
-            raise ValueError("Existing entry or store, refusing to replace it")
-        return None
-    if not guide.is_symlink() or guide.readlink() != ENTRY:
-        raise ValueError("Missing or unmanaged AGENTS.md")
-    if store.is_symlink() or not store.is_dir() or store.stat().st_uid != os.geteuid():
-        raise ValueError("Unexpected deployment store")
-    current = store / "current"
-    if not current.is_symlink():
-        raise ValueError("No managed active pointer")
-    target = current.readlink()
-    if target == source:
-        return None  # Explicit development link, possibly no longer available.
-    match = SNAPSHOT.fullmatch(str(target))
-    if not match:
-        raise ValueError("Unexpected current target")
-    # A verified rollback must remain possible when an active snapshot is damaged.
-    if action == "update" and retained(store, match[1]) != target:
-        raise ValueError("Active snapshot pointer does not match its contents")
-    return match[1]
-
-
-def retained(store: Path, version: str) -> Path:
-    """Resolve a unique previously stored snapshot without trusting path input."""
-    parse_version(version)
-    candidates = list(store.glob(version + "--*"))
-    if len(candidates) != 1:
-        raise ValueError("Expected exactly one retained copy of that version")
-    path = candidates[0]
-    match = SNAPSHOT.fullmatch(path.name)
-    if not match or digest(contents(path)) != match[2]:
-        raise ValueError("Retained snapshot failed integrity check")
-    return Path(path.name)
 
 
 def stage(store: Path, version: str, files: dict[str, bytes], apply: bool) -> Path:

@@ -256,3 +256,77 @@ class DeploymentTests(unittest.TestCase):
             self.upgrade()
         self.rollback()
         self.assertEqual(self.current.readlink(), original)
+
+    def test_preview_binds_operation_and_source(self):
+        from preview import describe, summary
+        def plan():
+            return describe("install", self.home, self.repo)
+        initial = plan()
+        self.assertEqual(plan(), initial)
+        self.assertEqual(initial["prior"]["mode"], "absent")
+        self.assertEqual(initial["proposed"]["mode"], "snapshot")
+        self.assertEqual(initial["version"], INITIAL_VERSION)
+        self.assertEqual(initial["destination"], str(self.home))
+        self.assertIn(initial["preview_id"], summary(initial))
+        self.assertIsNone(initial["revision"])
+        self.source.write_text(self.source.read_text() + "\nEdited\n")
+        self.assertNotEqual(initial["preview_id"], plan()["preview_id"])
+        self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_preview_records_checkout_revision(self):
+        from preview import describe
+        git = ["git", "-C", str(self.repo)]
+        subprocess.run(git + ["init", "-q"], check=True)
+        with self.assertRaises(ValueError):
+            describe("install", self.home, self.repo)
+        subprocess.run(git + ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                              "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null",
+                              "commit", "-qm", "fixture", "--allow-empty"], check=True)
+        head = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
+        self.assertEqual(describe("install", self.home, self.repo)["revision"], head)
+
+    def test_preview_modes_and_recovery_source(self):
+        from preview import describe
+        self.install()
+        previous = self.current.resolve()
+        link = describe("update", self.home, self.repo, dev_link=True)
+        self.assertEqual(link["prior"]["mode"], "snapshot")
+        self.assertEqual(link["proposed"]["mode"], "development")
+        self.upgrade()
+        rollback = describe("rollback", self.home, self.repo, version=INITIAL_VERSION)
+        self.assertEqual(rollback["source"], str(previous))
+        self.assertEqual(rollback["effect"], "select retained snapshot")
+
+    def test_preview_validates_transition_and_reuse(self):
+        from preview import describe
+        def update():
+            return describe("update", self.home, self.repo)
+        with self.assertRaises(ValueError):
+            describe("install", self.home, self.repo, dev_link=True)
+        self.install()
+        with self.assertRaises(ValueError):
+            update()
+        (self.repo / "VERSION").write_text("0.2.0")
+        self.assertIn("copy", update()["effect"])
+        self.command("update")
+        self.rollback()
+        self.assertEqual(update()["effect"], "select retained snapshot")
+        self.source.write_text(self.source.read_text() + "\nChanged\n")
+        with self.assertRaises(ValueError):
+            update()
+        (self.repo / "VERSION").unlink()
+        with self.assertRaises(ValueError):
+            update()
+
+    def test_damaged_active_directory_in_rollback_preview(self):
+        from preview import describe
+        self.install()
+        self.upgrade()
+        self.current.resolve().rename(self.home / "moved")
+        plan = describe("rollback", self.home, self.repo, version=INITIAL_VERSION)
+        self.assertIsNone(plan["prior"]["fingerprint"])
+        self.rollback()
+        run("update", self.home, self.repo, dev_link=True, apply=True)
+        self.source.parent.rename(self.repo / "missing")
+        with self.assertRaises(ValueError):
+            describe("update", self.home, self.repo)
