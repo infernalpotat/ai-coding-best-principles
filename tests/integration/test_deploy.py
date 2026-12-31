@@ -1,5 +1,8 @@
 """Only exercise deployment inside a disposable home and checkout."""
+import fcntl
 import io
+import json
+import os
 import runpy
 import shutil
 import subprocess
@@ -37,14 +40,15 @@ class DeploymentTests(unittest.TestCase):
         self.store = self.home / ".engineering-standards"
         self.current = self.store / "current"
 
-    def command(self, action):
-        return run(action, self.home, self.repo, apply=True)
+    def command(self, action, **options):
+        plan = run(action, self.home, self.repo, **options)
+        return run(action, self.home, self.repo, apply=plan["preview_id"], **options)
 
     def install(self):
         return self.command("install")
 
     def rollback(self, version=INITIAL_VERSION):
-        return run("rollback", self.home, self.repo, apply=True, version=version)
+        return self.command("rollback", version=version)
 
     def upgrade(self):
         (self.repo / "VERSION").write_text("0.2.0\n")
@@ -80,7 +84,13 @@ class DeploymentTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("Preview", result.stdout)
             self.assertEqual(before, list(self.home.iterdir()))
-            subprocess.run([*cmd, "--apply"], check=True, capture_output=True)
+            old = subprocess.run([*cmd, "--apply"], capture_output=True, text=True)
+            self.assertNotEqual(old.returncode, 0)
+            self.assertIn("preview", old.stderr.lower())
+            self.assertEqual(before, list(self.home.iterdir()))
+            token = result.stdout.split("Preview ID ")[1].strip()
+            applied = subprocess.check_output([*cmd, "--apply", token, "--json"], text=True)
+            self.assertEqual(json.loads(applied)["preview_id"], token)
             self.assertEqual(self.guide.read_text(), self.source.read_text())
         bad = subprocess.run(cmd[:-1] + ["../"], capture_output=True)
         self.assertNotEqual(bad.returncode, 0)
@@ -140,7 +150,7 @@ class DeploymentTests(unittest.TestCase):
         first = self.guide.read_text()
         self.source.write_text(first + "\nNew draft.\n")
         self.assertEqual(self.guide.read_text(), first)
-        run("update", self.home, self.repo, apply=True, dev_link=True)
+        self.command("update", dev_link=True)
         self.assertEqual(self.guide.resolve(), self.source)
         self.rollback()
         self.assertEqual(self.guide.read_text(), first)
@@ -182,7 +192,10 @@ class DeploymentTests(unittest.TestCase):
             before = list(self.home.iterdir())
             runpy.run_path(path, run_name=f"test_import_{action}")
             self.assertEqual(before, list(self.home.iterdir()))
-            args = [path, "--home", str(self.home), "--apply", *suffix]
+            args = [path, "--home", str(self.home), "--json", *suffix]
+            with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()) as output:
+                runpy.run_path(path, run_name="__main__")
+            args[1:1] = ["--apply", json.loads(output.getvalue())["preview_id"]]
             with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()):
                 runpy.run_path(path, run_name="__main__")
         with patch.object(sys, "argv", args[:-1] + ["no"]), redirect_stderr(io.StringIO()):
@@ -276,13 +289,14 @@ class DeploymentTests(unittest.TestCase):
     def test_preview_records_checkout_revision(self):
         from preview import describe
         git = ["git", "-C", str(self.repo)]
-        subprocess.run(git + ["init", "-q"], check=True)
+        env = dict(HOME=str(self.repo.parent), PATH=os.environ["PATH"], GIT_CONFIG_NOSYSTEM="1")
+        subprocess.run(git + ["init", "-q", "--template="], check=True, env=env)
         with self.assertRaises(ValueError):
             describe("install", self.home, self.repo)
         subprocess.run(git + ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                               "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null",
-                              "commit", "-qm", "fixture", "--allow-empty"], check=True)
-        head = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip()
+                              "commit", "-qm", "fixture", "--allow-empty"], check=True, env=env)
+        head = subprocess.check_output(git + ["rev-parse", "HEAD"], text=True, env=env).strip()
         self.assertEqual(describe("install", self.home, self.repo)["revision"], head)
 
     def test_preview_modes_and_recovery_source(self):
@@ -326,7 +340,104 @@ class DeploymentTests(unittest.TestCase):
         plan = describe("rollback", self.home, self.repo, version=INITIAL_VERSION)
         self.assertIsNone(plan["prior"]["fingerprint"])
         self.rollback()
-        run("update", self.home, self.repo, dev_link=True, apply=True)
+        self.command("update", dev_link=True)
         self.source.parent.rename(self.repo / "missing")
         with self.assertRaises(ValueError):
             describe("update", self.home, self.repo)
+
+    def test_preview_must_match_approved_operation(self):
+        plan = run("install", self.home, self.repo)
+        token = plan["preview_id"]
+        other = self.repo / "other"
+        other.mkdir()
+        for path, approval in [(other, token), (self.home, True), (self.home, ""), (self.home, "x")]:
+            with self.assertRaises(ValueError):
+                run("install", path, self.repo, apply=approval)
+            self.assertFalse(list(path.iterdir()))
+        self.source.write_text(self.source.read_text() + "\nChanged after preview\n")
+        with self.assertRaises(ValueError):
+            run("install", self.home, self.repo, apply=token)
+        self.assertFalse(list(self.home.iterdir()))
+        self.install()
+        (self.repo / "VERSION").write_text("0.2.0")
+        token = run("update", self.home, self.repo)["preview_id"]
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, dev_link=True, apply=token)
+        self.command("update", dev_link=True)
+        self.rollback()
+        with self.assertRaises(ValueError):
+            run("update", self.home, self.repo, apply=token)
+
+    def test_contending_process_cannot_apply(self):
+        token = run("install", self.home, self.repo)["preview_id"]
+        fd = os.open(self.home, os.O_DIRECTORY)
+        self.addCleanup(os.close, fd)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        result = subprocess.run([sys.executable, self.repo / "scripts/install.py",
+                                 "--home", self.home, "--apply", token], capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(list(self.home.iterdir()))
+
+    def test_change_during_staging_holds_switch(self):
+        self.install()
+        previous = self.current.readlink()
+        (self.repo / "VERSION").write_text("0.2.0")
+        original = Path.rename
+
+        def interfere(path, destination):
+            result = original(path, destination)
+            if path.name == "payload":
+                self.source.write_text(self.source.read_text() + "\nUnexpected change\n")
+            return result
+
+        with patch.object(Path, "rename", interfere), self.assertRaises(ValueError):
+            self.command("update")
+        self.assertEqual(self.current.readlink(), previous)
+
+    def test_path_display_and_damaged_state_are_unambiguous(self):
+        from preview import summary
+        self.home = self.home.rename(self.home.parent / "line\nPreview ID fake")
+        self.assertNotIn("\nPreview ID fake", summary(run("install", self.home, self.repo)))
+        self.install()
+        self.upgrade()
+        active = self.home / ".engineering-standards/current"
+        (active / "AGENTS.md").write_text("damaged")
+        damaged = run("rollback", self.home, self.repo, version=INITIAL_VERSION)
+        self.assertIn("damaged", summary(damaged))
+        (active / "invalid").touch()
+        invalid = run("rollback", self.home, self.repo, version=INITIAL_VERSION)
+        self.assertEqual(invalid["prior"]["health"], "invalid")
+        active.resolve().rename(self.home / "moved")
+        absent = run("rollback", self.home, self.repo, version=INITIAL_VERSION)
+        self.assertEqual(absent["prior"]["health"], "missing")
+        self.assertNotEqual(absent["preview_id"], invalid["preview_id"])
+
+    def test_post_switch_interference_is_reported(self):
+        self.install()
+        original = os.replace
+
+        def replace_again(path, current):
+            original(path, current)
+            target = current.readlink()
+            current.unlink()
+            current.symlink_to(target)
+
+        with patch("deploy.os.replace", replace_again), self.assertRaises(ValueError):
+            self.upgrade()
+
+    def test_post_switch_content_change_is_reported(self):
+        self.install()
+        original = os.replace
+
+        def modify(path, current):
+            original(path, current)
+            (current / "AGENTS.md").write_text("unknown change")
+
+        with patch("deploy.os.replace", modify), self.assertRaises(ValueError):
+            self.upgrade()
+        self.assertEqual(self.guide.read_text(), "unknown change")
+
+    def test_source_change_before_copy(self):
+        with patch("deploy.read_bundle", return_value={}), self.assertRaises(ValueError):
+            self.install()
+        self.assertFalse(list(self.home.iterdir()))

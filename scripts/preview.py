@@ -78,13 +78,20 @@ def prior_state(home: Path, action: str, source: Path) -> dict:
     store = home / STORE
     pointer = store / "current"
     target = pointer.readlink()
+    folder = store / target
+    health = "readable"
     try:
-        fingerprint = digest(contents(store / target))
-    except (OSError, ValueError):
+        fingerprint = digest(contents(folder))
+        if current and target.name != f"{current}--{fingerprint}":
+            health = "damaged"
+    except (OSError, ValueError) as error:
         if action != "rollback":
             raise
         fingerprint = None
-    return dict(mode="snapshot" if current else "development", version=current,
+        health = ("missing" if not os.path.lexists(folder) else
+                  "unreadable" if isinstance(error, OSError) else "invalid")
+    payload = identity(folder) + [folder.lstat().st_ctime_ns] if os.path.lexists(folder) else None
+    return dict(health=health, payload=payload, mode="snapshot" if current else "development", version=current,
                 target=str(target), fingerprint=fingerprint, store=identity(store),
                 entry=identity(home / "AGENTS.md"), pointer=identity(pointer),
                 switched=pointer.lstat().st_ctime_ns)
@@ -132,14 +139,18 @@ def describe(action: str, home: Path, root: Path, *, version: str = "",
     return {**plan, "preview_id": hashlib.sha256(canonical.encode()).hexdigest()}
 
 
+def display(value: str) -> str:
+    return json.dumps(value)
+
+
 def summary(plan: dict) -> str:
     old = plan["prior"]
     return "\n".join([
-        f'{plan["action"].capitalize()} {plan["version"]} in {plan["destination"]}',
-        f'From {plan["source"]} at {plan["revision"] or "local copy"}',
+        f'{plan["action"].capitalize()} {plan["version"]} in {display(plan["destination"])}',
+        f'From {display(plan["source"])} at {plan["revision"] or "local copy"}',
         f'Content SHA-256 {plan["fingerprint"]}',
-        f'Current {old["mode"]} {old.get("target", "")}'.rstrip(),
-        f'Proposed {plan["proposed"]["mode"]} {plan["proposed"]["target"]}',
+        f'Current {old["mode"]} {display(old.get("target", ""))} {old.get("health", "")}'.rstrip(),
+        f'Proposed {plan["proposed"]["mode"]} {display(plan["proposed"]["target"])}',
         plan["effect"], plan["preserve"], f'Recovery {plan["recovery"]}',
         f'Preview ID {plan["preview_id"]}',
     ])

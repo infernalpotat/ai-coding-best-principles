@@ -15,7 +15,8 @@ These commands only use a new empty disposable directory. Run from the source ro
 ```bash
 demo_home="$(mktemp -d)" || exit 1
 python3 -B scripts/install.py --home "$demo_home"
-python3 -B scripts/install.py --home "$demo_home" --apply
+read -r -p "Enter the reviewed preview ID for this rehearsal: " preview_id
+python3 -B scripts/install.py --home "$demo_home" --apply "$preview_id"
 readlink -f "$demo_home/AGENTS.md"
 cmp global/AGENTS.md "$demo_home/AGENTS.md"
 ```
@@ -24,7 +25,7 @@ The entry is a relative link to `.engineering-standards/current/AGENTS.md`. The 
 
 ## Preview a change
 
-Set `target` to the explicitly chosen directory. Each operation is a preview unless the exact `--apply` flag is supplied. Run one operation at a time. Check destination and source again immediately before applying.
+Set `target` to the explicitly chosen directory. Existing installations need no conversion. Replace bare `--apply` in older scripts with two steps. First run the command without it. Review the destination, source revision, contents, active and proposed selection, effects and recovery. After explicit approval repeat the same command with `--apply PREVIEW_ID`, substituting the full ID from that preview. Use `--json` for machine-readable output and the `preview_id` field. The ID identifies a proposal and grants no permission. Never automatically approve a new ID. On a mismatch stop, compare fresh output and seek renewed approval. Run one operation at a time. Check destination and source again immediately before applying.
 
 | Purpose | Command |
 |---|---|
