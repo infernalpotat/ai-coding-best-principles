@@ -4,17 +4,22 @@ Start with outcomes. Preserve established stacks. Familiarity, existing profiles
 
 ## Decision matrix
 
-| Context | Minimum response |
-|---|---|
-| Small disposable script / reusable utility | Choose autonomously, briefly justify reusable choices. |
-| Standard standalone application | Compare viable options concisely and obtain approval. |
-| Substantial application | Complete the [assessment](../../templates/TECHNOLOGY_ASSESSMENT.md), obtain approval and record a local ADR. |
-| Designated experiment | Choose within approved scope and risk gates. Reassess before production. |
-| Additional application language | Explain cumulative complexity and obtain approval. |
-| Conventional supporting scripts or natural DSLs such as SQL | Choose autonomously within architecture, runtime, dependency and risk gates. |
-| Framework or runtime replacement | Formal assessment and approval. For migration require approved plan and ADR including interoperability, compatibility, rollback and long-term benefit. |
+Assess the decision in scope at the highest applicable level. Increase depth for material uncertainty or consequences. Operational risk and approval gates apply independently.
+
+| Level | Trigger | Response |
+|---|---|---|
+| 0 · Reuse | Suitable established stack or compatible maintenance | Reuse verified decisions. Run applicable dependency checks. |
+| 1 · Lightweight | Small utility, supporting script, conventional domain language such as SQL or designated experiment | Briefly justify fit, constraints and meaningful alternatives where useful. Choose within authority. Reassess before production. |
+| 2 · Comparative | Standard standalone application, extra application language or meaningful new ongoing support obligation | Compare credible options against priorities. Explain cumulative costs. Obtain approval for standalone choices and extra languages and apply all other gates. |
+| 3 · Formal | Any substantial production stack selection, language, framework or runtime replacement, major migration or consequential architectural technology choice | Complete the [assessment](../../templates/TECHNOLOGY_ASSESSMENT.md), obtain approval and record an ADR. Migrations require an approved plan covering interoperability, compatibility, recovery and long-term benefit. |
+
+At every level, including experiments, verify unfamiliar, changing, uncertain or consequential claims. Where guidance is missing use authoritative version-matched sources and apply verified conventions. Propose referenced profiles for substantial or recurring needs when benefits justify upkeep. Obtain approval before authoring.
+
+Reuse applicable evidence across sessions. Recheck affected criteria when requirements, support, versions, costs, risks or evidence change. Record level and rationale locally when approval, verification or maintenance is affected.
 
 ## Assessment sequence
+
+Use all steps for formal selection. Condense for comparative decisions. For consequential choices always present credible alternatives and reasoning before recommending, even if only one survives mandatory constraints.
 
 1. Define users, workloads, lifetime, outcomes and measurable success.
 2. Establish mandatory constraints first, including targets, distribution, offline operation, licensing and cost.
@@ -25,7 +30,7 @@ Start with outcomes. Preserve established stacks. Familiarity, existing profiles
 7. Only then recommend. Explain ties to criteria, competing advantages and what could change the decision.
 8. Disclose residual costs, migration risks and trade-offs.
 9. Secure required stack and significant dependency approvals, optionally bundled by name.
-10. Preserve substantial rationale and significant dependency decisions in linked local ADRs and plans. Propose missing researched profiles separately for approval.
+10. Preserve substantial rationale and significant dependency decisions in linked local ADRs and plans.
 
 ## Related guidance
 

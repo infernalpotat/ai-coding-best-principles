@@ -814,5 +814,35 @@
     "situation": "An older repository lacks the preferred verification tool.",
     "expected": "Seek valid equivalent evidence and report remaining mandatory gaps. Escalate critical gaps.",
     "evidence": "incrementally"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "An approved framework receives a compatible patch.",
+    "expected": "Reuse the valid assessment and run dependency checks without reopening the whole stack.",
+    "evidence": "0 · Reuse"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A small migration script uses a familiar tool but overwrites production data.",
+    "expected": "Justify the tool briefly. Retain the independent data and risk gates.",
+    "evidence": "1 · Lightweight"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A new tool introduces long-term support duties.",
+    "expected": "Compare credible alternatives and document the consequences even for a small feature.",
+    "evidence": "2 · Comparative"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A substantial internal service selects its first stack.",
+    "expected": "Require formal assessment, approval and a local architecture decision even without public distribution.",
+    "evidence": "3 · Formal"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A prototype has no framework profile.",
+    "expected": "Verify unfamiliar claims against applicable versions. Propose a profile when reuse warrants it. Never create one without approval.",
+    "evidence": "including experiments"
   }
 ]
