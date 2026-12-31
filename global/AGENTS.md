@@ -94,7 +94,7 @@ Explain small tasks briefly. Persist substantial production plans with criteria,
 
 Prefer cohesive features, inward dependencies, clear names, immutable transformations, pure logic and explicit effects. Centralise shared rules without coupling unrelated domains. Avoid speculative infrastructure.
 
-Default to test-first work. Derive expectations independently. Protect originals during recovery. Never conceal partial failure. Reproduce defects, confirm causes and retain regression protection. Count failed fixes per defect across sessions. Reassess at three. Consult before further fixes at six, earlier for stalled progress or increased risk. Stop affected actions on suspected credential exposure.
+Default to test-first work. Derive expectations independently. Protect originals during recovery. Never conceal partial failure. Reproduce defects, confirm causes and retain regression protection. Count failed fixes per defect across sessions. Reassess at three. Consult before further fixes at six, earlier for stalled progress or increased risk. On suspected credential exposure immediately stop affected actions, prevent indirect spread and notify safely.
 
 Check baselines and test incrementally. Meet applicable Standard checks before completion and higher milestone requirements. Identify reused evidence. No new warnings. Keep new projects warning-free. Never hide failures, weaken controls or adjust expectations merely to pass. Verify every critical behaviour plus 95% line and 90% branch coverage in critical code where applicable. Document alternative evidence and gaps.
 

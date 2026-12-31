@@ -32,9 +32,21 @@ Apply least privilege to agent actions. Avoid unrelated projects, credentials an
 
 Use secret detection in every Git repository where supported, including relevant staged and outgoing content. Include dependency, integrity, licence, security static analysis and release checks where applicable and supported. Verify access control, privacy and redaction. Assess actual applicability before accepting labels. Review [OWASP secrets guidance](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
 
+Check handling and ignore rules on setup or adoption. Inspect proposed commits, outgoing history, review text, release contents and deployment sources before their respective actions. Reuse valid evidence. Prevent leaks during implementation and diagnostics.
+
+## Credential exposure
+
+Expected use within authorised storage alone is no incident. Classify suspected, improper local, recorded, external and public exposure separately from severity. Categories can overlap. Treat unresolved findings as sensitive.
+
+1. On credible suspicion immediately stop affected publication and all other direct or indirect propagation, including local commands, commits, automation and handoffs. Alert the owner immediately with safe location, uncertainty, impact and next steps. Never repeat, authenticate with or test the value.
+2. Preserve work and minimal sanitised evidence. Within authority trace sources, Git history, logs, generated artifacts, agent context and external destinations. Keep sensitive values out of prompts, reviews and records. Continue safe independent work, safe investigation and specifically authorised containment or remediation.
+3. External or public exposure must be treated as compromised. Escalate urgently and recommend immediate authorised revocation or rotation. Preserve independent gates for credential changes, destructive cleanup and published history changes.
+4. Resume affected actions only after independent evidence such as fixture provenance confirms a false positive, or verify remediation, remaining exposure and safe conditions first. Check lifecycle evidence, replacement configuration and affected channels without using the credential. Deletion alone cannot clear prior exposure. Block affected distribution while history remains unsafe. Obvious synthetic examples need no incident report. Suppression still requires approval.
+
+## Finding decisions
+
 | Finding | Mandatory response |
 |---|---|
-| Suspected credential exposure | Notify immediately with safe location only, stop affected publication, continue safe independent work. Recommend prompt authorised revocation or rotation. Deletion alone cannot resolve previous exposure. |
 | Newly introduced applicable high or critical finding | Block completion until resolved or explicitly accepted. |
 | Existing critical risk | Notify immediately. Block release until resolved or explicitly accepted. |
 | Other findings | Assess applicability and impact, plan remediation for high risks, preserve useful evidence. |
