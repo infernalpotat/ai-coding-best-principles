@@ -1744,5 +1744,29 @@
     "situation": "A confirmed first-install failure qualifies for approved deactivation",
     "expected": "Undo only the proven owned entry and keep the store and user files.",
     "evidence": "deactivate the owned entry"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The candidate has a real root but links a specialist directory or guide into an active installation.",
+    "expected": "Withhold independent status and Git isolation until both trees are verified separate.",
+    "evidence": "indirect descendants"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A candidate subtree cannot be inspected.",
+    "expected": "Hold edits and Git operations until inspection succeeds.",
+    "evidence": "incomplete scans"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The selected snapshot or guide redirects to another readable location.",
+    "expected": "Fail selection and withhold confirmation even if the file opens.",
+    "evidence": "actual selected guide"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "An unrelated template is damaged while the guide still resolves directly.",
+    "expected": "Fail file integrity and report selection on its own evidence.",
+    "evidence": "other payload contents"
   }
 ]

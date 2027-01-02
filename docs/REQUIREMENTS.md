@@ -242,5 +242,5 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | ID | Approved outcome |
 |---|---|
 | LIB-001 | Separate deployable rules and templates from local records. Propose evidence-backed improvements and needed profiles. Classify impact and obtain explicit approval even for editorial changes. |
-| LIB-002 | Bound reviews. Assess context cost, structure, semantics, scenarios and runtime evidence. Protect verified independent snapshots and isolate development links through Git operations, interruptions and recovery. |
+| LIB-002 | Bound reviews. Assess context cost, structure, semantics, scenarios and runtime evidence. Verify the selected guide independently, protect retained snapshots and check entire payload trees for isolation before edits or Git operations. |
 | LIB-003 | Bind separately authorised live operations to reviewed previews. Preserve user files, require separate approval for linked changes, snapshot removal and one-attempt conditional recovery. Distinguish installed files, selection, discovery, routing and observed behaviour. |

@@ -396,6 +396,23 @@ class DeploymentTests(DeploymentFixture):
             self.command("update")
         self.assertEqual(self.current.readlink(), previous)
 
+    def test_valid_version_change_at_final_recheck_holds_switch(self):
+        self.install()
+        previous = self.current.readlink()
+        version = self.repo / "VERSION"
+        version.write_text("0.2.0")
+        original = Path.rename
+
+        def advance(path, destination):
+            result = original(path, destination)
+            if path.name == "payload":
+                version.write_text("0.3.0")
+            return result
+
+        with patch.object(Path, "rename", advance), self.assertRaisesRegex(ValueError, "Conditions changed"):
+            self.command("update")
+        self.assertEqual(self.current.readlink(), previous)
+
     def test_path_display_and_damaged_state_are_unambiguous(self):
         from preview import summary
         self.home = self.home.rename(self.home.parent / "line\nPreview ID fake")
@@ -613,13 +630,19 @@ class RecoveryTests(DeploymentFixture):
     def test_replaced_recovery_directory_is_not_approved(self):
         options = self.prepare_fallback()
         original = self.current.resolve()
+        moved = self.home / "backup"
+
         def interfere(_files):
-            moved = original.rename(self.home / "backup")
-            shutil.copytree(moved, original)
+            if not moved.exists():
+                original.rename(moved)
+                shutil.copytree(moved, original)
             return False
-        with patch("recovery.activation_valid", interfere), self.assertRaises(ValueError):
+
+        with patch("recovery.activation_valid", interfere), self.assertRaises(ValueError) as error:
             run("update", self.home, self.repo, **options)
+        self.assertEqual(str(error.exception.__cause__), "Recovery identity changed")
         self.assertTrue(self.current.readlink().name.startswith("0.2.0--"))
+        self.assertFalse(list(self.store.glob("*.attempt")))
 
     def test_first_install_recovery_preserves_replacement(self):
         options = self.prepare_fallback("install", "deactivate")
@@ -838,6 +861,114 @@ class InspectionTests(DeploymentFixture):
         self.assertEqual(self.status(ref="HEAD")["revision_effect"], "isolated")
         self.command("update", dev_link=True)
         self.assertEqual(self.status(ref="HEAD")["revision_effect"], "hold")
+
+    def test_independence_requires_an_unshared_candidate_tree(self):
+        from bundle import contents
+        self.install()
+        linked = self.source.parent
+        original = self.repo
+        for mode in ("snapshot", "development"):
+            self.repo = original
+            if mode == "development":
+                self.command("update", dev_link=True)
+            active = self.current.resolve()
+            before = contents(active)
+            self.repo = original.parent / mode
+            shutil.copytree(original, self.repo)
+            self.git("init", "-q", "--template=")
+            self.git("add", "global")
+            self.git("commit", "-qm", "independent")
+            cmd = [sys.executable, "-B", self.repo / "scripts/update.py",
+                   "--home", self.home, "--status", "--json"]
+            if mode == "development":
+                cmd.extend(["--from-link", linked])
+            for flags in ([], ["--check-revision", "HEAD"]):
+                result = json.loads(subprocess.check_output(cmd + flags))
+                self.assertEqual(result["checkout"], "independent")
+                if flags:
+                    self.assertEqual(result["revision_effect"], "isolated")
+            for name in ("standards", "AGENTS.md", "templates/ADR.md"):
+                candidate = self.repo / "global" / name
+                saved = candidate.rename(self.repo / "saved")
+                candidate.symlink_to(active / name)
+                for flags in ([], ["--check-revision", "HEAD"]):
+                    with self.subTest(mode=mode, path=name, flags=flags):
+                        result = subprocess.run(cmd + flags, capture_output=True, text=True)
+                        self.assertNotEqual(result.returncode, 0)
+                        report = json.loads(result.stdout)
+                        self.assertEqual(report["checkout"], "hold")
+                        self.assertNotEqual(report.get("revision_effect"), "isolated")
+                candidate.unlink()
+                saved.rename(candidate)
+            self.assertEqual(before, contents(active))
+
+    def test_uninspectable_candidate_does_not_claim_isolation(self):
+        self.install()
+        tree = self.repo / "global/standards"
+        original = Path.iterdir
+
+        def incomplete(path):
+            if path == tree:
+                raise PermissionError("directory unavailable")
+            return original(path)
+
+        with patch.object(Path, "iterdir", incomplete):
+            self.assertEqual(self.status()["checkout"], "hold")
+
+    def test_candidate_root_must_be_a_real_directory(self):
+        self.install()
+        folder = self.source.parent
+        saved = folder.rename(self.repo / "saved")
+        folder.write_text("not a directory")
+        self.assertEqual(self.status()["checkout"], "hold")
+        folder.unlink()
+        folder.symlink_to(saved)
+        with self.assertRaisesRegex(ValueError, "indirect"):
+            self.status()
+
+    def test_physical_overlap_and_repeated_directories_hold(self):
+        from inspection import isolated
+        root = self.source.parent
+        self.assertFalse(isolated(root, root / "standards"))
+        # Simulate a directory reappearing on the same device without mounting anything.
+        with patch.object(Path, "iterdir", return_value=iter([root])):
+            self.assertFalse(isolated(root, self.home))
+
+    def test_unreadable_or_shared_candidate_file_holds(self):
+        self.install()
+        with patch("inspection.os.access", return_value=False):
+            self.assertEqual(self.status()["checkout"], "hold")
+        os.link(self.source, self.home / "shared")
+        self.assertEqual(self.status()["checkout"], "hold")
+
+    def test_missing_selected_guide_fails_selection(self):
+        self.install()
+        self.guide.resolve().rename(self.home / "moved")
+        result = self.status()
+        self.assertEqual(result["verification"]["selection"], "failed")
+        self.assertEqual(result["checkout"], "hold")
+
+    def test_redirected_snapshot_or_guide_fails_selection(self):
+        self.install()
+        for path in (self.current.resolve(), self.guide.resolve()):
+            with self.subTest(path=path.name):
+                moved = path.rename(self.home / "redirect")
+                path.symlink_to(moved)
+                try:
+                    result = self.status()
+                    self.assertEqual(result["checkout"], "hold")
+                    self.assertEqual(result["verification"]["selection"], "failed")
+                finally:
+                    path.unlink()
+                    moved.rename(path)
+
+    def test_unrelated_damage_does_not_hide_valid_selection(self):
+        self.install()
+        (self.current / "templates/ADR.md").write_text("damaged")
+        result = self.status()
+        self.assertEqual(result["checkout"], "hold")
+        self.assertEqual(result["verification"]["files"], "failed")
+        self.assertEqual(result["verification"]["selection"], "passed")
 
     def test_success_never_claims_agent_behaviour(self):
         applied = self.install()
