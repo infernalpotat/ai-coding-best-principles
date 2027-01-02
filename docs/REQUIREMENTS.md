@@ -2,7 +2,7 @@
 
 This register preserves the decisions from the initial design on 2026-12-15 and approved revisions to sections 1–26 on 2026-12-16. Each heading links to the owner of the detailed rule. Use the ID to trace decisions through implementation, scenarios and review. The summaries are navigation aids. Amend the owner and index together under the global approval policy.
 
-Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PLAN-0001.md) for initial delivery history. The [decision scenarios](../tests/scenarios/decisions.json) illustrate cases where an agent must exercise judgment.
+The [decision scenarios](../tests/scenarios/decisions.json) illustrate cases where an agent must exercise judgment. The archived plans record [initial delivery](plans/PLAN-0001.md) and [acceptance of the council recommendations](plans/PLAN-0002.md).
 
 ## [Governance and consent](../global/AGENTS.md)
 
