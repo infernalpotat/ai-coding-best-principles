@@ -30,7 +30,9 @@ Count proposed physical code lines excluding blanks and comment-only lines. Sepa
 | 600–999 | Consult before creation, crossing or substantial expansion |
 | 1,000+ | Architectural review and approval for creation, crossing or substantial expansion |
 
-Apply the same rules independently from 1,200 and 2,000 test SLOC with organisational review. Any crossing counts. For oversized files first consider separate components. Consult before retaining a new responsibility, significant behaviour or cumulative growth of **10% or 100 SLOC, whichever comes first** since last approved review. Compare projected totals to the recorded baseline across tasks. Record approved path, date, rationale and counts locally. Never reset through routine edits. If missing, recover the last approved baseline or consult before assuming growth is authorised. Automate detection and reports where practical.
+Apply the [test bands](../quality/testing.md) independently. For files at or above consultation size, consider separation first. Consult before retaining any new responsibility, significant behaviour or cumulative growth reaching **10% or 100 SLOC for production, 10% or 200 for tests**, whichever comes first in each category. Project net growth across tasks from the last approved counts. Round up fractional lines.
+
+Record path, date, rationale and separate counts locally after explicit review. Preserve history through renames, moves and temporary reductions. If missing, recover the last approved baseline or consult before expansion. Propose reassessment after substantial restructuring. Only approved reassessment resets counts. Genuine reductions below a gate restore ordinary bands, with fresh approval on recrossing. On unexpected crossing pause expansion, preserve work and discuss alternatives before retaining it. Automate detection and reporting where practical.
 
 Allow minor repairs and safe reductions within scope below triggers. Size alone implies neither debt nor rewrite. Review unrelated responsibilities, excessive imports and disguised modules at any size. Never compress code, strip comments or fragment files for metrics.
 

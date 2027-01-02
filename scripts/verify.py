@@ -16,16 +16,18 @@ ROOT = Path(__file__).resolve().parents[1]
 def check_documents() -> None:
     """Validate the local requirements and deployment inventory."""
     check_sources(ROOT)
+    print("Source checks passed", flush=True)
     requirements, scenarios = audit(ROOT)
     core_bytes = (ROOT / "global/AGENTS.md").stat().st_size
-    print(f"Checked {requirements} requirements, {scenarios} scenario anchors "
+    print(f"Bundle and policy checks passed for {requirements} requirements, {scenarios} scenario anchors "
           f"and {core_bytes} entry bytes", flush=True)
 
 
 def run_tests(measure: bool) -> None:
     """Optionally measure the test process using separately installed coverage.py."""
     python = [sys.executable, "-B", "-W", "error", "-m"]
-    tests = ["unittest", "discover", "-s", "tests"]
+    print("Running unit and integration tests", flush=True)
+    tests = ["tests"]
     if not measure:
         subprocess.run(python + tests, cwd=ROOT, check=True)
         return
@@ -48,7 +50,9 @@ def main() -> int:
     args = parser.parse_args()
     try:
         check_documents()
-        if not args.quick:
+        if args.quick:
+            print("Tests excluded from --quick. For executable changes add fast tests or run Standard.")
+        else:
             run_tests(args.full)
     except (ValueError, KeyError, OSError, SyntaxError, subprocess.CalledProcessError) as exc:
         print(f"Verification failed — {exc}", file=sys.stderr)

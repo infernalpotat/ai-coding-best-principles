@@ -2,6 +2,14 @@
 
 Maintain this library under its own applicable engineering rules. The owner authorised initial authoring under [PLAN-0001](plans/PLAN-0001.md). This checkout is the source of truth. Only the approved global subtree ships, as defined by [ADR-0001](adr/0001-bundle.md).
 
+## Local records
+
+Use the [index](REQUIREMENTS.md) to find rules, ADRs for durable decisions, the [roadmap](../ROADMAP.md) for approved outstanding direction and the relevant active plan for execution and evidence. Distinguish conditional ideas from commitments. Read historical sections only for a specific question. Link decisions instead of duplicating them.
+
+Keep plan IDs and paths stable. Mark plans Proposed, Approved, Active, Blocked, Completed, Superseded or Cancelled. Route active work from the local instructions and README. On resume verify actual state, authority and outstanding obligations independently. Old approvals and handoffs cannot authorise another operation.
+
+At milestones and before release reconcile links, statuses, acceptance, checks and roadmap against Git and dated evidence. Unresolved mandatory work prevents completion. Link legitimate follow-ups to their owner. Archive in place, replace stale directions with outcomes and remove completed roadmap items.
+
 ## Boundaries and improvement decisions
 
 | Evidence or need | Response |
@@ -29,7 +37,7 @@ Obtain explicit approval before creating, editing, moving, renaming or retiring 
 | Authority | Identify affected permissions, consequences and retained protections explicitly. |
 | Retirement | Identify consumers, replacements and affected links, routes and checks. |
 
-Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
+Change the authoritative rule, [index](REQUIREMENTS.md), routes, inventory, templates, affected scenarios and validation together. Check specialist triggers against entry routes in both directions. Exercise representative cases and measure reading cost. Preserve stable IDs. Keep Mandatory, Default and Recommended distinct. Review the exact candidate under the [Git policy](../global/standards/workflow/git.md). Obtain independent review where supported and authorised. Seek separate owner acceptance and integration approval.
 
 ## Reading cost
 
@@ -58,4 +66,22 @@ Use [SemVer and release controls](../global/standards/workflow/releases.md) with
 
 Follow [installation and recovery](INSTALLATION.md). Default to versioned snapshots. Rehearse in disposable homes. Explicitly approve each live installation, update, rollback or development link for its source, target, mode, version and effects. Live link edits require both authoring and deployment approval. Never auto-update from a remote. Recommend relevant updates during maintenance. Require explicit approval for snapshot removal.
 
-Preview, inspect for drift and preserve unrelated configuration. Retain a recoverable version when switching. Verify active contents and discovery after authorised deployment. Passing checks grants no integration, release or installation authority.
+### Deployment decisions
+
+A preview ID identifies the reviewed operation. It never grants permission. Inspect source, version, revision when available, fingerprint, destination, prior and proposed modes and identities, effects and recovery. Recheck through activation. Preserve unrelated configuration, unmanaged instructions, overrides, snapshots and evidence.
+
+| Situation | Decision |
+|---|---|
+| Source, destination, installation mode, active state or effects change | Stop, obtain a fresh preview and renew approval. Do the same for expired or withdrawn authority. |
+| Unmanaged entry or override | Preserve it and seek separate migration approval. |
+| Switching a managed installation | Verify an independent retained copy first. Protect the last usable copy. Require explicit selection on ambiguity. Never prune automatically. |
+| Damaged active copy or unavailable checkout | Allow approved recovery to a verified retained target without requiring the damaged copy to pass. Confirm the old link path. |
+| Checkout edits, branch switch, pull, merge, restore, generator or formatter | Check direct and indirect effects. For an equivalent tree verify selection, path, actual bytes and all intermediate effects. Otherwise isolate changes and activate a complete approved set in one switch. |
+| Independent worktree | Check isolation throughout both payload trees before ordinary authoring. Hold on shared files, indirect descendants and incomplete scans. Verify the actual selected guide separately from other payload contents. Recheck on resume and path changes. Hold on uncertain exposure or interrupted writes. |
+| Linked authority ends | Stop modifications without switching. Restore an approved snapshot before moving or removing the linked tree. |
+| Failure before selection changes | Keep the old selection. Inspect staged files before retrying. |
+| Confirmed deployment-caused integrity failure after switching | Default to manual intervention. Allow one separately approved attempt only within the previewed fallback, conditions, exact failed selection, protected files and effects. Verify throughout. First install may only deactivate the owned entry. |
+| Recovery copy changed, cause uncertain, interference, failed or interrupted attempt | Stop and escalate. Preserve evidence and every copy. Never resume automatic recovery after restart. |
+| Installation succeeded but discovery failed | Report each level separately. Investigate the host and instruction precedence before considering recovery. |
+
+Record evidence privately in the responsible project. Confirm files, selection, discovery and representative routing wherever applicable before reporting full deployment. Report observed behaviour separately. Prefer fresh authorised behavioural checks after substantial changes, routing or authority changes, major releases or suspected non-compliance. Passing checks grants no integration, release or installation authority.

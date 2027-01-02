@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-CRITICAL = ("bundle", "deploy", "install", "update", "rollback")
+CRITICAL = ("bundle", "preview", "inspection", "recovery", "deploy", "install", "update", "rollback")
 SENSITIVE = re.compile(
     r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
     r"|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{30,}"
@@ -39,7 +39,13 @@ def check_coverage(entries: dict) -> None:
         if name not in entries:
             raise ValueError(f"Missing coverage for {name}")
         summary = entries[name]["summary"]
-        if (not summary["num_statements"]
-                or 100 * summary["covered_lines"] < 95 * summary["num_statements"]
-                or 100 * summary["covered_branches"] < 90 * summary["num_branches"]):
-            raise ValueError(f"Critical line or branch coverage below minimum in {name}")
+        # Each current critical module has executable statements and branches.
+        for metric, denominator, minimum in (("lines", "num_statements", 95),
+                                             ("branches", "num_branches", 90)):
+            total = summary.get(denominator)
+            covered = summary.get(f"covered_{metric}")
+            if (type(total) is not int or type(covered) is not int
+                    or total <= 0 or not 0 <= covered <= total):
+                raise ValueError(f"Invalid or empty coverage for {name} ({metric})")
+            if 100 * covered < minimum * total:
+                raise ValueError(f"Critical coverage below {minimum}% in {name} ({metric})")

@@ -23,12 +23,36 @@ class PolicyTests(unittest.TestCase):
             shutil.copy(ROOT / name, self.root)
         self.guide = self.root / "global/AGENTS.md"
 
+    def test_plan_states_and_active_routes(self):
+        plans = self.root / "docs/plans"
+        for path in plans.glob("PLAN-*.md"):
+            with self.subTest(plan=path.name):
+                text = path.read_text()
+                self.assertTrue(text.startswith(f"# {path.stem} · "))
+                state = text.splitlines()[2]
+                self.assertRegex(state, r"^\*\*State — (Proposed|Approved|Active|Blocked|"
+                                        r"Completed|Superseded|Cancelled)\.\*\*")
+                if state.startswith("**State — Active."):
+                    for name in ("AGENTS.md", "README.md"):
+                        self.assertIn(f"](docs/plans/{path.name})", (self.root / name).read_text())
+                if state.startswith("**State — Completed."):
+                    self.assertNotIn("Resume at section", text)
+                    self.assertNotIn("## Current checkpoint", text)
+
     def test_approved_inventory(self):
         files = read_bundle(self.root)
-        self.assertEqual(len(files), 49)
+        self.assertEqual(len(files), 50)
+        self.assertEqual(sum(name.startswith("templates/") for name in files), 24)
         self.assertIn("templates/ADR.md", files)
         self.assertNotIn("docs/REQUIREMENTS.md", files)
         self.assertEqual(audit(self.root)[0], 106)
+
+    def test_technology_route_covers_components_and_support_in_existing_stacks(self):
+        link = "[Technology selection](standards/engineering/technology-selection.md)"
+        route, = [line for line in self.guide.read_text().splitlines()
+                  if line.startswith("| ") and link in line]
+        for trigger in ("stack", "consequential component", "support obligation"):
+            self.assertIn(trigger, route)
 
     def test_communication_route_and_decisions(self):
         topic = "standards/workflow/communication.md"
@@ -50,13 +74,43 @@ class PolicyTests(unittest.TestCase):
         for topic, template, heading in (
             ("pull-requests", "PULL_REQUEST", "## Suggested review order"),
             ("releases", "RELEASE_NOTES", "## Migration"),
+            ("releases", "RELEASE_VERIFICATION", "## Source and build history"),
         ):
             with self.subTest(topic=topic):
                 path = f"templates/{template}.md"
                 guide = files[f"standards/workflow/{topic}.md"].decode()
                 self.assertIn(f"](../../{path})", guide)
                 self.assertIn(heading, files[path].decode())
+        proposal = files["templates/PULL_REQUEST.md"].decode()
+        self.assertIn("## Proposed integration", proposal)
+        self.assertIn("squash subject and body", proposal)
+        self.assertIn("ancestry-preserving", proposal)
         self.assertNotIn("templates/CHANGELOG.md", files)
+
+    def test_release_evidence_is_separate_from_public_notes(self):
+        files = read_bundle(self.root)
+        guide = files["standards/workflow/releases.md"].decode()
+        self.assertIn("[release notes](../../templates/RELEASE_NOTES.md)", guide)
+        self.assertIn("[release verification](../../templates/RELEASE_VERIFICATION.md)", guide)
+        notes = files["templates/RELEASE_NOTES.md"].decode()
+        evidence = files["templates/RELEASE_VERIFICATION.md"].decode()
+        for heading in ("## Decisions and permissions", "## Artifact inventory",
+                        "## Recovery", "## Publication and reconciliation"):
+            self.assertIn(heading, evidence)
+            self.assertNotIn(heading, notes)
+
+    def test_template_routes_match_their_purposes(self):
+        files = read_bundle(self.root)
+        for topic, label, template in (
+            ("workflow/debugging", "investigation", "INVESTIGATION"),
+            ("quality/verification", "verification strategy", "TESTING"),
+            ("workflow/documentation", "ADRs", "ADR"),
+        ):
+            with self.subTest(topic=topic):
+                guide = files[f"standards/{topic}.md"].decode()
+                self.assertIn(f"[{label}](../../templates/{template}.md)", guide)
+        documentation = files["standards/workflow/documentation.md"].decode()
+        self.assertNotIn("[templates](../../templates/README.md)", documentation)
 
     def test_missing_and_unapproved_payload(self):
         extra = self.guide.with_name("secrets.env")

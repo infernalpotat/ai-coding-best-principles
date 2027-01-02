@@ -2,9 +2,17 @@
 
 ## Minimum process
 
-Classify project and task independently before implementation. Small is single-purpose, Standard coordinates behaviours or established tools, Substantial spans subsystems, significant dependencies, distribution or sustained milestones. Apply the highest relevant risk to the operation, even in a small tool. Explain classifications. Raise on evidence, use the higher plausible level when unsure, obtain approval before lowering either.
+Classify project and task before decomposition. Combine related work across sessions. Small means local and well understood. Standard coordinates related behaviours with established tools. Substantial triggers include major refactoring, significant architecture or dependencies, substantial cross-subsystem work, distribution changes, sustained milestones or materially interdependent stages.
 
-| Complexity | Low · easily reversible | Moderate · known recovery | High · data, compatibility or security at risk | Critical · severe or irreversible harm |
+| Factor | Minimum effect |
+|---|---|
+| Project | Preserve standing duties for architecture, documentation, glossary, debt, diagnostics, security and verification infrastructure. |
+| Task | Scale planning, checkpoints, commits, architecture updates, checks and review to the combined outcome. |
+| Operation | Apply the highest credible risk to safeguards, consultation, verification and recovery at any size. |
+
+Combine the task matrix with milestone, specialist and approval gates. A low-risk typo in a substantial project can proceed autonomously. New user settings still need approval.
+
+| Task | Low · easily reversible | Moderate · known recovery | High · data, compatibility or security at risk | Critical · severe or irreversible harm |
 |---|---|---|---|---|
 | Small or Standard | Autonomous | Inform first | Consult | Formal approval |
 | Substantial | Approved plan | Approved plan | Enhanced plan | Enhanced plan and formal approval |
@@ -12,6 +20,10 @@ Classify project and task independently before implementation. Small is single-p
 Autonomous includes verification and reporting. Inform explains approach and risk before acting. Consult compares options and mitigations and waits for approval. Formal approval documents informed consent for the specific operation. Separate gates always apply.
 
 Agree acceptance collaboratively. Obtain approval for a substantial [local plan](../../templates/IMPLEMENTATION_PLAN.md) with scope, exclusions, stack, architecture, dependencies, alternatives, rationale, risks, tests and commit boundaries. Specify success, failure, cancellation, partial completion, rollback, irreversible effects and recovery. Enhanced plans include failure scenarios, mitigation, recovery procedures and explicit risk acceptance.
+
+Reuse verified classifications. When unsure apply higher safeguards. Report increases promptly and consult before lowering. Explain classifications except routine low-risk work. Record substantial ones and rationale.
+
+Adopt incrementally. Reuse adequate checks and avoid unrelated retrofits. Seek equivalent evidence, disclose mandatory gaps and require informed approval for exceptions. Escalate critical gaps under debt rules and unrelated consequential defects without assuming repair authority.
 
 ## Disposable experiments only
 

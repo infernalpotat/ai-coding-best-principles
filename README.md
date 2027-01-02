@@ -1,13 +1,13 @@
 # AI Coding Best Principles
 
-This library gives coding agents a shared set of engineering rules and tells them when to consult the project owner. The [global guide](global/AGENTS.md) routes tasks to 25 focused standards. Its 23 templates cover local decisions, verification, work in progress and release notes.
+This library gives coding agents a shared set of engineering rules and tells them when to consult the project owner. The [global guide](global/AGENTS.md) routes tasks to 25 focused standards. Its 24 templates cover local decisions, work in progress, verification and releases. The [release verification record](global/templates/RELEASE_VERIFICATION.md) keeps technical evidence separate from [release notes](global/templates/RELEASE_NOTES.md) for users.
 
 The [communication guide](global/standards/workflow/communication.md) helps agents explain what changed, why it matters and when you need to make a decision. It starts with plain language and gives you more technical detail when you ask.
 
 ## Review the implementation
 
 1. Start with the [requirements index](docs/REQUIREMENTS.md). Each group of decisions links to its detailed rule. Use the IDs to follow a decision through review.
-2. Read the [implementation plan](docs/plans/PLAN-0001.md) for the six checkpoints, evidence and remaining limits.
+2. For historical evidence, see the archived plans for [initial delivery](docs/plans/PLAN-0001.md) and [council review and acceptance](docs/plans/PLAN-0002.md).
 3. Check the approval table in the [global guide](global/AGENTS.md). For example, follow `DEBT-001` to the [technical debt standard](global/standards/quality/technical-debt.md) and the [project record template](global/templates/TECH_DEBT.md). Accepting one compromise gives no permission to expand it.
 
 ## What belongs where
@@ -21,7 +21,7 @@ The [communication guide](global/standards/workflow/communication.md) helps agen
 
 ## Verify locally
 
-From the checkout root on Linux with Python 3.11 or later, run the standard checks using only the Python standard library.
+Run the standard checks from the checkout root on Linux with Python 3.11 or later and Git on the command path. Standard needs no third-party Python packages.
 
 ```bash
 python3 -B scripts/verify.py

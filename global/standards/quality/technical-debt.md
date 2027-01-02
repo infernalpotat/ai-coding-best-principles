@@ -26,7 +26,7 @@ Preserve dates, decision limits, reassessment and closure evidence. Keep signifi
 | High · material architecture, reliability or delivery impact | Establish a remediation plan |
 | Critical · serious integrity, correctness or security risk | Escalate immediately and block affected unsafe operations |
 
-Reassess relevant entries when modifying the component, before reuse or expansion, when an assumption fails, a solution becomes viable, debt contributes to a defect or regression, risk or cost materially increases, or expiry or removal conditions arrive. Review outstanding debt before production releases and on transition from exploration. Refresh severity, mitigation and authority. Renew expired security exceptions explicitly.
+Reassess relevant entries when modifying the component, before reuse or expansion, when an assumption fails, a solution becomes viable, debt contributes to a defect or regression, risk or cost materially increases, or expiry or removal conditions arrive. Review outstanding debt before production releases and on transition from exploration. Refresh severity, mitigation and authority. Apply [security reassessment](../engineering/security.md) before relying on exceptions. Debt approval cannot accept critical residual security risk.
 
 ## Related guidance
 

@@ -1,6 +1,6 @@
 # Pull request workflow
 
-After an authorised task-branch push, open or update one PR against develop within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for release PRs into main, including their merge strategy.
+After an authorised task-branch push, open or update one PR against the verified integration branch within external permissions. Follow [Git](git.md) for push authority and integration. Use [release rules](releases.md) for maintenance, hotfix and release targets and their merge strategies.
 
 Keep one coherent objective and retain incremental commits through review. Recommend splitting independent changes when risk or review effort warrants it. Avoid arbitrary size limits.
 
@@ -14,7 +14,7 @@ Keep one coherent objective and retain incremental commits through review. Recom
 | Further authorised pushes | Refresh the same PR, preserve human-authored content and update evidence, risks and review order. |
 | Missing requirements, pending or failed mandatory checks, blocking findings | Keep in draft or return to draft. Resolve blockers and update the gaps. |
 | Ready | Within external permissions, mark ready autonomously and present the candidate for human review. Readiness grants no integration authority. |
-| Material change during review | Return to draft and reassess readiness. All implementation changes invalidate approval. |
+| Material change during review | Return to draft and reassess readiness. All changes to the source commit invalidate approval. |
 | Obsolete or superseded | Explain why and consult before closing. |
 
 ## Readiness
@@ -33,9 +33,15 @@ Use the [PR template](../../templates/PULL_REQUEST.md) proportionately. Lead wit
 | Finding or suggestion | Verify independently. Explain rejected feedback with evidence. Never dismiss human reviews or bypass protections. |
 | Scoped correction | Make a verified increment, respect push permissions, update evidence and seek fresh approval. |
 | Significant change, conflict, expansion or new debt | Consult with alternatives before proceeding. |
-| Candidate approved | Recheck head, destination and mandatory checks immediately before integration. Reassess an advanced base and renew approval if the reviewed result changes. |
+| Review alone | Never infer authority to merge, queue or enable automatic integration. |
+| Source change | Renew review and explicit integration approval for every source revision, even a documentation commit or amended message. Immaterial PR description edits and unchanged successful reruns can retain valid approval. |
+| Base advances | Verify the combined outcome and scope. Renew for a material change, changed method or destination branch. Resolve uncertainty first. |
 
-Never approve your own PR. Squash a task into develop only with current explicit human approval. Verify the integrated result before reporting success or eligible cleanup.
+Never approve your own PR. Apply [Git safeguards](git.md) for conditional source matching, destination protection, equivalent local integration, early deletion and recovery. Check publication and deployment triggers. Withhold on failed mandatory checks.
+
+Require explicit deferred authority for automatic or queued merges. Ensure candidate, checks, expiry and withdrawal remain enforceable through execution. Verify intervening changes. Monitor and report pending until confirmed. If approval lapses, prevent execution within authority, verify state and immediately report unresolved exposure.
+
+After a timeout inspect actual history before retrying. On an unexpected result stop downstream actions and retain recovery evidence. Verify before cleanup or reporting success.
 
 ## Related guidance
 
