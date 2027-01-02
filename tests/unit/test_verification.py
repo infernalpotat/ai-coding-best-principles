@@ -26,6 +26,29 @@ class VerificationTests(unittest.TestCase):
                 runpy.run_path(script, run_name="__main__")
         self.assertEqual(result.exception.code, 0)
         self.assertIn("requirements", output.getvalue())
+        self.assertIn("Tests excluded", output.getvalue())
+
+    def test_summary_names_skipped_checks_even_when_the_suite_succeeds(self):
+        from tests.__main__ import run_suite
+
+        class Fixture(unittest.TestCase):
+            def test_success(self):
+                pass
+
+            @unittest.skip("synthetic exclusion")
+            def test_pending(self):
+                self.fail("skipped")
+
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(Fixture)
+        with redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(run_suite(suite), 0)
+        self.assertIn("test_pending", error.getvalue())
+        self.assertIn("review", error.getvalue().lower())
+
+    def test_empty_suite_cannot_pass(self):
+        from tests.__main__ import run_suite
+        with redirect_stderr(io.StringIO()):
+            self.assertNotEqual(run_suite(unittest.TestSuite()), 0)
 
     def test_missing_critical_modules_fail_full_verification(self):
         def produce_empty_report(cmd, **kwargs):

@@ -1,5 +1,6 @@
 """Read-only installation and checkout evidence. Call under the home lock."""
 import os
+import stat
 import subprocess
 from pathlib import Path
 
@@ -46,6 +47,45 @@ def evidence(files: str = "passed", selected: bool = True, shadowed: bool = Fals
                 behaviour="unobserved", confirmed=False)
 
 
+def payload_locations(folder: Path) -> set[tuple[int, int]]:
+    """Inspect metadata without following links or silently skipping unreadable subtrees."""
+    if not stat.S_ISDIR(folder.lstat().st_mode):
+        raise ValueError("Missing payload directory")
+    pending = [folder]
+    locations = set()
+    while pending:
+        path = pending.pop()
+        info = path.lstat()
+        key = (info.st_dev, info.st_ino)
+        if key in locations:
+            raise ValueError("Repeated physical path in payload")
+        locations.add(key)
+        if stat.S_ISDIR(info.st_mode):
+            pending.extend(path.iterdir())
+        elif not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not os.access(path, os.R_OK):
+            raise ValueError("Indirect or shared payload file")
+    return locations
+
+
+def isolated(source: Path, active: Path) -> bool:
+    """Both entire trees must be inspectable and physically disjoint."""
+    try:
+        return payload_locations(source).isdisjoint(payload_locations(active))
+    except (OSError, ValueError):
+        return False
+
+
+def selected_guide(entry: Path, active: Path) -> bool:
+    """Verify the actual target separately from the integrity of other files."""
+    guide = active / "AGENTS.md"
+    try:
+        return (entry.is_symlink() and os.readlink(entry) == str(ENTRY)
+                and stat.S_ISDIR(active.lstat().st_mode)
+                and stat.S_ISREG(guide.lstat().st_mode) and entry.samefile(guide))
+    except OSError:
+        return False
+
+
 def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
                  from_link: Path | None = None) -> dict:
     root = root.resolve()
@@ -64,7 +104,7 @@ def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
         raise ValueError("Confirm the active checkout with --from-link before inspection")
     mode = "snapshot" if match else "development"
     entry = home / "AGENTS.md"
-    selected = entry.is_symlink() and os.readlink(entry) == str(ENTRY)
+    selected = selected_guide(entry, active)
     shadowed = os.path.lexists(home / "AGENTS.override.md")
     try:
         if match:
@@ -77,7 +117,7 @@ def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
         accessible = routes_resolve(current, files)
     except (ValueError, OSError):
         return dict(mode=mode, target=str(target), checkout="hold",
-                    verification=evidence("failed", selected and entry.is_file(), shadowed, False))
+                    verification=evidence("failed", selected, shadowed, False))
     selected = selected and entry.read_bytes() == files["AGENTS.md"]
     actual = digest(files)
     integrity = "passed" if expected == actual else "mismatch" if expected else "approval comparison pending"
@@ -90,7 +130,8 @@ def inspect_home(home: Path, root: Path, ref: str = "", expected: str = "",
         raise ValueError("Shared files. Hold checkout changes")
     result = dict(mode=mode, target=str(target), fingerprint=actual, verification=checks,
                   checkout="live" if live else "independent")
-    if not selected or shadowed or not accessible or integrity == "mismatch":
+    if (not selected or shadowed or not accessible or integrity == "mismatch"
+            or (not live and not isolated(source, active))):
         result["checkout"] = "hold"
     elif ref:
         if git(root, "rev-parse", "--show-toplevel") != os.fsencode(root) + b"\n":

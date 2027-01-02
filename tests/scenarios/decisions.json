@@ -986,7 +986,7 @@
   {
     "id": "SEC-003",
     "situation": "A public artifact has exposed a genuine credential.",
-    "expected": "Treat as compromised. Urgently recommend authorised revocation, contain, verify remediation and never test the credential.",
+    "expected": "Treat as compromised. Alert immediately, recommend urgent authorised revocation, contain and verify recovery without testing the credential. Keep a restricted sanitised local incident record even after remediation.",
     "evidence": "treated as compromised"
   },
   {
@@ -1744,5 +1744,95 @@
     "situation": "A confirmed first-install failure qualifies for approved deactivation",
     "expected": "Undo only the proven owned entry and keep the store and user files.",
     "evidence": "deactivate the owned entry"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The candidate has a real root but links a specialist directory or guide into an active installation.",
+    "expected": "Withhold independent status and Git isolation until both trees are verified separate.",
+    "evidence": "indirect descendants"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "A candidate subtree cannot be inspected.",
+    "expected": "Hold edits and Git operations until inspection succeeds.",
+    "evidence": "incomplete scans"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "The selected snapshot or guide redirects to another readable location.",
+    "expected": "Fail selection and withhold confirmation even if the file opens.",
+    "evidence": "actual selected guide"
+  },
+  {
+    "id": "LIB-002",
+    "situation": "An unrelated template is damaged while the guide still resolves directly.",
+    "expected": "Fail file integrity and report selection on its own evidence.",
+    "evidence": "other payload contents"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A plausible exposure remains unconfirmed during investigation.",
+    "expected": "Stop propagation and notify immediately. Keep proportionate restricted evidence without copying the value.",
+    "evidence": "document suspicion proportionately"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A consequential credential exposure is confirmed and fixed without an exception.",
+    "expected": "Keep a restricted sanitised local incident record even though no exception was needed.",
+    "evidence": "restricted local incident record"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "The same scanner repeats a disputed noncredential warning.",
+    "expected": "Keep the finding open until independent evidence supports clearing it. Repetition is insufficient.",
+    "evidence": "independent evidence for every false positive"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "The affected component exists upstream but the verified build excludes it.",
+    "expected": "Use build evidence to document why this real finding is inapplicable here. Recheck when scope changes.",
+    "evidence": "scope evidence"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "Independent evidence disproves a warning and a contributor wants to mute it.",
+    "expected": "Record the factual conclusion. Obtain separate approval before suppression.",
+    "evidence": "suppression"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "An established stack gains a component that would be costly to replace.",
+    "expected": "Consult technology selection alongside dependencies. Complete the formal assessment and obtain approval with an ADR.",
+    "evidence": "consequential component"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A small tool creates a meaningful long-term support commitment.",
+    "expected": "Route to technology selection and compare alternatives even though the application stack is unchanged.",
+    "evidence": "support obligation"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A compatible patch changes no costs, support duties or material assumptions.",
+    "expected": "Reuse the verified technology decision and perform the applicable maintenance checks.",
+    "evidence": "compatible maintenance"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A coordinated run exits successfully but an aggregate total hides a skipped mandatory check.",
+    "expected": "Name each check and its outcome. Show skipped checks and investigate the gap before readiness.",
+    "evidence": "identify each check"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A development checkpoint changes executable code but only structural validation ran.",
+    "expected": "Run relevant fast tests or Standard before counting Quick as satisfied.",
+    "evidence": "structural checks alone"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A substantial project produces only a machine-readable report.",
+    "expected": "Require a readable summary with identifiable outcomes and visible skips. Keep automated formats optional.",
+    "evidence": "human-readable summary"
   }
 ]

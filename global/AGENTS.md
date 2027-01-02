@@ -30,7 +30,7 @@ Use [planning](standards/workflow/planning.md) for scope, consent and resumption
 
 | When | Read |
 |---|---|
-| Choose, migrate or promote a stack | [Technology selection](standards/engineering/technology-selection.md) |
+| Choose, migrate or promote a stack, make consequential component choices or add meaningful support obligations | [Technology selection](standards/engineering/technology-selection.md) |
 | Linux setup, platform integration, packaging or portability | [Linux](standards/platforms/linux.md) |
 | Write or restructure code | [Coding](standards/engineering/coding-principles.md) and [naming](standards/engineering/naming-conventions.md) for identifiers |
 | Decide or review architecture, boundaries, contracts, injection or communication | [Architecture](standards/engineering/architecture.md) |

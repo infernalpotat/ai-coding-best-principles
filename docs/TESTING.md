@@ -10,19 +10,21 @@ Run from the repository root. Nonzero exit means investigate the reported failur
 
 For full mode use a separate interpreter with coverage.py (verified with 7.18.0). The optional tool is test-only and absent from the payload. Use an authorised disposable environment. If unavailable the full command fails. Standard checks still run independently. Outputs go to terminal and temporary coverage files. No live home is read as a test fixture.
 
-With Git available, Standard and Full also exercise the root `.gitignore` in a disposable repository. Confirm that release outputs under `/dist/` are ignored while nested source directories and archive fixtures stay visible. Without Git this case reports a skip.
+Standard and Full require Git for the deployment exercises. The separate repository hygiene check reports a skip if Git is missing. That skip cannot establish readiness. In a disposable repository, confirm that release outputs under `/dist/` are ignored while nested source directories and archive fixtures stay visible.
 
 ## From commands to decisions
 
 | Obligation | Method and responsibility | Evidence |
 |---|---|---|
 | Focused · changed rule or helper | Author runs selected unit tests or checks affected situations against the rule | Failing case, correction and result |
-| Quick · checkpoint | Author runs Quick above | Structural counts and diagnostics. Tests deliberately excluded. |
+| Quick · checkpoint | Use the structural command alone for prose. For executable changes add relevant fast tests or run Standard. | Record both structural checks and applicable test outcomes. |
 | Standard · commit | Author uses the single Standard entry above and reviews the staged diff, tests, documentation and sensitive content | Counts, warnings, skips, scope and review findings |
 | Full · phase or readiness | Author runs Full and reviews applicable contracts, architecture, security and decision cases. Independent reviewer assesses substantial changes and PRs where supported and authorised. | Per-module results, reading deltas, findings, gaps and candidate revision |
 | Extended · release or critical changes | Author adds applicable isolated recovery, interruption, contention and platform checks | Environment, procedure and observed outcomes in the plan or release record |
 
-The local runner checks structure, executes selected suites and enforces measured floors in Full. It cannot judge decisions or grant readiness. Check test counts and skips even on exit zero. Investigate missing Git coverage when applicable. No remote result is assumed. Reconcile methods with the [verification standard](../global/standards/quality/verification.md) when tooling changes. Record fresh, reused or alternative evidence, unresolved obligations and any scoped approvals separately. Human integration approval remains independent.
+For example, after a change to the verification runner, pair the structural check with `python3 -B -W error -m unittest tests.unit.test_verification`. Use Standard for wider changes and before every commit.
+
+The local runner names check groups, reports skipped test identities for review and rejects empty test discovery. Full enforces measured floors. It cannot judge decisions or grant readiness. Check test counts and skips even on exit zero. Investigate missing Git coverage when applicable. No remote result is assumed. Reconcile methods with the [verification standard](../global/standards/quality/verification.md) when tooling changes. Record fresh, reused or alternative evidence, unresolved obligations and any scoped approvals separately. Human integration approval remains independent.
 
 ## Risk and evidence
 
