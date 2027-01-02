@@ -986,7 +986,7 @@
   {
     "id": "SEC-003",
     "situation": "A public artifact has exposed a genuine credential.",
-    "expected": "Treat as compromised. Urgently recommend authorised revocation, contain, verify remediation and never test the credential.",
+    "expected": "Treat as compromised. Alert immediately, recommend urgent authorised revocation, contain and verify recovery without testing the credential. Keep a restricted sanitised local incident record even after remediation.",
     "evidence": "treated as compromised"
   },
   {
@@ -1768,5 +1768,35 @@
     "situation": "An unrelated template is damaged while the guide still resolves directly.",
     "expected": "Fail file integrity and report selection on its own evidence.",
     "evidence": "other payload contents"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A plausible exposure remains unconfirmed during investigation.",
+    "expected": "Stop propagation and notify immediately. Keep proportionate restricted evidence without copying the value.",
+    "evidence": "document suspicion proportionately"
+  },
+  {
+    "id": "SEC-003",
+    "situation": "A consequential credential exposure is confirmed and fixed without an exception.",
+    "expected": "Keep a restricted sanitised local incident record even though no exception was needed.",
+    "evidence": "restricted local incident record"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "The same scanner repeats a disputed noncredential warning.",
+    "expected": "Keep the finding open until independent evidence supports clearing it. Repetition is insufficient.",
+    "evidence": "independent evidence for every false positive"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "The affected component exists upstream but the verified build excludes it.",
+    "expected": "Use build evidence to document why this real finding is inapplicable here. Recheck when scope changes.",
+    "evidence": "scope evidence"
+  },
+  {
+    "id": "SEC-005",
+    "situation": "Independent evidence disproves a warning and a contributor wants to mute it.",
+    "expected": "Record the factual conclusion. Obtain separate approval before suppression.",
+    "evidence": "suppression"
   }
 ]
