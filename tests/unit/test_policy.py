@@ -47,6 +47,13 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn("docs/REQUIREMENTS.md", files)
         self.assertEqual(audit(self.root)[0], 106)
 
+    def test_technology_route_covers_components_and_support_in_existing_stacks(self):
+        link = "[Technology selection](standards/engineering/technology-selection.md)"
+        route, = [line for line in self.guide.read_text().splitlines()
+                  if line.startswith("| ") and link in line]
+        for trigger in ("stack", "consequential component", "support obligation"):
+            self.assertIn(trigger, route)
+
     def test_communication_route_and_decisions(self):
         topic = "standards/workflow/communication.md"
         self.assertIn(f"]({topic})", self.guide.read_text())

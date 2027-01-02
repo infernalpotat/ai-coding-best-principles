@@ -17,12 +17,14 @@ With Git available, Standard and Full also exercise the root `.gitignore` in a d
 | Obligation | Method and responsibility | Evidence |
 |---|---|---|
 | Focused · changed rule or helper | Author runs selected unit tests or checks affected situations against the rule | Failing case, correction and result |
-| Quick · checkpoint | Author runs Quick above | Structural counts and diagnostics. Tests deliberately excluded. |
+| Quick · checkpoint | Use the structural command alone for prose. For executable changes add relevant fast tests or run Standard. | Record both structural checks and applicable test outcomes. |
 | Standard · commit | Author uses the single Standard entry above and reviews the staged diff, tests, documentation and sensitive content | Counts, warnings, skips, scope and review findings |
 | Full · phase or readiness | Author runs Full and reviews applicable contracts, architecture, security and decision cases. Independent reviewer assesses substantial changes and PRs where supported and authorised. | Per-module results, reading deltas, findings, gaps and candidate revision |
 | Extended · release or critical changes | Author adds applicable isolated recovery, interruption, contention and platform checks | Environment, procedure and observed outcomes in the plan or release record |
 
-The local runner checks structure, executes selected suites and enforces measured floors in Full. It cannot judge decisions or grant readiness. Check test counts and skips even on exit zero. Investigate missing Git coverage when applicable. No remote result is assumed. Reconcile methods with the [verification standard](../global/standards/quality/verification.md) when tooling changes. Record fresh, reused or alternative evidence, unresolved obligations and any scoped approvals separately. Human integration approval remains independent.
+For example, after a change to the verification runner, pair the structural check with `python3 -B -W error -m unittest tests.unit.test_verification`. Use Standard for wider changes and before every commit.
+
+The local runner names check groups, reports skipped test identities for review and rejects empty test discovery. Full enforces measured floors. It cannot judge decisions or grant readiness. Check test counts and skips even on exit zero. Investigate missing Git coverage when applicable. No remote result is assumed. Reconcile methods with the [verification standard](../global/standards/quality/verification.md) when tooling changes. Record fresh, reused or alternative evidence, unresolved obligations and any scoped approvals separately. Human integration approval remains independent.
 
 ## Risk and evidence
 

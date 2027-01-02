@@ -1,6 +1,6 @@
 # Verification and coverage
 
-Document one automated Standard entry point for substantial projects. Require reproducibility, production isolation, meaningful exit status and actionable errors. Automate reliable checks locally and in CI. Prefer non-interactive runs with human and machine-readable results.
+Document one automated Standard entry point for substantial projects. Require reproducibility, production isolation, meaningful exit status and actionable errors. Automate reliable checks locally and in CI. Require a human-readable summary for substantial projects. When coordinating checks, identify each check and its outcome. Always show skips. Prefer concise, non-interactive runs and machine-readable results where practical.
 
 ## Minimum levels
 
@@ -14,7 +14,7 @@ Levels define outcomes. Combine all applicable milestone and specialist obligati
 | Full | Standard plus coverage, typing, contracts, architecture, security and broader integration or end-to-end checks | Substantial feature completion. Require Full or equivalent verified CI for the candidate before review readiness. Draft PRs may open after applicable checkpoint and commit checks. |
 | Extended | Relevant stress, fuzz, mutation, benchmarks or compatibility matrices | Add to Full for production releases. Critical security or integrity changes require relevant Full and Extended checks. |
 
-For prose-only edits, check affected documentation and structure. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.
+For prose-only edits, check affected documentation and structure. For executable changes, structural checks alone cannot satisfy Quick. Include relevant fast tests or run Standard. Verify behavioural inputs and executable guidance as applicable. Benchmark targeted [optimisations](../engineering/performance.md). Inspect staged scope and secrets before commit. Maintain approved periodic scans. Verify applicable CI, compatibility, security, licences and performance before integration or release.
 
 ## Establish readiness
 

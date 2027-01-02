@@ -21,7 +21,7 @@ The [communication guide](global/standards/workflow/communication.md) helps agen
 
 ## Verify locally
 
-From the checkout root on Linux with Python 3.11 or later, run the standard checks using only the Python standard library.
+Run the standard checks from the checkout root on Linux with Python 3.11 or later and Git on the command path. Standard needs no third-party Python packages.
 
 ```bash
 python3 -B scripts/verify.py

@@ -13,7 +13,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 | GOV-003 | Require explicit approval to create, change, rename or remove global standards and templates. Separate deployment approval. |
 | GOV-004 | Verify local persistent, scope-bound, operation-specific and temporary consent on resume. Bundle only named decisions, renew on material change and respect expiry and revocation. |
 | GOV-005 | Protect independent permission, publication, data destruction, integration and history boundaries. |
-| GOV-006 | Match specialist triggers and scale reading depth. Recheck physical source and content identity. Reuse current evidence, research missing guidance and propose reusable profiles proportionately. |
+| GOV-006 | Match specialist triggers including consequential component choices and meaningful new support obligations. Scale reading depth. Recheck physical source and content identity. Reuse current evidence, research missing guidance and propose reusable profiles proportionately. |
 | GOV-007 | Keep project information local. Propose sanitised cross-project improvements only. |
 | GOV-008 | Investigate before asking. Distinguish questions, requests, informed decisions and unresolved product choices. |
 | GOV-009 | Exercise independent judgment. Challenge decisions consistently and reopen only with material evidence. |
@@ -171,7 +171,7 @@ Follow [PLAN-0002](plans/PLAN-0002.md) for council work and [PLAN-0001](plans/PL
 |---|---|
 | VER-001 | Require critical 95% line and 90% branch coverage where applicable, plus all critical behaviours or explicit exception. |
 | VER-002 | Recommend 90% line and 85% branch on changes. Advance comparable milestone references independently. Preserve history. Consult on consequential or uncertain reductions and obtain approval for mandatory threshold changes. Verify empty scope. |
-| VER-003 | Map five verification levels to actual checks, reviews, statuses and evidence. Maintain one automated Standard entry for substantial projects. Draft after checkpoint and commit checks. Require Full or equivalent verified CI and applicable independent review for readiness. Keep new projects warning-free and add no warnings elsewhere. |
+| VER-003 | Map five verification levels to checks, reviews and evidence. Require relevant tests for executable checkpoints, named coordinated results and visible skips. Require a Standard entry point and readable summary for substantial projects. Draft after checkpoint and commit checks. Require Full or equivalent verified CI and applicable independent review for readiness. Keep new projects warning-free and add no warnings elsewhere. |
 | VER-004 | Establish baselines and prohibit gaming. Reuse only attributable, still-valid successes. Rerun affected checks, disclose reused and missing evidence and justify alternatives. |
 
 ## [Self-review and completion](../global/standards/quality/code-review.md)

@@ -1798,5 +1798,41 @@
     "situation": "Independent evidence disproves a warning and a contributor wants to mute it.",
     "expected": "Record the factual conclusion. Obtain separate approval before suppression.",
     "evidence": "suppression"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "An established stack gains a component that would be costly to replace.",
+    "expected": "Consult technology selection alongside dependencies. Complete the formal assessment and obtain approval with an ADR.",
+    "evidence": "consequential component"
+  },
+  {
+    "id": "GOV-006",
+    "situation": "A small tool creates a meaningful long-term support commitment.",
+    "expected": "Route to technology selection and compare alternatives even though the application stack is unchanged.",
+    "evidence": "support obligation"
+  },
+  {
+    "id": "TECH-002",
+    "situation": "A compatible patch changes no costs, support duties or material assumptions.",
+    "expected": "Reuse the verified technology decision and perform the applicable maintenance checks.",
+    "evidence": "compatible maintenance"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A coordinated run exits successfully but an aggregate total hides a skipped mandatory check.",
+    "expected": "Name each check and its outcome. Show skipped checks and investigate the gap before readiness.",
+    "evidence": "identify each check"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A development checkpoint changes executable code but only structural validation ran.",
+    "expected": "Run relevant fast tests or Standard before counting Quick as satisfied.",
+    "evidence": "structural checks alone"
+  },
+  {
+    "id": "VER-003",
+    "situation": "A substantial project produces only a machine-readable report.",
+    "expected": "Require a readable summary with identifiable outcomes and visible skips. Keep automated formats optional.",
+    "evidence": "human-readable summary"
   }
 ]
